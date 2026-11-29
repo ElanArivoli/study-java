@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5f1"><title>Java 8 Interview Questions | Java Interview Prep</title>
+<style>
+:root{color-scheme:light;--ink:#17231f;--muted:#66736d;--paper:#f6f5f1;--surface:#fffefa;--line:#e6e7df;--green:#286b52;--green-dark:#1b4e3c;--green-soft:#e8f1eb;--lime:#c9e57b;--shadow:0 16px 40px rgba(31,47,38,.06)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);background:rgba(255,254,250,.9);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:750;letter-spacing:-.03em}.brand-mark{display:grid;width:36px;height:36px;place-items:center;border-radius:11px;background:var(--green);color:#fff;font-size:14px}.top-note{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,5vw,72px);max-width:1440px;margin:0 auto;padding:42px clamp(20px,5vw,72px) 90px}.sidebar{align-self:start;position:sticky;top:28px;padding:9px 0}.side-label{margin:0 0 12px 12px;color:#8a948e;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.course-name{margin:0 0 20px 12px;font-size:15px;font-weight:750;letter-spacing:-.02em}.nav-list{display:grid;gap:5px;margin:0;padding:0;list-style:none}.nav-list a{display:flex;gap:11px;align-items:center;padding:10px 12px;border-radius:10px;color:#53615a;font-size:13px;font-weight:600;text-decoration:none}.nav-list a:hover{background:#eceee8;color:var(--ink)}.nav-list a[aria-current=page]{background:var(--green-soft);color:var(--green-dark);font-weight:750}.nav-icon{display:inline-grid;width:22px;height:22px;place-items:center;border-radius:7px;background:rgba(36,90,67,.08);font-size:11px}.sidebar-rule{height:1px;margin:24px 12px;background:var(--line)}.side-foot{margin:0 12px;color:var(--muted);font-size:12px}main{min-width:0;max-width:1000px;margin:0 auto;width:100%}.breadcrumbs{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 20px;color:#8a948e;font-size:12px;font-weight:600}.breadcrumbs a{color:var(--muted);text-decoration:none}.hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,52px);border-radius:20px;background:var(--green-dark);color:#fff;box-shadow:var(--shadow)}.hero:after{position:absolute;right:-70px;top:-130px;width:350px;height:350px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 36px rgba(255,255,255,.035),0 0 0 72px rgba(255,255,255,.025);content:""}.eyebrow{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.eyebrow:before{width:7px;height:7px;border-radius:50%;background:var(--lime);content:""}h1{position:relative;z-index:1;max-width:700px;margin:0;font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.055em}.hero-copy{position:relative;z-index:1;max-width:660px;margin:17px 0 0;color:rgba(255,255,255,.76);font-size:15px}.hero-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}.pill{padding:6px 11px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:rgba(255,255,255,.9);font-size:11px;font-weight:650}.quick-links{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 8px}.quick-links a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--green-dark);font-size:12px;font-weight:650;text-decoration:none}.quick-links a:hover{border-color:#b9cfbf;background:var(--green-soft)}.chapter{scroll-margin-top:24px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:40px 0 15px;padding-top:4px}.section-heading h2{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.04em}.section-heading p{margin:5px 0 0;color:var(--muted);font-size:13px}.section-kicker{color:#87938b;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.topic-panel{margin:11px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 5px 18px rgba(31,47,38,.025);overflow:hidden}.topic-panel[open]{box-shadow:0 9px 25px rgba(31,47,38,.055)}.topic-panel summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;cursor:pointer;list-style:none}.topic-panel summary::-webkit-details-marker{display:none}.topic-panel summary:hover{background:#fcfcf8}.panel-title{font-size:15px;font-weight:730;line-height:1.45}.reveal-label{color:var(--green);font-size:11px;font-weight:750;white-space:nowrap}.reveal-label:after{content:" +"}.topic-panel[open] .reveal-label:after{content:" −"}.panel-body{padding:4px clamp(20px,4vw,32px) 26px;border-top:1px solid #eff0eb;color:#45544b;font-size:14px}.panel-body p{margin:11px 0}.panel-body ul,.panel-body ol{padding-left:23px;margin:10px 0 16px}.panel-body li{padding:3px 0}.source-heading{margin:22px 0 8px;color:var(--green-dark);font-size:17px;line-height:1.35}.source-heading:first-child{margin-top:18px}.answer-label{margin:22px 0 6px;color:var(--green-dark);font-size:11px;font-weight:850;letter-spacing:.11em;text-transform:uppercase}.arrow-point{padding-left:3px}.arrow-point span{color:var(--green);font-weight:850}.code-block{overflow-x:auto;margin:13px 0 17px;padding:16px 18px;border:1px solid #273a31;border-radius:11px;background:#17231f;color:#e7f2e9;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;tab-size:4}.panel-body code:not(pre code){padding:2px 5px;border-radius:5px;background:#f0f3ed;color:#254c38;font: .92em ui-monospace,SFMono-Regular,Consolas,monospace}.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:collapse;background:var(--surface);font-size:13px;text-align:left}th,td{padding:11px 13px;border-bottom:1px solid #eceee8;vertical-align:top}th{background:#f4f6f1;color:#53645a;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}tr:last-child td{border-bottom:0}blockquote{margin:14px 0;padding:12px 16px;border-left:3px solid var(--green);border-radius:0 9px 9px 0;background:#f2f6f1;color:#284b3a}.page-footer{display:flex;justify-content:space-between;gap:18px;margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:#87928b;font-size:11px}@media(max-width:820px){.layout{grid-template-columns:1fr;gap:24px;padding-top:22px}.sidebar{position:static;padding:0}.side-label,.course-name,.sidebar-rule,.side-foot{display:none}.nav-list{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}.nav-list a{white-space:nowrap}.top-note{display:none}}@media(max-width:480px){.topic-panel summary{padding:15px}.panel-body{font-size:13px}.code-block{font-size:11px}}
+.program-subheading{margin:30px 0 10px;padding-top:18px;border-top:1px solid var(--line);color:var(--green-dark);font-size:16px;letter-spacing:-.02em}.code-legend{margin:14px 0 22px;padding:12px 15px;border:1px solid #e2e8de;border-radius:9px;background:#f6f8f3;color:#5c6a61;font-size:12px;line-height:1.6}.code-legend strong{color:var(--green-dark)}pre[data-code-label]::before{display:block;margin:0 0 8px;color:#9cae9f;font:800 9px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;content:attr(data-code-label)}.version-note{margin:16px 0;padding:12px 15px;border-left:3px solid var(--green);border-radius:0 9px 9px 0;background:#f2f6f1;color:#526057;font-size:13px;line-height:1.65}.prep-path{margin:38px 0 6px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.prep-path h2{margin:0;font-size:21px;letter-spacing:-.035em}.prep-path>p{margin:5px 0 17px;color:var(--muted);font-size:13px}.prep-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0;padding:0;list-style:none;counter-reset:prep}.prep-steps li{counter-increment:prep;display:grid;grid-template-columns:29px minmax(0,1fr);gap:9px;align-items:start;padding:11px 0;border-top:1px solid #eff0eb}.prep-steps li:before{content:counter(prep,decimal-leading-zero);color:var(--green);font-size:11px;font-weight:850;padding-top:3px}.prep-steps a{color:var(--ink);font-size:13px;font-weight:750;text-decoration:none}.prep-steps a:hover{color:var(--green)}.prep-steps span{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.5}@media(max-width:600px){.prep-steps{grid-template-columns:1fr}.prep-path{padding:18px}}</style></head><body><div class="app-shell"><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">IP</span><span>Interview Prep</span></a><span class="top-note">Java · Company interview track</span></header><div class="layout"><aside class="sidebar"><p class="side-label">Your learning path</p><p class="course-name">Java Interview Track</p><p class="side-label">Study sections</p><nav aria-label="Java study sections"><ul class="nav-list"><li><a href="collections.html"><span class="nav-icon">01</span><span>Collections</span></a></li><li><a href="multithreading-concurrency.html"><span class="nav-icon">02</span><span>Multithreading</span></a></li><li><a href="core-java-interview-questions.html"><span class="nav-icon">03</span><span>Core Java</span></a></li><li><a href="company-interview-questions.html"><span class="nav-icon">04</span><span>Company Questions</span></a></li><li><a href="java-8-interview-questions.html" aria-current="page"><span class="nav-icon">05</span><span>Java 8 Deep Dive</span></a></li><li><a href="java-interview-revision-notes.html"><span class="nav-icon">06</span><span class="nav-text">Revision Notes</span></a></li><li><a href="microservices-interview-questions.html"><span class="nav-icon">07</span><span class="nav-text">Microservices</span></a></li><li><a href="angular-interview-questions.html"><span class="nav-icon">08</span><span class="nav-text">Angular</span></a></li><li><a href="spring.html"><span class="nav-icon">09</span><span class="nav-text">Spring</span></a></li></ul></nav><div class="sidebar-rule"></div><p class="side-foot">Open a topic when you’re ready to review it.</p></aside><main><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Java Interview Track</a><span>/</span><a href="company-interview-questions.html">Company Interview Questions</a><span>/</span><span>Java 8</span></nav><header class="hero"><div class="eyebrow">Core Java · Focused study</div><h1>Java 8 Interview Questions and Practice</h1><p class="hero-copy">A structured guide to Java 8 features, functional interfaces, Streams, and practical Stream interview problems.</p><div class="hero-meta"><span class="pill">4 study chapters</span><span class="pill">20 Stream programs</span><span class="pill">Examples &amp; answers</span></div></header><nav class="quick-links" aria-label="Jump to a study chapter"><a href="#feature-guide">01 · Features</a><a href="#functional-interfaces">02 · Functional interfaces</a><a href="#streams-and-operations">03 · Streams</a><a href="#collection-stream-programs">04 · Collection &amp; SQL problems</a><a href="#stream-coding-programs">05 · Coding programs</a></nav><section class="chapter" id="feature-guide"><div class="section-heading"><div><span class="section-kicker">Study chapter</span><h2>Java 8 feature guide</h2><p>Lambdas, interface enhancements, Optional, date and time, CompletableFuture, and backend connections.</p></div></div><p class="code-legend"><strong>Code labels:</strong> “Code snippet” focuses on the relevant fragment. “Runnable Java example” includes a <code>main</code> entry point; imports or external dependencies may still be needed. Output is shown where included.</p><details class="topic-panel"><summary><span class="panel-title">MAIN FEATURES INTRODUCED IN JAVA 8</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Java 8 introduced lambdas, functional interfaces, streams, default methods, method references, Optional, the Date and Time API, and CompletableFuture.</p><details class="supporting-notes"><summary>More detail</summary><p>Java 8 introduced several important features that changed the way Java applications are written.</p>
+<ol><li>Lambda Expressions</li><li>Functional Interfaces</li><li>Stream API</li><li>Default Methods</li><li>Method References</li><li>Optional Class</li><li>Date and Time API</li><li>CompletableFuture</li></ol></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">LAMBDA EXPRESSIONS</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> A Lambda Expression allows us to write code in a functional style. It provides a short and concise way to implement a Functional Interface (Single Abstract Method interface).</p><details class="supporting-notes"><summary>More detail</summary><h4 class="answer-label">Meaning</h4>
+<p>A Lambda Expression allows us to write code in a functional style.</p>
+<p>It provides a short and concise way to implement a Functional Interface (Single Abstract Method interface).</p>
+<h4 class="answer-label">Syntax</h4>
+<p>(parameters) -&gt; expression</p>
+<h4 class="answer-label">Example</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>List&lt;String&gt; names =
+Arrays.asList(&quot;Alice&quot;, &quot;Bob&quot;, &quot;Charlie&quot;, &quot;Dave&quot;);
+
+names.forEach(name -&gt; System.out.println(name));</code></pre>
+<h4 class="answer-label">Explanation</h4>
+<p>name -&gt; System.out.println(name)</p>
+<pre data-code-label="Code snippet" class="code-block"><code>name
+  -&gt;
+Input parameter
+
+System.out.println(name)
+  -&gt;
+Action to perform</code></pre>
+<h4 class="answer-label">Common usage</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>Lambda
+  -&gt;
+Collections
+  -&gt;
+Iterate / Filter / Transform data</code></pre>
+<h4 class="answer-label">Important Interview Point</h4>
+<p>A Lambda Expression can be used only where Java expects a Functional Interface.</p></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">DEFAULT METHODS</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Default methods allow us to add a method implementation directly inside an interface. The main purpose was to allow interfaces to evolve without forcing every existing implementation class to implement the newly added method.</p><details class="supporting-notes"><summary>More detail</summary><h4 class="answer-label">Meaning</h4>
+<p>Default methods allow us to add a method implementation directly inside an interface.</p>
+<p>The main purpose was to allow interfaces to evolve without forcing every existing implementation class to implement the newly added method.</p>
+<h4 class="answer-label">Example</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>interface Vehicle {
+default void start() {
+    System.out.println(&quot;Vehicle started.&quot;);
+}
+}
+
+class Car implements Vehicle {
+}
+
+Car car = new Car();
+
+car.start();</code></pre>
+<h4 class="answer-label">Output</h4>
+<p>Vehicle started.</p>
+<p>Here, Car automatically inherits the default start() implementation.</p>
+<h4 class="answer-label">Flow</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>Vehicle
+   |
+   | default start()
+   |
+   v
+  Car
+   |
+   v
+car.start()</code></pre>
+<h4 class="answer-label">Important Interview Question</h4>
+<p>What happens if two interfaces provide the same default method?</p>
+<p>The implementing class must resolve the conflict by overriding the method.</p></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">METHOD REFERENCES</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Method references provide a shorter syntax for calling an existing method. They are mainly used as a replacement for a Lambda Expression when the Lambda only calls an existing method.</p><details class="supporting-notes"><summary>More detail</summary><h4 class="answer-label">Meaning</h4>
+<p>Method references provide a shorter syntax for calling an existing method.</p>
+<p>They are mainly used as a replacement for a Lambda Expression when the Lambda only calls an existing method.</p>
+<h4 class="answer-label">Example using Lambda</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>List&lt;String&gt; names =
+Arrays.asList(&quot;Alice&quot;, &quot;Bob&quot;, &quot;Charlie&quot;);
+
+names.forEach(name -&gt; System.out.println(name));</code></pre>
+<p>Same example using Method Reference:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>names.forEach(System.out::println);</code></pre>
+<p>Comparison:</p>
+<p>Lambda:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>name -&gt; System.out.println(name)</code></pre>
+<p>Method Reference:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>System.out::println</code></pre>
+<p>Common syntax:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>ClassName::methodName</code></pre>
+<h4 class="answer-label">Example</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>System.out::println</code></pre>
+<h4 class="answer-label">Important</h4>
+<p>A method reference does NOT execute the method immediately.</p>
+<p>It provides a reference to the method that can be invoked when required.</p></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">OPTIONAL CLASS</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Optional is a container that may contain a value or may be empty. It was introduced to provide a better way to represent the absence of a value and reduce careless null handling.</p><details class="supporting-notes"><summary>More detail</summary><h4 class="answer-label">Meaning</h4>
+<p>Optional is a container that may contain a value or may be empty.</p>
+<p>It was introduced to provide a better way to represent the absence of a value and reduce careless null handling.</p>
+<h4 class="answer-label">Example</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>Optional&lt;String&gt; optionalName =
+Optional.ofNullable(getName());
+
+if (optionalName.isPresent()) {
+String name = optionalName.get();
+
+System.out.println(&quot;Name: &quot; + name);
+} else {
+System.out.println(&quot;Name not available.&quot;);
+}</code></pre>
+<h4 class="answer-label">Flow</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>getName()
+   -&gt;
+ofNullable()
+   -&gt;
+Optional
+   -&gt;
+Value present / Empty</code></pre>
+<h4 class="answer-label">Important Interview Point</h4>
+<p>Optional does NOT completely eliminate NullPointerException.</p>
+<p>It provides a better way to explicitly handle the possibility of an absent value.</p>
+<p>Common methods:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Optional.of()
+Optional.ofNullable()
+Optional.empty()
+isPresent()
+ifPresent()
+orElse()
+orElseGet()
+orElseThrow()</code></pre>
+<h4 class="answer-label">Important Difference</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>Optional.of(value)
+Use when the value MUST NOT be null.</code></pre>
+<p>Optional.ofNullable(value)</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Use when the value MAY be null.</code></pre></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">DATE AND TIME API</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> The java.time API provides immutable, clearer types such as LocalDate, LocalTime, and ZonedDateTime. I use it instead of the older mutable Date and Calendar APIs for most new code.</p><details class="supporting-notes"><summary>More detail</summary><p>Java 8 introduced a new Date and Time API in the:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>java.time</code></pre>
+<p>package.</p>
+<p>It provides a cleaner and more modern API compared with the older:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>java.util.Date
+java.util.Calendar</code></pre>
+<p>Common classes:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>LocalDate
+LocalTime
+LocalDateTime
+ZonedDateTime
+Instant
+Duration
+Period</code></pre>
+<h4 class="answer-label">Example</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>LocalDate currentDate = LocalDate.now();
+
+System.out.println(&quot;Current Date: &quot; + currentDate);
+
+LocalDateTime currentDateTime = LocalDateTime.now();
+
+System.out.println(</code></pre>
+<p>&quot;Current Date and Time: &quot; + currentDateTime</p>
+<pre data-code-label="Code snippet" class="code-block"><code>);</code></pre>
+<h4 class="answer-label">Output example</h4>
+<p>Current Date: 2026-09-15</p>
+<p>Current Date and Time: 2026-09-15T09:30:15</p>
+<h4 class="answer-label">Important Interview Point</h4>
+<p>Most java.time classes are immutable and thread-safe.</p>
+<p>This is one reason the Java 8 Date and Time API is preferred over the legacy Date/Calendar APIs.</p></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">COMPLETABLEFUTURE</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> CompletableFuture represents a result that may be completed asynchronously. I can chain dependent work, handle failures, and combine results without blocking after each step.</p><details class="supporting-notes"><summary>More detail</summary><h4 class="answer-label">Meaning</h4>
+<p>CompletableFuture represents the result of an asynchronous computation.</p>
+<p>It provides a way to:</p>
+<ol><li>Run tasks asynchronously</li><li>Chain operations</li><li>Combine multiple asynchronous tasks</li><li>Handle errors</li><li>Process results without blocking unnecessarily</li></ol>
+<h4 class="answer-label">Example</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>CompletableFuture&lt;Integer&gt; future =
+CompletableFuture.supplyAsync(() -&gt; {
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        return 42;
+    });</code></pre>
+<p>future.thenAccept(result -&gt;</p>
+<pre data-code-label="Code snippet" class="code-block"><code>System.out.println(&quot;Result: &quot; + result)
+);</code></pre>
+<h4 class="answer-label">Explanation</h4>
+<p>supplyAsync()</p>
+<p class="arrow-point"><span aria-hidden="true">→</span> </p>
+<p>Runs the task asynchronously</p>
+<p>thenAccept()</p>
+<p class="arrow-point"><span aria-hidden="true">→</span> </p>
+<p>Processes the result when it becomes available</p>
+<h4 class="answer-label">Flow</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>Main Thread
+    |
+    | supplyAsync()
+    v
+Async Task
+    |
+    | computation
+    v
+  Result
+    |
+    v
+thenAccept()
+    |
+    v
+Process Result</code></pre>
+<h4 class="answer-label">Important</h4>
+<p>CompletableFuture is an enhancement over the traditional Future API.</p>
+<p>It supports asynchronous composition and chaining.</p>
+<p>Common methods:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>supplyAsync()
+runAsync()
+thenApply()
+thenAccept()
+thenRun()
+thenCompose()
+thenCombine()
+exceptionally()
+handle()
+allOf()
+anyOf()</code></pre>
+<p>Senior Backend Interview Point:</p>
+<p>In Spring Boot microservices, CompletableFuture can be useful when multiple independent operations can execute concurrently.</p>
+<h4 class="answer-label">Example</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>Request
+   |
+   +----&gt; Service A
+   |
+   +----&gt; Service B
+   |
+   +----&gt; Service C
+   |
+   v
+Combine Results</code></pre>
+<p>Instead of waiting for A, then B, then C sequentially, independent operations can potentially execute concurrently.</p>
+<p>However, thread-pool configuration, timeouts, exception handling and resource limits must be considered in production.</p></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">SENIOR JAVA / SPRING BOOT CONNECTION</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> For a Senior Java/Spring Boot interview, connect Java 8 features to real backend development. This is especially useful when A, B and C are independent operations.</p><details class="supporting-notes"><summary>More detail</summary><p>For a Senior Java/Spring Boot interview, connect Java 8 features to real backend development.</p>
+<p>Lambda:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Collections
+Streams
+Callbacks
+Functional programming</code></pre>
+<p>Functional Interface:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Predicate
+Function
+Consumer
+Supplier
+Custom functional interfaces</code></pre>
+<p>Streams:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>DTO transformation
+Filtering database/API results
+Grouping
+Mapping
+Aggregation</code></pre>
+<p>Optional:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Repository return values
+Null-safe processing
+Service-layer validation</code></pre>
+<p>CompletableFuture:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Parallel API calls
+Asynchronous processing
+Combining independent service calls</code></pre>
+<h4 class="answer-label">Example microservice flow</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>REST Request
+     -&gt;
+Service Layer
+     -&gt;
+Call Service A
+     +
+Call Service B
+     +
+Call Service C
+     -&gt;
+Combine Results
+     -&gt;
+Response</code></pre>
+<p>This is especially useful when A, B and C are independent operations.</p>
+<p>REMEMBER</p>
+<ol><li>Lambda</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Short way to implement a Functional Interface.</p>
+<ol><li>Functional Interface</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Exactly ONE abstract method.</p>
+<ol><li>Stream</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Processes data; does NOT store data.</p>
+<ol><li>Intermediate operation</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Returns another Stream and is lazy.</p>
+<ol><li>Terminal operation</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Produces the final result or side effect.</p>
+<ol><li>Stream</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Can be consumed only once.</p>
+<ol><li>Optional</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Represents a value that may or may not be present.</p>
+<ol><li>Method Reference</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Short form of a Lambda when calling an existing method.</p>
+<ol><li>Default Method</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Method with implementation inside an interface.</p>
+<ol><li>CompletableFuture</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Supports asynchronous computation and composition.</p>
+<p>Most important Stream flow:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Source
+  -&gt;
+stream()
+  -&gt;
+Intermediate Operations
+  -&gt;
+Terminal Operation
+  -&gt;
+Result</code></pre>
+<p>Most important interview distinction:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Collection = Stores data
+
+Stream = Processes data</code></pre>
+<p>Most important Lambda relationship:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Functional Interface
+      -&gt;
+   Lambda
+      -&gt;
+Implementation</code></pre></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Java 8 quick revision</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Lambda Short way to implement a Functional Interface.</p><details class="supporting-notes"><summary>More detail</summary><ol><li>Lambda</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Short way to implement a Functional Interface.</p>
+<ol><li>Functional Interface</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Exactly ONE abstract method.</p>
+<ol><li>Stream</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Processes data; does NOT store data.</p>
+<ol><li>Intermediate operation</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Returns another Stream and is lazy.</p>
+<ol><li>Terminal operation</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Produces the final result or side effect.</p>
+<ol><li>Stream</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Can be consumed only once.</p>
+<ol><li>Optional</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Represents a value that may or may not be present.</p>
+<ol><li>Method Reference</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Short form of a Lambda when calling an existing method.</p>
+<ol><li>Default Method</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Method with implementation inside an interface.</p>
+<ol><li>CompletableFuture</li></ol>
+<p class="arrow-point"><span aria-hidden="true">→</span> Supports asynchronous computation and composition.</p>
+<p>Most important Stream flow:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Source
+  -&gt;
+stream()
+  -&gt;
+Intermediate Operations
+  -&gt;
+Terminal Operation
+  -&gt;
+Result</code></pre>
+<p>Most important interview distinction:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Collection = Stores data
+
+Stream = Processes data</code></pre>
+<p>Most important Lambda relationship:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Functional Interface
+      -&gt;
+   Lambda
+      -&gt;
+Implementation</code></pre></details></div></details></section>
+<section class="chapter" id="functional-interfaces"><div class="section-heading"><div><span class="section-kicker">Study chapter</span><h2>Functional interfaces</h2><p>The single abstract method rule, built-in interfaces, custom interfaces, and interview wording.</p></div></div><details class="topic-panel"><summary><span class="panel-title">Functional Interface — Interview Notes</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> A functional interface has exactly one abstract method, which lets a lambda or method reference provide its implementation. Default and static methods do not count toward that single abstract method.</p><details class="supporting-notes"><summary>More detail</summary><h4 class="answer-label">Meaning</h4>
+<p>An interface that contains exactly ONE abstract method is called a Functional Interface.</p>
+<p>It can contain:</p>
+<ol><li>One abstract method</li><li>Any number of default methods</li><li>Any number of static methods</li></ol>
+<p>Functional Interface is also called:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>SAM Interface
+SAM = Single Abstract Method</code></pre>
+<h4 class="answer-label">Example</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>@FunctionalInterface
+interface Calculator {
+int operate(int a, int b);
+}</code></pre>
+<p>Using Lambda:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Calculator addition = (a, b) -&gt; a + b;
+
+int result = addition.operate(5, 3);
+
+System.out.println(result);</code></pre>
+<h4 class="answer-label">Output</h4>
+<p>8</p>
+<h4 class="answer-label">Flow</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>Functional Interface
+        -&gt;
+    Lambda
+        -&gt;
+Implementation
+        -&gt;
+    Method call</code></pre>
+<h4 class="answer-label">Important</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>@FunctionalInterface is optional, but recommended.</code></pre>
+<p>It tells the compiler that the interface must contain only one abstract method.</p>
+<p>If another abstract method is added, the compiler reports an error.</p><h3 class="source-heading">Built-in and custom functional interfaces</h3><h4 class="source-heading">1. Common functional interfaces</h4>
+<div class="table-wrap"><table><thead><tr><th>Interface</th><th>Purpose</th><th>Main method</th></tr></thead><tbody><tr><td><code>Predicate&lt;T&gt;</code></td><td>Takes input, returns <code>boolean</code></td><td><code>test()</code></td></tr><tr><td><code>Consumer&lt;T&gt;</code></td><td>Takes input, returns nothing</td><td><code>accept()</code></td></tr><tr><td><code>Function&lt;T, R&gt;</code></td><td>Takes input, returns a result</td><td><code>apply()</code></td></tr><tr><td><code>Supplier&lt;T&gt;</code></td><td>Takes no input, supplies a result</td><td><code>get()</code></td></tr></tbody></table></div>
+<h4 class="source-heading">2. Simple examples</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>Predicate&lt;Integer&gt; isEven = n -&gt; n % 2 == 0;
+isEven.test(4); // true
+
+Consumer&lt;String&gt; print = s -&gt; System.out.println(s);
+print.accept(&quot;Trade processed&quot;);
+
+Function&lt;Integer, String&gt; convert = n -&gt; &quot;Trade &quot; + n;
+convert.apply(1001); // &quot;Trade 1001&quot;
+
+Supplier&lt;Double&gt; random = () -&gt; Math.random();
+random.get(); // Returns a random number</code></pre>
+<h4 class="source-heading">3. Custom functional interface</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>@FunctionalInterface
+interface Calculator {
+    int calculate(int a, int b);
+}
+
+Calculator addition = (a, b) -&gt; a + b;
+
+System.out.println(addition.calculate(5, 7)); // 12</code></pre>
+<p>Why use it? A lambda expression provides the implementation of the interface&#39;s single abstract method without writing a separate implementation class.</p>
+<h4 class="source-heading">Interview-ready answer</h4>
+<p>“A functional interface has exactly one abstract method and enables lambda expressions and method references in Java. We can create custom functional interfaces using <code>@FunctionalInterface</code>, or use built-in interfaces such as <code>Predicate</code>, <code>Consumer</code>, <code>Function</code>, and <code>Supplier</code>.”</p>
+<p>Memory trick: Predicate = test, Consumer = consume, Function = transform, Supplier = provide.</p></details></div></details></section>
+<section class="chapter" id="streams-and-operations"><div class="section-heading"><div><span class="section-kicker">Study chapter</span><h2>Streams and operations</h2><p>Stream concepts, lazy evaluation, map vs flatMap, terminal operations, and common interview mistakes.</p></div></div><details class="topic-panel"><summary><span class="panel-title">map() and flatMap()</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> In this example, applies the method reference to each element of the stream, transforming each word into its corresponding length. The resulting stream of lengths is collected into a new list, .</p><details class="supporting-notes"><summary>More detail</summary><p>Differentiate <code>map</code> and <code>flatMap</code> in Java streams with examples:</p>
+<p>Example 1: Using <code>map</code></p>
+<p>Suppose we have a list of words, and we want to create a new list with the lengths of each word:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>List&lt;String&gt; words = Arrays.asList(&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;);
+
+List&lt;Integer&gt; wordLengths = words.stream()
+        .map(String::length)
+        .collect(Collectors.toList());
+
+System.out.println(wordLengths);</code></pre>
+<h4 class="answer-label">Output</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>[5, 6, 6]</code></pre>
+<p>In this example, <code>map</code> applies the <code>String::length</code> method reference to each element of the stream, transforming each word into its corresponding length. The resulting stream of lengths is collected into a new list, <code>wordLengths</code>. The output shows the lengths of the words.</p>
+<p>Example 2: Using <code>flatMap</code> Suppose we have a list of sentences, and we want to create a new list containing all the unique words from those sentences:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>List&lt;String&gt; sentences = Arrays.asList(&quot;Hello world&quot;, &quot;OpenAI is amazing&quot;, &quot;Stream flatMap example&quot;);
+
+List&lt;String&gt; uniqueWords = sentences.stream()
+        .flatMap(sentence -&gt; Arrays.stream(sentence.split(&quot; &quot;)))
+        .distinct()
+        .collect(Collectors.toList());
+
+System.out.println(uniqueWords);</code></pre>
+<h4 class="answer-label">Output</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>[Hello, world, OpenAI, is, amazing, Stream, flatMap, example]</code></pre>
+<p>In this example, <code>flatMap</code> is used to split each sentence into individual words using the <code>sentence -&gt; Arrays.stream(sentence.split(&quot; &quot;))</code> lambda expression. The resulting streams of words are then flattened into a single stream. Finally, <code>distinct</code> is used to filter out duplicate words, and the unique words are collected into a new list, <code>uniqueWords</code>. The output displays the unique words extracted from the sentences.</p>
+<h4 class="answer-label">Summary</h4>
+<ul><li><code>map</code> transforms each element of a stream into another value, resulting in a new stream with the transformed values.</li><li><code>flatMap</code> transforms each element of a stream into a stream of multiple elements, flattening those streams into a single stream.</li><li><code>map</code> maintains a one-to-one mapping between the elements of the original stream and the transformed stream.</li><li><code>flatMap</code> allows a one-to-many mapping, where each element of the original stream can be mapped to multiple elements in the resulting stream.</li></ul></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">STREAM API</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> A Stream pipeline processes data through operations such as filter, map, and collect. Streams do not store data themselves, and intermediate operations are lazy until a terminal operation runs.</p><details class="supporting-notes"><summary>More detail</summary><h4 class="answer-label">Meaning</h4>
+<p>The Stream API provides a way to process collections of data using a declarative and functional style.</p>
+<p>Streams are commonly used for:</p>
+<ol><li>Filtering</li><li>Mapping</li><li>Sorting</li><li>Transforming</li><li>Reducing</li><li>Collecting</li></ol>
+<h4 class="answer-label">Example</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>List&lt;Integer&gt; numbers =
+Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+
+int sum = numbers.stream()
+.filter(n -&gt; n % 2 == 0)
+.mapToInt(n -&gt; n)
+.sum();
+
+System.out.println(sum);</code></pre>
+<h4 class="answer-label">Output</h4>
+<p>30</p>
+<h4 class="answer-label">Flow</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>Collection
+    -&gt;
+stream()
+    -&gt;
+filter()
+    -&gt;
+map()
+    -&gt;
+terminal operation
+    -&gt;
+Result</code></pre>
+<h4 class="answer-label">Important</h4>
+<p>A Stream is NOT a data structure.</p>
+<p>It does not store data.</p>
+<p>It processes data from a source such as:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>List
+Set
+Array
+File
+etc.</code></pre></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">JAVA 8 STREAM OPERATIONS</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Intermediate operations transform or filter a stream lazily; terminal operations trigger processing and produce a result or side effect. A stream can be consumed only once.</p><details class="supporting-notes"><summary>More detail</summary><p>Stream operations are mainly divided into two categories:</p>
+<ol><li>Intermediate Operations</li><li>Terminal Operations</li></ol></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">INTERMEDIATE OPERATIONS</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Intermediate operations transform a Stream into another Stream. They are LAZY.</p><details class="supporting-notes"><summary>More detail</summary><h4 class="answer-label">Meaning</h4>
+<p>Intermediate operations transform a Stream into another Stream.</p>
+<p>They are LAZY.</p>
+<p>This means they are not executed immediately.</p>
+<p>They execute when a terminal operation is invoked.</p>
+<p>Common intermediate operations:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>filter()
+map()
+flatMap()
+distinct()
+sorted()
+limit()
+skip()
+peek()</code></pre>
+<h4 class="answer-label">Example</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>Stream&lt;Integer&gt; stream =
+numbers.stream()
+.filter(n -&gt; n % 2 == 0)
+.map(n -&gt; n * n);</code></pre>
+<p>Here:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>filter()
+    -&gt;
+Intermediate operation
+
+map()
+    -&gt;
+Intermediate operation</code></pre>
+<h4 class="answer-label">Flow</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>numbers
+   -&gt;
+stream()
+   -&gt;
+filter()
+   -&gt;
+map()
+   -&gt;
+Terminal operation</code></pre></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">TERMINAL OPERATIONS</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> A terminal operation produces the final result or performs a final action. Once a terminal operation is executed, the Stream is consumed and cannot be reused.</p><details class="supporting-notes"><summary>More detail</summary><h4 class="answer-label">Meaning</h4>
+<p>A terminal operation produces the final result or performs a final action.</p>
+<p>Once a terminal operation is executed, the Stream is consumed and cannot be reused.</p>
+<p>Common terminal operations:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>forEach()
+collect()
+count()
+min()
+max()
+reduce()
+anyMatch()
+allMatch()
+noneMatch()
+findFirst()
+findAny()</code></pre>
+<h4 class="answer-label">Example</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>List&lt;Integer&gt; numbers =
+Arrays.asList(1, 2, 3, 4, 5);
+
+numbers.stream()
+.filter(n -&gt; n % 2 == 0)
+.forEach(System.out::println);</code></pre>
+<h4 class="answer-label">Output</h4>
+<p>2 4</p>
+<p>Here:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>filter()
+    -&gt;
+Intermediate operation
+
+forEach()
+    -&gt;
+Terminal operation</code></pre></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">COMPLETE STREAM EXAMPLE</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I’d describe the pipeline in order: create a stream, filter the records, transform or sort them, then collect or print the result. The code below shows the complete flow.</p><details class="supporting-notes"><summary>More detail</summary><h4 class="answer-label">Example</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>List&lt;Integer&gt; numbers =
+Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+
+int sum = numbers.stream()
+.filter(n -&gt; n % 2 == 0)
+.map(n -&gt; n * n)
+.mapToInt(Integer::intValue)
+.sum();
+
+System.out.println(sum);</code></pre>
+<h4 class="answer-label">Output</h4>
+<p>220</p>
+<h4 class="answer-label">Explanation</h4>
+<p>Original numbers:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>1 2 3 4 5 6 7 8 9 10</code></pre>
+<p>filter():</p>
+<pre data-code-label="Code snippet" class="code-block"><code>2 4 6 8 10</code></pre>
+<p>map():</p>
+<pre data-code-label="Code snippet" class="code-block"><code>4 16 36 64 100</code></pre>
+<p>sum():</p>
+<pre data-code-label="Code snippet" class="code-block"><code>4 + 16 + 36 + 64 + 100</code></pre>
+<p>Result:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>220</code></pre>
+<h4 class="answer-label">Flow</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>List
+  -&gt;
+stream()
+  -&gt;
+filter()
+  -&gt;
+map()
+  -&gt;
+mapToInt()
+  -&gt;
+sum()
+  -&gt;
+220</code></pre></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">LAZY EVALUATION IN STREAMS</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Intermediate operations are lazy. At this point, filter() has NOT actually processed the elements.</p><details class="supporting-notes"><summary>More detail</summary><p>Intermediate operations are lazy.</p>
+<h4 class="answer-label">Example</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>List&lt;Integer&gt; numbers =
+Arrays.asList(1, 2, 3, 4, 5);
+
+Stream&lt;Integer&gt; stream =
+numbers.stream()
+.filter(n -&gt; {
+System.out.println(&quot;Filtering: &quot; + n);
+return n % 2 == 0;
+});</code></pre>
+<p>At this point, filter() has NOT actually processed the elements.</p>
+<p>Why?</p>
+<p>Because there is no terminal operation.</p>
+<p>Now:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>stream.forEach(System.out::println);</code></pre>
+<p>The stream pipeline is executed.</p>
+<h4 class="answer-label">Flow</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>stream()
+   -&gt;
+filter()
+   -&gt;
+No terminal operation
+   -&gt;
+Nothing is executed</code></pre>
+<p>Then:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>forEach()
+   -&gt;
+Pipeline executes</code></pre>
+<h4 class="answer-label">Important Interview Point</h4>
+<p>Intermediate operations are lazy because Java Streams build a pipeline and delay execution until a terminal operation is requested.</p></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">STREAM CAN BE CONSUMED ONLY ONCE</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Why? Because a Stream is a one-time processing pipeline.</p><details class="supporting-notes"><summary>More detail</summary><h4 class="answer-label">Example</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>Stream&lt;Integer&gt; stream =
+numbers.stream();
+
+stream.forEach(System.out::println);
+
+stream.forEach(System.out::println);   // ERROR</code></pre>
+<p>The second operation causes:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>IllegalStateException:
+stream has already been operated upon or closed</code></pre>
+<p>Why?</p>
+<p>Because a Stream is a one-time processing pipeline.</p>
+<p>Correct approach:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Stream&lt;Integer&gt; stream1 =
+numbers.stream();
+
+stream1.forEach(System.out::println);
+
+Stream&lt;Integer&gt; stream2 =
+numbers.stream();
+
+stream2.forEach(System.out::println);</code></pre>
+<h4 class="answer-label">Flow</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>Collection
+   |
+   +----&gt; Stream 1 -&gt; Terminal operation
+   |
+   +----&gt; Stream 2 -&gt; Terminal operation</code></pre></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">IMPORTANT INTERVIEW QUESTIONS</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Q1. What are the major features introduced in Java 8?</p><details class="supporting-notes"><summary>More detail</summary><p>Q1. What are the major features introduced in Java 8?</p>
+<p>Answer:</p>
+<p>Lambda Expressions, Functional Interfaces, Stream API, Default Methods, Method References, Optional, Date and Time API, and CompletableFuture.</p>
+<p>Q2. What is a Lambda Expression?</p>
+<p>Answer:</p>
+<p>A Lambda Expression is a concise way to provide an implementation of a Functional Interface.</p>
+<p>Q3. What is a Functional Interface?</p>
+<p>Answer:</p>
+<p>An interface with exactly one abstract method is called a Functional Interface. It can contain multiple default and static methods.</p>
+<p>Q4. What is the difference between Lambda and Method Reference?</p>
+<p>Answer:</p>
+<p>A Lambda provides an expression or implementation.</p>
+<p>A Method Reference is a shorter syntax when the Lambda simply calls an existing method.</p>
+<h4 class="answer-label">Example</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>name -&gt; System.out.println(name)</code></pre>
+<p>can become:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>System.out::println</code></pre>
+<p>Q5. What are intermediate operations?</p>
+<p>Answer:</p>
+<p>Operations that transform one Stream into another Stream.</p>
+<p>Examples:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>filter()
+map()
+flatMap()
+sorted()
+distinct()</code></pre>
+<p>They are lazy.</p>
+<p>Q6. What are terminal operations?</p>
+<p>Answer:</p>
+<p>Operations that produce a final result or side effect.</p>
+<p>Examples:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>collect()
+forEach()
+reduce()
+count()
+min()
+max()</code></pre>
+<p>Q7. Why are intermediate operations lazy?</p>
+<p>Answer:</p>
+<p>They are delayed until a terminal operation is invoked. This allows the Stream API to build and optimize the processing pipeline.</p>
+<p>Q8. Can we reuse a Stream?</p>
+<p>Answer:</p>
+<p>No.</p>
+<p>A Stream can be consumed only once.</p>
+<p>Q9. Is Stream a data structure?</p>
+<p>Answer:</p>
+<p>No.</p>
+<p>A Stream is a pipeline for processing data from a source.</p>
+<p>Q10. Does Optional completely eliminate NullPointerException?</p>
+<p>Answer:</p>
+<p>No.</p>
+<p>Optional provides a better way to represent and handle potentially missing values, but incorrect usage can still cause exceptions.</p>
+<p>Q11. Why was CompletableFuture introduced?</p>
+<p>Answer:</p>
+<p>It provides a more powerful API for asynchronous programming, including chaining, combining, and exception handling of asynchronous operations.</p></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">COMMON MISTAKES AND MISCONCEPTIONS</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> A lambda is an expression that can implement a functional interface; it is not itself an interface. I also avoid reusing a stream after a terminal operation.</p><details class="supporting-notes"><summary>More detail</summary><ol><li>Lambda is NOT a Functional Interface.</li></ol>
+<p>Lambda -&gt; Implementation</p>
+<p>Functional Interface -&gt; Target type</p>
+<ol><li>Stream does NOT store data.</li></ol>
+<p>Collection -&gt; Stores data</p>
+<p>Stream -&gt; Processes data</p>
+<ol><li>Intermediate operations are NOT executed immediately.</li></ol>
+<p>filter() map() sorted()</p>
+<p>are lazy until a terminal operation is invoked.</p>
+<ol><li>A Stream cannot normally be reused after a terminal operation.</li></ol>
+<ol><li>Calling run() is NOT the same as starting a new thread.</li></ol>
+<p>start()</p>
+<p class="arrow-point"><span aria-hidden="true">→</span> </p>
+<p>New thread execution</p>
+<p>run()</p>
+<p class="arrow-point"><span aria-hidden="true">→</span> </p>
+<p>Normal method invocation if called directly</p>
+<ol><li>CompletableFuture does NOT automatically mean unlimited parallelism.</li></ol>
+<p>Async execution still depends on the executor/thread pool and available resources.</p></details></div></details></section>
+
+<section class="chapter" id="stream-coding-programs"><div class="section-heading"><div><span class="section-kicker">Study chapter</span><h2>Stream coding programs</h2><p>Twenty string and collection Stream interview programs, with SQL comparisons and code results.</p></div></div><details class="topic-panel"><summary><span class="panel-title">Q1. Find duplicate characters in a String</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I’d count each character, then keep the characters whose count is greater than one. A LinkedHashMap can preserve the order in which characters first appear.</p><pre data-code-label="Code snippet" class="code-block"><code>String str = &quot;programming&quot;;
+
+Set&lt;Character&gt; duplicates = str.chars()
+    .mapToObj(c -&gt; (char) c)
+    .collect(Collectors.groupingBy(
+        Function.identity(), Collectors.counting()))
+    .entrySet().stream()
+    .filter(e -&gt; e.getValue() &gt; 1)
+    .map(Map.Entry::getKey)
+    .collect(Collectors.toSet());
+
+System.out.println(duplicates); // [r, g, m]</code></pre></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Q2. Count the frequency of each character</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I’d group the characters by identity and count each group, for example with Collectors.groupingBy(Function.identity(), Collectors.counting()).</p><pre data-code-label="Code snippet" class="code-block"><code>String str = &quot;banana&quot;;
+
+Map&lt;Character, Long&gt; frequency = str.chars()
+    .mapToObj(c -&gt; (char) c)
+    .collect(Collectors.groupingBy(
+        Function.identity(), Collectors.counting()));
+
+System.out.println(frequency); // {a=3, b=1, n=2}</code></pre></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Q3. Find the first non-repeating character</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I would explain the approach first, then use the example below to walk through the code and its result.</p><details class="supporting-notes"><summary>More detail</summary><pre data-code-label="Code snippet" class="code-block"><code>String str = &quot;swiss&quot;;
+
+Character result = str.chars()
+    .mapToObj(c -&gt; (char) c)
+    .collect(Collectors.groupingBy(
+        Function.identity(), LinkedHashMap::new,
+        Collectors.counting()))
+    .entrySet().stream()
+    .filter(e -&gt; e.getValue() == 1)
+    .map(Map.Entry::getKey)
+    .findFirst()
+    .orElse(null);
+
+System.out.println(result); // w</code></pre>
+<p>Remember: <code>LinkedHashMap</code> preserves insertion order, so <code>findFirst()</code> returns the first character in the original order.</p></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Q4. Find the first repeating character</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I’d scan the characters in encounter order while tracking seen values in a set. The first character that is already in the set is the first repeat.</p><pre data-code-label="Code snippet" class="code-block"><code>String str = &quot;swiss&quot;;
+
+Set&lt;Character&gt; seen = new HashSet&lt;&gt;();
+
+Character result = str.chars()
+    .mapToObj(c -&gt; (char) c)
+    .filter(c -&gt; !seen.add(c))
+    .findFirst()
+    .orElse(null);
+
+System.out.println(result); // s</code></pre></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Q5. Find the character with the highest frequency</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I’d count character frequencies, then select the map entry with the largest count. I’d define a tie rule if multiple characters share the maximum.</p><pre data-code-label="Code snippet" class="code-block"><code>String str = &quot;banana&quot;;
+
+Map.Entry&lt;Character, Long&gt; result = str.chars()
+    .mapToObj(c -&gt; (char) c)
+    .collect(Collectors.groupingBy(
+        Function.identity(), Collectors.counting()))
+    .entrySet().stream()
+    .max(Map.Entry.comparingByValue())
+    .orElseThrow();
+
+System.out.println(result.getKey() + &quot; -&gt; &quot; + result.getValue());
+// a -&gt; 3</code></pre></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Q6. Count vowels in a String</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I’d stream the characters, filter for a, e, i, o, or u (case-insensitively), and count the matches.</p><pre data-code-label="Code snippet" class="code-block"><code>String str = &quot;developer&quot;;
+
+long count = str.toLowerCase().chars()
+    .filter(c -&gt; &quot;aeiou&quot;.indexOf(c) &gt;= 0)
+    .count();
+
+System.out.println(count); // 4</code></pre></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Q7. Reverse a String using Streams</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I’d stream the string’s character indexes in reverse order, map each index to its character, and join the characters into a new string.</p><pre data-code-label="Code snippet" class="code-block"><code>String str = &quot;Java&quot;;
+
+String result = str.chars()
+    .mapToObj(c -&gt; String.valueOf((char) c))
+    .reduce(&quot;&quot;, (a, b) -&gt; b + a);
+
+System.out.println(result); // avaJ</code></pre></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Q8. Check whether a String is a palindrome</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I’d compare characters from both ends moving inward, ignoring case or punctuation if the requirement says to. Any mismatch means it is not a palindrome.</p><pre data-code-label="Code snippet" class="code-block"><code>String str = &quot;madam&quot;;
+
+boolean result = IntStream.range(0, str.length() / 2)
+    .allMatch(i -&gt; str.charAt(i) == str.charAt(str.length() - 1 - i));
+
+System.out.println(result); // true</code></pre></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Q9. Filter Strings starting with &quot;A&quot;</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I’d call filter with startsWith(&quot;A&quot;) and collect the matching strings. If the match should ignore case, I’d normalize the first character or compare case-insensitively.</p><pre data-code-label="Code snippet" class="code-block"><code>List&lt;String&gt; names = List.of(&quot;Arun&quot;, &quot;Bala&quot;, &quot;Anu&quot;, &quot;Kumar&quot;);
+
+List&lt;String&gt; result = names.stream()
+    .filter(n -&gt; n.startsWith(&quot;A&quot;))
+    .collect(Collectors.toList());
+
+System.out.println(result); // [Arun, Anu]</code></pre></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Q10. Convert Strings to uppercase and sort in descending order</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I’d map each string to uppercase, then sort with Comparator.reverseOrder() and collect the result.</p><pre data-code-label="Code snippet" class="code-block"><code>List&lt;String&gt; names = List.of(&quot;java&quot;, &quot;spring&quot;, &quot;angular&quot;);
+
+List&lt;String&gt; result = names.stream()
+    .map(String::toUpperCase)
+    .sorted(Comparator.reverseOrder())
+    .collect(Collectors.toList());
+
+System.out.println(result); // [SPRING, JAVA, ANGULAR]</code></pre></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Q11. Find duplicate words in a sentence</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I’d split the sentence into words, normalize case if needed, count each word, then keep entries with a count greater than one.</p><pre data-code-label="Code snippet" class="code-block"><code>String str = &quot;java spring java kafka spring&quot;;
+
+Set&lt;String&gt; duplicates = Arrays.stream(str.split(&quot;\\s+&quot;))
+    .collect(Collectors.groupingBy(
+        Function.identity(), Collectors.counting()))
+    .entrySet().stream()
+    .filter(e -&gt; e.getValue() &gt; 1)
+    .map(Map.Entry::getKey)
+    .collect(Collectors.toSet());
+
+System.out.println(duplicates); // [java, spring]</code></pre></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Q12. Find the longest word in a sentence</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I’d split the sentence into words and use max with a comparator on word length. I’d handle the empty-input case explicitly.</p><pre data-code-label="Code snippet" class="code-block"><code>String str = &quot;Java is very powerful&quot;;
+
+String result = Arrays.stream(str.split(&quot;\\s+&quot;))
+    .max(Comparator.comparingInt(String::length))
+    .orElse(&quot;&quot;);
+
+System.out.println(result); // powerful</code></pre></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Q13. Sort Strings by length</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I’d sort with Comparator.comparingInt(String::length). If equal-length strings need a stable tie rule, I’d add a secondary comparator.</p><pre data-code-label="Code snippet" class="code-block"><code>List&lt;String&gt; names = List.of(&quot;Spring&quot;, &quot;Java&quot;, &quot;Microservices&quot;);
+
+List&lt;String&gt; result = names.stream()
+    .sorted(Comparator.comparingInt(String::length))
+    .collect(Collectors.toList());
+
+System.out.println(result); // [Java, Spring, Microservices]</code></pre></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Q14. Find the second-longest word</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> with these words, is longest, is second-longest, so the actual output is .</p><details class="supporting-notes"><summary>More detail</summary><pre data-code-label="Code snippet" class="code-block"><code>String str = &quot;Java Spring Boot Microservices&quot;;
+
+String result = Arrays.stream(str.split(&quot;\\s+&quot;))
+    .distinct()
+    .sorted(Comparator.comparingInt(String::length).reversed())
+    .skip(1)
+    .findFirst()
+    .orElse(&quot;&quot;);
+
+System.out.println(result); // Microservices is first, Spring is second</code></pre>
+<p>Correction to the code above: with these words, <code>Microservices</code> is longest, <code>Spring</code> is second-longest, so the actual output is <code>Spring</code>.</p></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Q15. Check whether two Strings are anagrams</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Anagrams contain the same characters with the same frequencies, regardless of order.</p><details class="supporting-notes"><summary>More detail</summary><pre data-code-label="Code snippet" class="code-block"><code>String s1 = &quot;listen&quot;;
+String s2 = &quot;silent&quot;;
+
+boolean result = s1.chars().sorted().boxed().collect(Collectors.toList())
+    .equals(s2.chars().sorted().boxed().collect(Collectors.toList()));
+
+System.out.println(result); // true</code></pre>
+<p>Anagrams contain the same characters with the same frequencies, regardless of order.</p></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Most important patterns to remember</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> These examples use Java 8-compatible collection methods such as , rather than , which was introduced in Java 16.</p><details class="supporting-notes"><summary>More detail</summary><h3 class="source-heading">Most important patterns to remember</h3>
+<div class="table-wrap"><table><thead><tr><th>Interview requirement</th><th>Stream pattern</th></tr></thead><tbody><tr><td>Count each character</td><td><code>groupingBy(identity(), counting())</code></td></tr><tr><td>Find duplicates</td><td><code>filter(e -&gt; e.getValue() &gt; 1)</code></td></tr><tr><td>Find the highest frequency</td><td><code>max(Map.Entry.comparingByValue())</code></td></tr><tr><td>Find the first match</td><td><code>findFirst()</code></td></tr><tr><td>Sort descending</td><td><code>sorted(Comparator.reverseOrder())</code></td></tr><tr><td>Find the longest String</td><td><code>max(Comparator.comparingInt(String::length))</code></td></tr><tr><td>Skip the first result</td><td><code>skip(1)</code></td></tr></tbody></table></div>
+<p>Java 8 note: These examples use Java 8-compatible collection methods such as <code>Collectors.toList()</code>, rather than <code>Stream.toList()</code>, which was introduced in Java 16.</p></details></div></details><h3 class="program-subheading" id="collection-stream-programs">Collection and SQL interview problems</h3><details class="topic-panel"><summary><span class="panel-title">FIND Nth HIGHEST MARK (3rd DISTINCT HIGHEST)</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> To find the third distinct-highest mark, I’d remove duplicates, sort descending, skip two values, and take the next one. A SQL DENSE_RANK query is another clear option.</p><details class="supporting-notes"><summary>More detail</summary><h4 class="answer-label">Java Streams</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>int thirdHighestMark = students.stream()
+        .map(Student::getMark)              // Extract marks
+        .distinct()                         // Remove duplicate marks
+        .sorted(Comparator.reverseOrder())  // Descending order
+        .skip(2)                            // Skip top 2 marks
+        .findFirst()                        // Get 3rd highest
+        .orElseThrow(() -&gt; new IllegalArgumentException(
+                &quot;Not enough unique marks&quot;));</code></pre>
+    <h4 class="answer-label">SQL Equivalent</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>SELECT DISTINCT mark
+FROM students
+ORDER BY mark DESC
+LIMIT 1 OFFSET 2;</code></pre>
+    <h4 class="answer-label">Window Function (DENSE_RANK)</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>SELECT id, name, mark
+FROM (
+    SELECT s.*,
+           DENSE_RANK() OVER (ORDER BY mark DESC) AS ranking
+    FROM students s
+) ranked
+WHERE ranking = 3;</code></pre>
+    <h4 class="answer-label">Java – Find Student Object</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>Student thirdHighestStudent = students.stream()
+        .collect(Collectors.toMap(
+                Student::getMark,
+                Function.identity(),        // Keep Student object
+                (s1, s2) -&gt; s1              // Keep first for duplicate mark
+        ))
+        .values()
+        .stream()
+        .sorted(Comparator.comparingInt(Student::getMark).reversed())
+        .skip(2)
+        .findFirst()
+        .orElseThrow(() -&gt; new IllegalArgumentException(
+                &quot;Not enough unique marks&quot;));</code></pre>
+    <h4 class="answer-label">SQL</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>SELECT id, name, mark
+FROM (
+    SELECT s.*,
+           DENSE_RANK() OVER (ORDER BY mark DESC) AS ranking
+    FROM students s
+) ranked
+WHERE ranking = 3;</code></pre>
+    <h4 class="answer-label">Note</h4>
+    <ul><li>DISTINCT marks → DENSE_RANK()</li><li>Third row including ties → ROW_NUMBER()</li><li>RANK() leaves gaps after ties.</li></ul>
+    <h4 class="answer-label">Quick Reference – Sorting</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>students.stream()
+        .sorted(Comparator.comparing(Student::getName))
+        .collect(Collectors.toList());      // Name ASC
+
+students.stream()
+        .sorted(Comparator.comparing(Student::getName).reversed())
+        .collect(Collectors.toList());      // Name DESC
+
+numbers.stream()
+        .sorted(Comparator.naturalOrder())
+        .collect(Collectors.toList());      // Number ASC
+
+numbers.stream()
+        .sorted(Comparator.reverseOrder())
+        .collect(Collectors.toList());      // Number DESC</code></pre>
+    <h4 class="answer-label">SQL</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>SELECT * FROM students ORDER BY name ASC;
+SELECT * FROM students ORDER BY name DESC;
+SELECT * FROM numbers ORDER BY number ASC;
+SELECT * FROM numbers ORDER BY number DESC;</code></pre></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">COUNT EMPLOYEES BY DEPARTMENT AND GENDER</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Nested groupingBy() → GROUP BY multiple columns. counting() → COUNT(*).</p><details class="supporting-notes"><summary>More detail</summary><h4 class="answer-label">Java Streams</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>Map&lt;String, Map&lt;String, Long&gt;&gt; result = employees.stream()
+        .collect(Collectors.groupingBy(
+                Employee::getDeptName,       // Group by department
+                Collectors.groupingBy(
+                        Employee::getGender, // Group by gender
+                        Collectors.counting() // Count employees
+                )
+        ));</code></pre>
+    <h4 class="answer-label">SQL Equivalent</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>SELECT dept_name,
+       gender,
+       COUNT(*) AS employee_count
+FROM employees
+GROUP BY dept_name, gender
+ORDER BY dept_name, gender;</code></pre>
+    <h4 class="answer-label">SQL – Display Male and Female as Separate Columns</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>SELECT dept_name,
+       SUM(CASE WHEN gender = &#39;Male&#39; THEN 1 ELSE 0 END) AS male_count,
+       SUM(CASE WHEN gender = &#39;Female&#39; THEN 1 ELSE 0 END) AS female_count
+FROM employees
+GROUP BY dept_name;</code></pre>
+    <h4 class="answer-label">Java Result</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>Sales -&gt; {Male=1, Female=1}
+HR    -&gt; {Male=1, Female=1}
+IT    -&gt; {Male=2}</code></pre>
+    <h4 class="answer-label">Note</h4>
+    <ul><li>Nested groupingBy() → GROUP BY multiple columns.</li><li>counting() → COUNT(*).</li></ul></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">FIND DUPLICATE ELEMENTS</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> GROUP BY + HAVING → SQL duplicate detection. Set.add() → Detects previously seen values.</p><details class="supporting-notes"><summary>More detail</summary><h4 class="answer-label">Java – Approach A: Grouping By</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>List&lt;Integer&gt; duplicates = numbers.stream()
+        .collect(Collectors.groupingBy(
+                n -&gt; n,
+                LinkedHashMap::new,          // Preserve insertion order
+                Collectors.counting()
+        ))
+        .entrySet()
+        .stream()
+        .filter(entry -&gt; entry.getValue() &gt; 1) // Keep duplicates
+        .map(Map.Entry::getKey)                // Extract number
+        .collect(Collectors.toList());</code></pre>
+    <h4 class="answer-label">SQL Equivalent</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>SELECT number, COUNT(*) AS frequency
+FROM numbers
+GROUP BY number
+HAVING COUNT(*) &gt; 1
+ORDER BY MIN(id);  -- If id represents original insertion order</code></pre>
+    <h4 class="answer-label">Java – Approach B: Set Filter</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>Set&lt;Integer&gt; uniqueItems = new HashSet&lt;&gt;();
+
+List&lt;Integer&gt; duplicates = numbers.stream()
+        .filter(n -&gt; !uniqueItems.add(n)) // Already exists
+        .distinct()                       // Return once
+        .collect(Collectors.toList());</code></pre>
+    <h4 class="answer-label">Note</h4>
+    <ul><li>GROUP BY + HAVING → SQL duplicate detection.</li><li>Set.add() → Detects previously seen values.</li><li>DISTINCT → Removes repeated results.</li></ul></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">FIND HIGHEST FREQUENCY ELEMENT (MOST OCCURRING)</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> LIMIT 1 returns one highest-frequency result. RANK() = 1 returns all tied highest-frequency results.</p><details class="supporting-notes"><summary>More detail</summary><h4 class="answer-label">Java Streams</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>Map.Entry&lt;Integer, Long&gt; mostFrequent = numbers.stream()
+        .collect(Collectors.groupingBy(
+                n -&gt; n,
+                Collectors.counting()      // Count occurrences
+        ))
+        .entrySet()
+        .stream()
+        .max(Map.Entry.comparingByValue()) // Highest frequency
+        .orElseThrow(() -&gt; new NoSuchElementException(
+                &quot;Stream data is empty&quot;));
+
+System.out.println(mostFrequent.getKey());   // Number
+System.out.println(mostFrequent.getValue()); // Frequency</code></pre>
+    <h4 class="answer-label">SQL Equivalent</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>SELECT number, COUNT(*) AS frequency
+FROM numbers
+GROUP BY number
+ORDER BY frequency DESC
+LIMIT 1;</code></pre>
+    <h4 class="answer-label">SQL – Using RANK()</h4>
+    <pre data-code-label="Code snippet" class="code-block"><code>SELECT number, frequency
+FROM (
+    SELECT number,
+           COUNT(*) AS frequency,
+           RANK() OVER (ORDER BY COUNT(*) DESC) AS ranking
+    FROM numbers
+    GROUP BY number
+) result
+WHERE ranking = 1;</code></pre>
+    <h4 class="answer-label">Note</h4>
+    <ul><li>LIMIT 1 returns one highest-frequency result.</li><li>RANK() = 1 returns all tied highest-frequency results.</li><li>Java max() returns one maximum entry, not all ties.</li></ul></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Find the first duplicate element</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I’d scan the values once while tracking which elements have already appeared. The first value that is already in the set is the first duplicate; LinkedHashSet preserves encounter order.</p><details class="supporting-notes"><summary>More detail</summary><pre data-code-label="Code snippet" class="code-block"><code>List&lt;Integer&gt; numbers = List.of(1, 2, 3, 4, 5, 5, 6, 6, 6);
+
+Integer firstDuplicate = numbers.stream()
+        .collect(Collectors.groupingBy(</code></pre>
+<p>Function.identity(), LinkedHashMap::new, Collectors.counting()</p>
+<pre data-code-label="Code snippet" class="code-block"><code>        ))
+        .entrySet()
+        .stream()
+        .filter(entry -&gt; entry.getValue() &gt; 1)
+        .map(entry -&gt; entry.getKey())
+        .findFirst()
+        .orElse(null);
+
+System.out.println(firstDuplicate); // 5</code></pre></details></div></details>
+<details class="topic-panel"><summary><span class="panel-title">QUICK STREAM METHOD REVISION</span><span class="reveal-label">Open notes</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I use filter to keep matching elements, map to transform them, and a terminal operation such as collect, count, or reduce to produce the result.</p><pre data-code-label="Code snippet" class="code-block"><code>filter()       -&gt; WHERE
+map()          -&gt; SELECT / column transformation
+distinct()     -&gt; DISTINCT
+sorted()       -&gt; ORDER BY
+skip(n)        -&gt; OFFSET
+limit(n)       -&gt; LIMIT
+count()        -&gt; COUNT()
+max()          -&gt; MAX()
+min()          -&gt; MIN()
+groupingBy()   -&gt; GROUP BY
+counting()     -&gt; COUNT(*)
+findFirst()    -&gt; First row / LIMIT 1
+reduce()       -&gt; SUM() / aggregation (depending on operation)
+forEach()      -&gt; Processing each result in application
+peek()         -&gt; No direct SQL equivalent (debugging)</code></pre></div></details></section><footer class="page-footer"><a href="company-interview-questions.html">Company Interview Questions</a><span>Java 8 · Interview preparation</span></footer></main></div></div></body></html>
+
+
+
+

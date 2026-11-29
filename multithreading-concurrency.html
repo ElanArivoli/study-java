@@ -1,0 +1,670 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f6f5f1"><title>Java Multithreading &amp; Concurrency | Interview Prep</title><style>
+  :root {
+    color-scheme: light;
+    --ink: #17231f;
+    --muted: #66736d;
+    --paper: #f6f5f1;
+    --surface: #fffefa;
+    --line: #e6e7df;
+    --green: #286b52;
+    --green-dark: #1b4e3c;
+    --green-soft: #e8f1eb;
+    --lime: #c9e57b;
+    --gold: #e9b96a;
+    --shadow: 0 16px 40px rgba(31, 47, 38, .06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 28px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--green-dark); }
+  .app-shell { min-height: 100vh; }
+  .topbar { height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px, 5vw, 72px); background: rgba(255,254,250,.88); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+  .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; background: var(--green); color: white; font-size: 14px; letter-spacing: -.07em; }
+  .top-note { color: var(--muted); font-size: 13px; }
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); max-width: 1440px; margin: 0 auto; padding: 42px clamp(20px, 5vw, 72px) 90px; }
+  .sidebar { align-self: start; position: sticky; top: 28px; padding: 9px 0; }
+  .side-label { margin: 0 0 12px 12px; color: #8a948e; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .course-name { margin: 0 0 20px 12px; font-size: 15px; font-weight: 750; letter-spacing: -.02em; }
+  .nav-list { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+  .nav-list a { display: flex; gap: 11px; align-items: center; padding: 10px 12px; border-radius: 10px; color: #53615a; font-size: 13px; font-weight: 600; text-decoration: none; transition: background .18s ease, color .18s ease; }
+  .nav-list a:hover { background: #eceee8; color: var(--ink); }
+  .nav-list a[aria-current="page"] { background: var(--green-soft); color: var(--green-dark); font-weight: 750; }
+  .nav-icon { display: inline-grid; width: 22px; height: 22px; place-items: center; border-radius: 7px; background: rgba(36,90,67,.08); font-size: 11px; }
+  .sidebar-rule { height: 1px; margin: 24px 12px; background: var(--line); }
+  .side-foot { margin: 0 12px; color: var(--muted); font-size: 12px; }
+  main { min-width: 0; max-width: 900px; }
+  .breadcrumbs { display: flex; gap: 9px; align-items: center; margin: 0 0 20px; color: #8a948e; font-size: 12px; font-weight: 600; }
+  .breadcrumbs a { color: var(--muted); text-decoration: none; }
+  .breadcrumbs span:last-child { color: var(--green-dark); }
+  .hero { position: relative; overflow: hidden; padding: clamp(28px, 5vw, 52px); border-radius: 20px; background: var(--green-dark); color: #fff; box-shadow: var(--shadow); }
+  .hero::after { position: absolute; right: -70px; top: -130px; width: 350px; height: 350px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; box-shadow: 0 0 0 36px rgba(255,255,255,.035), 0 0 0 72px rgba(255,255,255,.025); content: ""; }
+  .eyebrow { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+  .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); content: ""; }
+  h1 { position: relative; z-index: 1; max-width: 640px; margin: 0; font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -.055em; }
+  .hero-copy { position: relative; z-index: 1; max-width: 590px; margin: 17px 0 0; color: rgba(255,255,255,.75); font-size: 15px; }
+  .hero-meta { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+  .pill { padding: 6px 11px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; color: rgba(255,255,255,.88); font-size: 11px; font-weight: 650; }
+  .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 42px 0 18px; }
+  .section-heading h2 { margin: 0; font-size: 23px; line-height: 1.25; letter-spacing: -.04em; }
+  .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+  .question { margin: 16px 0; padding: clamp(22px, 3vw, 32px); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 5px 18px rgba(31,47,38,.025); }
+  .question-top { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+  .question-number { display: grid; flex: 0 0 auto; width: 32px; height: 32px; place-items: center; border-radius: 10px; background: var(--green-soft); color: var(--green-dark); font-size: 12px; font-weight: 800; }
+  .question-label { color: #819087; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .question h2 { margin: 0 0 15px; font-size: clamp(21px, 3vw, 27px); line-height: 1.28; letter-spacing: -.04em; }
+  .question p { margin: 12px 0; color: #46544c; }
+  .question p:last-child { margin-bottom: 0; }
+  .answer-callout { margin: 18px 0 22px; padding: 16px 18px; border-left: 3px solid var(--green); border-radius: 0 10px 10px 0; background: #f2f6f1; color: #284b3a; font-size: 15px; font-weight: 550; }
+  .breakdown { margin-top: 27px; padding-top: 25px; border-top: 1px solid var(--line); }
+  .breakdown-intro { margin: 0 0 22px !important; color: var(--muted) !important; font-size: 14px; }
+  .part { margin-top: 27px; }
+  .part h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 13px; color: var(--green-dark); font-size: 13px; font-weight: 800; letter-spacing: .035em; }
+  .part h3::after { height: 1px; flex: 1; background: var(--line); content: ""; }
+  .step { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 11px; padding: 13px 0; border-bottom: 1px solid #eff0eb; }
+  .step:last-child { border-bottom: 0; }
+  .step-number { padding-top: 2px; color: #9aa49d; font-size: 11px; font-weight: 800; }
+  .step strong { display: block; color: var(--ink); font-size: 14px; line-height: 1.5; }
+  .step p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .step ul { display: flex; flex-wrap: wrap; gap: 7px; margin: 9px 0 0; padding: 0; list-style: none; }
+  .step li { padding: 3px 9px; border: 1px solid #e8ebe4; border-radius: 6px; background: #fafbf8; color: #56635c; font-size: 12px; }
+  .table-wrap { overflow-x: auto; margin-top: 20px; border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 13px; text-align: left; }
+  th, td { padding: 12px 15px; border-bottom: 1px solid #eceee8; vertical-align: top; }
+  th { background: #f4f6f1; color: #53645a; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { color: var(--ink); font-weight: 700; }
+  .page-footer { display: flex; justify-content: space-between; gap: 18px; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); color: #87928b; font-size: 11px; }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; gap: 25px; padding-top: 22px; }
+    .sidebar { position: static; padding: 0; }
+    .side-label, .course-name, .sidebar-rule, .side-foot { display: none; }
+    .nav-list { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; }
+    .nav-list a { white-space: nowrap; }
+    .top-note { display: none; }
+  }
+  @media (max-width: 540px) {
+    .topbar { height: 62px; }
+    .brand { font-size: 14px; }
+    .layout { padding-right: 16px; padding-left: 16px; }
+    .hero { border-radius: 15px; }
+    .question { border-radius: 13px; }
+    .section-heading { align-items: start; flex-direction: column; }
+    th, td { padding: 10px 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  /* Finishing details */
+  body { background: radial-gradient(ellipse at 78% 5%, rgba(201,229,123,.12), transparent 28rem), var(--paper); }
+  .topbar { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); }
+  .brand-mark { box-shadow: inset 0 -3px 0 rgba(0,0,0,.13); }
+  .layout { align-items: start; }
+  .sidebar { border-right: 1px solid var(--line); padding-right: 18px; }
+  .nav-list a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--green); }
+  .hero { background: linear-gradient(125deg, #173e31 0%, #245941 58%, #347452 100%); }
+  .hero::before { position: absolute; right: 45px; bottom: 27px; z-index: 1; color: rgba(255,255,255,.12); content: "{ }"; font: 700 68px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: -.12em; transform: rotate(-8deg); }
+  .hero-copy { font-size: 16px; line-height: 1.7; }
+  .section-heading { margin-top: 46px; }
+  .question { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .question:hover { transform: translateY(-2px); border-color: #d8e1d6; box-shadow: var(--shadow); }
+  .question-top { margin-bottom: 18px; }
+  .question-number { box-shadow: inset 0 0 0 1px rgba(40,107,82,.08); }
+  .answer-callout { position: relative; padding: 18px 20px 18px 22px; line-height: 1.7; }
+  .breakdown { margin-top: 34px; }
+  .breakdown .section-heading { margin: 0 0 12px; }
+  .breakdown .section-heading h2 { font-size: 20px; }
+  .part { padding: 17px 18px 12px; border: 1px solid #eceee8; border-radius: 12px; background: #fcfcf9; }
+  .part h3 { margin-bottom: 10px; }
+  .step { grid-template-columns: 38px minmax(0, 1fr); }
+  .step-number { display: inline-grid; width: 27px; height: 24px; place-items: center; border-radius: 7px; background: #f0f2ed; color: #64746a; }
+  .step p { line-height: 1.6; }
+  .table-wrap { box-shadow: 0 5px 18px rgba(31,47,38,.025); }
+  tbody tr:hover { background: #f8faf6; }
+  :focus-visible { outline: 3px solid #87ad63; outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: #dcebb5; color: #173e31; }
+  @media (max-width: 820px) {
+    .sidebar { border-right: 0; padding-right: 0; }
+    .nav-list a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--green); }
+  }
+  @media (max-width: 540px) {
+    .hero::before { right: 20px; bottom: 16px; font-size: 48px; }
+    .part { padding: 13px 12px 8px; }
+    .question:hover { transform: none; }
+  }
+  .question-bank { margin-top: 54px; }
+  .question-bank > .section-heading { margin-bottom: 20px; }
+  .question-bank .question { scroll-margin-top: 92px; }
+  .answer-details summary::marker { color: var(--green); }
+  .answer-details[open] summary { margin-bottom: 13px; }
+  .answer-details pre { overflow-x: auto; margin: 0; padding: 15px; border-radius: 10px; background: #f5f6f1; color: #46544c; font: 13px/1.7 inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .menu-toggle { display: flex; justify-content: flex-end; margin: 0 0 20px; }
+  .menu-toggle input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  .menu-toggle label { display: inline-flex; align-items: center; gap: 8px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); cursor: pointer; font-size: 11px; font-weight: 700; }
+  .menu-toggle label:hover { background: #eceee8; color: var(--ink); }
+  .toggle-icon { display: inline-grid; width: 18px; height: 18px; place-items: center; border-radius: 5px; background: var(--green-soft); color: var(--green-dark); font-size: 17px; line-height: 1; transition: transform .2s ease; }
+  .menu-toggle input:focus-visible + label { outline: 3px solid #87ad63; outline-offset: 3px; }
+  .nav-text { min-width: 0; }
+  .layout:has(#compact-menu:checked) { grid-template-columns: 66px minmax(0, 1fr); }
+  .layout:has(#compact-menu:checked) main { margin-inline: auto; }
+  .layout:has(#compact-menu:checked) .sidebar { padding-right: 8px; }
+  .layout:has(#compact-menu:checked) .menu-toggle { justify-content: center; }
+  .layout:has(#compact-menu:checked) .toggle-text,
+  .layout:has(#compact-menu:checked) .side-label,
+  .layout:has(#compact-menu:checked) .course-name,
+  .layout:has(#compact-menu:checked) .sidebar-rule,
+  .layout:has(#compact-menu:checked) .side-foot,
+  .layout:has(#compact-menu:checked) .nav-text { display: none; }
+  .layout:has(#compact-menu:checked) .toggle-icon { transform: rotate(180deg); }
+  .layout:has(#compact-menu:checked) .nav-list a { justify-content: center; padding: 9px 4px; }
+  .layout:has(#compact-menu:checked) .nav-icon { flex: 0 0 30px; width: 30px; height: 30px; }
+  @media (max-width: 820px) {
+    .menu-toggle { margin-bottom: 10px; }
+    .layout:has(#compact-menu:checked) { grid-template-columns: 1fr; }
+    .layout:has(#compact-menu:checked) .sidebar { padding-right: 0; }
+    .layout:has(#compact-menu:checked) .nav-list a { justify-content: center; padding: 8px; }
+  }
+  .memory-points { display: grid; gap: 8px; margin: 0; padding-left: 23px; }
+  .memory-points li { padding-left: 3px; color: #284b3a; line-height: 1.65; }
+  .memory-points li::marker { color: var(--green); font-weight: 800; }
+  .memory-points pre { overflow-x: auto; margin: 8px 0 2px; padding: 12px 14px; border: 1px solid #e6e9e1; border-radius: 9px; background: #f5f6f1; color: #33483b; font: 12px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+  .extra-question .question-top { margin-bottom: 10px; }
+  .extra-question h2 { margin-top: 0; }
+  .banking-example { margin: 14px 0 4px; }
+  .banking-example summary { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid #e2e8de; border-radius: 7px; background: #f8faf6; color: var(--green); cursor: pointer; font-size: 11px; font-weight: 750; list-style: none; }
+  .banking-example summary::-webkit-details-marker { display: none; }
+  .banking-example summary::before { content: "+"; font-size: 14px; line-height: 1; }
+  .banking-example[open] summary::before { content: "−"; }
+  .banking-example pre { max-width: 100%; overflow-x: auto; margin: 8px 0 0; padding: 12px 14px; border: 1px solid #e6e9e1; border-radius: 9px; background: #f5f6f1; color: #33483b; font: 12px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+  .banking-example pre { white-space: pre; tab-size: 4; }
+  .banking-example code { font: inherit; }
+  @media (max-width: 540px) { .banking-example pre { max-width: calc(100vw - 92px); } }
+  .example-output { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e6e9e1; }
+  .example-output h4 { margin: 0 0 7px; color: #76837a; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .example-output pre { margin: 0; padding: 10px 12px; border-radius: 8px; background: #edf2eb; color: #3e5245; font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+  .thread-question-list { margin-top: 28px; }
+  .thread-question h3 { margin: 0 0 14px; font-size: 19px; line-height: 1.35; letter-spacing: -.025em; }
+  .thread-answer { color: #46544c; font-size: 14px; line-height: 1.75; white-space: normal; }
+  .thread-answer br { display: block; content: ""; margin-top: 7px; }
+  .thread-code { overflow-x: auto; max-width: 100%; margin: 14px 0; padding: 16px 18px; border: 1px solid #e3e8df; border-radius: 10px; background: #17231f; color: #e5f0e7; font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; tab-size: 4; }
+  .thread-code code { font: inherit; }
+  .thread-answer p { margin: 0 0 10px; }
+  .thread-answer p { margin: 14px 0 20px; padding: 16px 18px; border-left: 3px solid var(--green); border-radius: 0 10px 10px 0; background: #f2f6f1; color: #284b3a; font-size: 15px; font-weight: 550; line-height: 1.7; }
+
+  .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+  .topic-card { display: block; padding: 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: 0 5px 18px rgba(31,47,38,.025); transition: transform .2s ease, box-shadow .2s ease; }
+  .topic-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .topic-card h2 { margin: 10px 0; font-size: 23px; line-height: 1.25; letter-spacing: -.04em; }
+  .topic-card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .topic-count { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .child-nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0; }
+  .child-nav a { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--green); font-size: 12px; font-weight: 700; text-decoration: none; }
+  .child-nav a[aria-current="page"] { background: var(--green-soft); border-color: #d7e5d9; }
+  @media (max-width: 600px) { .topic-grid { grid-template-columns: 1fr; } }
+  .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+  .topic-card { display: block; padding: 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: 0 5px 18px rgba(31,47,38,.025); transition: transform .2s ease, box-shadow .2s ease; }
+  .topic-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .topic-card h2 { margin: 10px 0; font-size: 23px; line-height: 1.25; letter-spacing: -.04em; }
+  .topic-card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .topic-count { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  @media (max-width: 600px) { .topic-grid { grid-template-columns: 1fr; } }
+  .source-answer { display: block; }
+  .source-answer p { margin: 0 0 9px; }
+  .source-answer p:last-child { margin-bottom: 0; }  
+  
+  .thread-points { display: grid; gap: 8px; margin: 0; padding-left: 25px; color: #284b3a; font-size: 14px; line-height: 1.7; }
+  .thread-points > li { padding-left: 3px; }
+  .thread-points > li::marker { color: var(--green); font-weight: 800; }
+  .thread-points .code-point { padding-left: 0; list-style: none; margin-left: -25px; }
+  .thread-points .thread-code { margin: 8px 0; }
+  .thread-question .source-answer > p { margin: 0 0 12px; }
+  .thread-code-list .thread-code { margin: 8px 0; }
+.practice-answer{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.practice-answer>summary{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #dce6db;border-radius:8px;background:#f7faf5;color:var(--green-dark);cursor:pointer;font-size:12px;font-weight:750;list-style:none}.practice-answer>summary::-webkit-details-marker{display:none}.practice-answer>summary:after{content:"+";font-size:15px;line-height:1}.practice-answer[open]>summary:after{content:"−"}.practice-answer[open]>summary{margin-bottom:13px}.practice-answer:focus-within>summary{outline:3px solid #87ad63;outline-offset:3px}.code-legend{margin:14px 0 22px;padding:12px 15px;border:1px solid #e2e8de;border-radius:9px;background:#f6f8f3;color:#5c6a61;font-size:12px;line-height:1.6}.code-legend strong{color:var(--green-dark)}pre[data-code-label]::before{display:block;margin:0 0 8px;color:#9cae9f;font:800 9px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;content:attr(data-code-label)}.version-note{margin:16px 0;padding:12px 15px;border-left:3px solid var(--green);border-radius:0 9px 9px 0;background:#f2f6f1;color:#526057;font-size:13px;line-height:1.65}.prep-path{margin:38px 0 6px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.prep-path h2{margin:0;font-size:21px;letter-spacing:-.035em}.prep-path>p{margin:5px 0 17px;color:var(--muted);font-size:13px}.prep-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0;padding:0;list-style:none;counter-reset:prep}.prep-steps li{counter-increment:prep;display:grid;grid-template-columns:29px minmax(0,1fr);gap:9px;align-items:start;padding:11px 0;border-top:1px solid #eff0eb}.prep-steps li:before{content:counter(prep,decimal-leading-zero);color:var(--green);font-size:11px;font-weight:850;padding-top:3px}.prep-steps a{color:var(--ink);font-size:13px;font-weight:750;text-decoration:none}.prep-steps a:hover{color:var(--green)}.prep-steps span{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.5}@media(max-width:600px){.prep-steps{grid-template-columns:1fr}.prep-path{padding:18px}}  .thread-comparison { width: 100%; margin: 16px 0; border-collapse: collapse; font-size: 14px; }
+  .thread-comparison th, .thread-comparison td { padding: 11px 13px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .thread-comparison thead th { background: var(--green-soft); color: var(--green-dark); font-weight: 750; }
+  .thread-comparison tbody th { background: #f8f8f3; color: var(--ink); font-weight: 700; }
+  .thread-detail-label { margin: 16px 0 6px !important; color: var(--green-dark) !important; }
+</style></head><body><div class="app-shell"><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">IP</span><span>Interview Prep</span></a><span class="top-note">Core Java · Interview track</span></header><div class="layout"><aside class="sidebar"><p class="side-label">Your learning path</p><p class="course-name">Java Interview Track</p><p class="side-label">Core Java</p><nav><ul class="nav-list"><li><a href="collections.html"><span class="nav-icon">01</span><span class="nav-text">Collections</span></a></li><li><a href="multithreading-concurrency.html"><span class="nav-icon">02</span><span class="nav-text">Multithreading &amp; Concurrency</span></a></li><li><a href="core-java-interview-questions.html"><span class="nav-icon">03</span><span class="nav-text">Core Java Questions</span></a></li><li><a href="company-interview-questions.html"><span class="nav-icon">04</span><span class="nav-text">Company Interview Questions</span></a></li><li><a href="java-interview-revision-notes.html"><span class="nav-icon">05</span><span class="nav-text">Revision Notes</span></a></li><li><a href="microservices-interview-questions.html"><span class="nav-icon">06</span><span class="nav-text">Microservices</span></a></li><li><a href="angular-interview-questions.html"><span class="nav-icon">07</span><span class="nav-text">Angular</span></a></li><li><a href="spring.html"><span class="nav-icon">08</span><span class="nav-text">Spring</span></a></li></ul></nav><div class="sidebar-rule"></div><p class="side-foot">Core concepts, explained one interview question at a time.</p></aside><main><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Java Interview Track</a><span>/</span><span>Core Java</span><span>/</span><span>Multithreading &amp; Concurrency</span></nav><header class="hero"><div class="eyebrow">Core Java · Study guide</div><h1>Java Multithreading and Concurrency Interview Questions</h1><p class="hero-copy">Review thread fundamentals, synchronization, and Java concurrency utilities with interview-focused answers and examples.</p><div class="hero-meta"><span class="pill">85 questions</span><span class="pill">Threads &amp; concurrency</span></div></header><div class="section-heading"><div><h2>Questions and answers</h2><p>Definitions, comparisons, and code examples.</p></div></div><p class="code-legend"><strong>Code labels:</strong> “Code snippet” focuses on the relevant fragment. “Runnable Java example” includes a <code>main</code> entry point; imports or external dependencies may still be needed. Output is shown where included.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<article class="question thread-question" id="thread-question-1"><h2>1) What is multithreading?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Multithreading runs multiple threads concurrently, allowing an application to handle independent work while threads share the process resources.</p><details class="supporting-notes"><summary>More detail</summary><p>Multithreading is a process of executing multiple threads simultaneously. Multithreading is used to obtain the multitasking. It consumes less memory and gives the fast and efficient performance. Its main advantages are:</p>
+<ol class="thread-points"><li>Threads share the same address space.</li><li>A thread is lightweight process.</li><li>The cost of communication between two processes is low.</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-2"><h2>2) What is the thread?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> A thread is a lightweight subprocess. It is a separate path of execution because each thread runs in a different stack frame. A process may contain multiple threads. Threads share the process resources, but still, they execute independently.</p></div></details></article>
+<article class="question thread-question" id="thread-question-3"><h2>3) Differentiate between process and thread?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Processes have separate address spaces; threads share their process address space and usually switch with less overhead.</p><details class="supporting-notes"><summary>More detail</summary><p>There are the following differences between the process and thread.</p>
+<pre data-code-label="Code snippet" class="thread-code"><code>A Program in the execution is called the process whereas; A thread is a subset of the process
+Processes are independent whereas threads are the subset of process.
+Process have different address space in memory, while threads contain a shared address space.
+Context switching is faster between the threads as compared to processes.
+Inter-process communication is slower and expensive than inter-thread communication.
+Any change in Parent process doesn&#39;t affect the child process whereas changes in parent thread can affect the child thread.</code></pre></details></div></details></article>
+<article class="question thread-question" id="thread-question-4"><h2>4) What do you understand by inter-thread communication?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The process of communication between synchronized threads is termed as inter-thread communication.</p><details class="supporting-notes"><summary>More detail</summary><ol class="thread-points"><li>Inter-thread communication is used to avoid thread polling in Java.</li><li>The thread is paused running in its critical section, and another thread is allowed to enter (or lock) in the same critical section to be executed.</li><li>It can be achieved by using the wait(), notify(), and notifyAll() methods.</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-5"><h2>5) What is the purpose of the wait() method in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The wait() method is provided by the Object class in Java. It is used for inter-thread communication. The java.lang.Object.wait() method is used to pause the current thread, and wait until another thread does not call the notify() or notifyAll() method. Its syntax is given below.</p><details class="supporting-notes"><summary>More detail</summary>
+<pre data-code-label="Code snippet" class="thread-code"><code>public final void wait()</code></pre></details></div></details></article>
+<article class="question thread-question" id="thread-question-6"><h2>6) Why wait() method must be called from the synchronized block?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> We must call the wait() method otherwise it will throw java.lang.IllegalMonitorStateException exception. Moreover, we need wait() method for inter-thread communication with notify() and notifyAll() method. Therefore, it must be present in the synchronized block for the proper and correct communication.</p></div></details></article>
+<article class="question thread-question" id="thread-question-7"><h2>7) What are the advantages of multithreading?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Multithreading programming has the following advantages:</p><details class="supporting-notes"><summary>More detail</summary>
+<p>Multithreading allows an application/program to be always reactive for input, even already running with some background tasks.</p>
+<ol class="thread-points"><li>Multithreading allows the faster execution of tasks, as threads execute independently.</li><li>Multithreading provides better utilization of cache memory as threads share the common memory resources.</li><li>Multithreading reduces the number of the required server as one server can execute multiple threads at a time.</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-8"><h2>8) Explain lifecycle of a Thread?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> A thread can have one of the following states during execution:</p><details class="supporting-notes"><summary>More detail</summary>
+<p>New: In this state, a Thread class object is created using a new operator, but the thread is not alive. Thread does nott start until we call the start() method.</p>
+<p>Runnable: In this state, the thread is ready to run after calling the start() method. However, the thread is not yet selected by the thread scheduler.</p>
+<p>Running: In this state, the thread scheduler picks the thread from the ready state, and starts running.</p>
+<p>Waiting/Blocked: In this state, a thread is not running but still alive, or it is waiting for the other thread to finish.</p>
+<p>Dead/Terminated: A thread is in terminated or dead state, if it satisfies any of the following condition:</p>
+<ol class="thread-points"><li>If it exits normally. It happens when the code of the thread has been entirely executed by the program.</li><li>Because there occurred some unusual erroneous event, like a segmentation fault or an unhandled exception.</li><li>Java thread life cycle</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-9"><h2>9) What is the difference between preemptive scheduling and time slicing?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> In preemptive scheduling, the highest priority task executes until it enters the waiting or dead states or a higher priority task comes into existence. In time slicing, a task executes for a predefined slice of time and then re-enters the pool of ready tasks. The scheduler then determines which task should execute next, based on priority and other factors.</p></div></details></article>
+<article class="question thread-question" id="thread-question-10"><h2>10) What is context switching?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> In Context switching the state of the process (or thread) is stored so that it can be restored and execution can be resumed from the same point later. Context switching enables the multiple processes to share the same CPU.</p></div></details></article>
+<article class="question thread-question" id="thread-question-11"><h2>11) Differentiate between the Thread class and Runnable interface for creating a Thread?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The Thread can be created by using two ways.</p><details class="supporting-notes"><summary>More detail</summary>
+<ol class="thread-points"><li>By extending the Thread class</li><li>By implementing the Runnable interface</li><li>However, the primary differences between both the ways are given below:</li></ol>
+<pre data-code-label="Code snippet" class="thread-code"><code>By extending the Thread class, we cannot extend any other class, as Java does not allow multiple inheritances while implementing the Runnable interface; we can also extend other base class (if required).
+By extending the Thread class, each of thread creates the unique object and associates with it while implementing the Runnable interface; multiple threads share the same object
+Thread class provides various inbuilt methods such as getPriority(), isAlive() and more while the Runnable interface provides a single method, i.e., run().</code></pre></details></div></details></article>
+<article class="question thread-question" id="thread-question-12"><h2>12) What does join() method?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The join() method waits for a thread to die. In other words, it causes the currently running threads to stop executing until the thread it joins with completes its task. The join() method is overloaded in Thread class in the following ways.</p><details class="supporting-notes"><summary>More detail</summary>
+<pre data-code-label="Code snippet" class="thread-code"><code>public void join()throws InterruptedException
+public void join(long milliseconds)throws InterruptedException</code></pre></details></div></details></article>
+<article class="question thread-question" id="thread-question-13"><h2>13) Describe the purpose and working of the sleep() method.</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The sleep() method in Java is used to block a thread for a particular time, which means it pause the execution of a thread for a specific time. There are the following two methods to achieve the same:</p><details class="supporting-notes"><summary>More detail</summary>
+<p class="thread-detail-label"><strong>Syntax</strong></p>
+<pre data-code-label="Code snippet" class="thread-code"><code>public static void sleep(long milliseconds)throws InterruptedException
+public static void sleep(long milliseconds, int nanos) throws InterruptedException
+Working of sleep() Method</code></pre>
+<p>When we call the sleep() method, it pauses the execution of the current thread for the given time and gives priority to another thread (if available). Moreover, when the waiting time completed then again previous thread changes its state from waiting to runnable and comes in running state, and the whole process works so on until the execution does not complete.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-14"><h2>14) What is the difference between wait() and sleep() method?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> wait() is an Object method that releases the monitor; sleep() is a Thread method and does not release a held monitor.</p><details class="supporting-notes"><summary>More detail</summary><table class="thread-comparison">
+<thead><tr><th scope="col">Aspect</th><th scope="col">wait()</th><th scope="col">sleep()</th></tr></thead>
+<tbody>
+<tr><th scope="row">Declared in</th><td>The wait() method is defined in Object class.</td><td>The sleep() method is defined in Thread class.</td></tr>
+<tr><th scope="row">Lock behavior</th><td>The wait() method releases the lock.</td><td>The sleep() method does not release the lock.</td></tr>
+</tbody></table></details></div></details></article>
+<article class="question thread-question" id="thread-question-15"><h2>15) Is it possible to start a thread twice?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> No, we cannot restart the thread, once a thread started and executed, it goes to the Dead state. Therefore, if we try to start a thread twice, it will give a RuntimeException &quot;java.lang.IllegalThreadStateException&quot;. Consider the following example.</p><details class="supporting-notes"><summary>More detail</summary>
+<pre data-code-label="Code snippet" class="thread-code"><code>public class Multithread1 extends Thread
+{
+public void run()
+{
+try {
+System.out.println(&quot;thread is executing now........&quot;);
+} catch(Exception e) {
+}
+}
+public static void main (String[] args) {
+Multithread1 m1= new Multithread1();
+m1.start();
+m1.start();
+}
+}
+Output</code></pre>
+<ol class="thread-points"><li>thread is executing now........</li><li>Exception in thread &quot;main&quot; java.lang.IllegalThreadStateException</li><li>at java.lang.Thread.start(Thread.java:708)</li><li>at Multithread1.main(Multithread1.java:13)</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-16"><h2>16) Can we call the run() method instead of start()?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Yes, calling run() method directly is valid, but it will not work as a thread instead it will work as a normal object. There will not be context-switching between the threads. When we call the start() method, it internally calls the run() method that creates a new stack for a thread while directly calling the run() will not create a new stack.</p></div></details></article>
+<article class="question thread-question" id="thread-question-17"><h2>17) What about the daemon threads?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The daemon threads are the low priority threads that provide the background support and services to the user threads. Daemon thread gets automatically terminated by the JVM if the program remains with the daemon thread only, and all other user threads are ended/died. There are two methods for daemon thread available in the Thread class:</p><details class="supporting-notes"><summary>More detail</summary>
+<pre data-code-label="Code snippet" class="thread-code"><code>public void setDaemon(boolean status): It used to mark the thread daemon thread or a user thread.
+public boolean isDaemon(): It checks the thread is daemon or not.</code></pre></details></div></details></article>
+<article class="question thread-question" id="thread-question-18"><h2>18) Can we make the user thread as daemon thread if the thread is started?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> No, if we do such, it will throw IllegalThreadStateException. Therefore, we can only create a daemon thread before starting the thread.</p><details class="supporting-notes"><summary>More detail</summary>
+<pre data-code-label="Code snippet" class="thread-code"><code>class Testdaemon1 extends Thread{
+public void run(){
+System.out.println(&quot;Running thread is daemon...&quot;);
+}
+public static void main (String[] args) {
+Testdaemon1 td= new Testdaemon1();
+td.start();
+setDaemon(true);// It will throw the exception: td.
+}
+}
+Output</code></pre>
+<ol class="thread-points"><li>Running thread is daemon...</li><li>Exception in thread &quot;main&quot; java.lang.IllegalThreadStateException</li><li>at java.lang.Thread.setDaemon(Thread.java:1359)</li><li>at Testdaemon1.main(Testdaemon1.java:8)</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-19"><h2>19) What is shutdown hook?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The shutdown hook is a thread that is invoked implicitly before JVM shuts down. So we can use it to perform clean up the resource or save the state when JVM shuts down normally or abruptly. We can add shutdown hook by using the following method:</p><details class="supporting-notes"><summary>More detail</summary>
+<pre data-code-label="Code snippet" class="thread-code"><code>public void addShutdownHook(Thread hook){}
+Runtime r=Runtime.getRuntime();
+r.addShutdownHook(new MyThread());
+Some important points about shutdown hooks are :</code></pre>
+<ol class="thread-points"><li>Shutdown hooks initialized but can only be started when JVM shutdown occurred.</li><li>Shutdown hooks are more reliable than the finalizer() because there are very fewer chances that shutdown hooks not run.</li><li>The shutdown hook can be stopped by calling the halt(int) method of Runtime class.</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-20"><h2>20) When should we interrupt a thread?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> We should interrupt a thread when we want to break out the sleep or wait state of a thread. We can interrupt a thread by calling the interrupt() throwing the InterruptedException.</p></div></details></article>
+<article class="question thread-question" id="thread-question-21"><h2>21) What is synchronization?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Synchronization is the capability to control the access of multiple threads to any shared resource. It is used:</p><details class="supporting-notes"><summary>More detail</summary>
+<ol class="thread-points"><li>To prevent thread interference.</li><li>To prevent consistency problem.</li><li>When the multiple threads try to do the same task, there is a possibility of an erroneous result, hence to remove this issue, Java uses the process of synchronization which allows only one thread to be executed at a time. Synchronization can be achieved in three ways:</li></ol>
+<ol class="thread-points"><li>by the synchronized method</li><li>by synchronized block</li><li>by static synchronization</li><li>Syntax for synchronized block</li></ol>
+<pre data-code-label="Code snippet" class="thread-code"><code>synchronized(object reference expression)
+{
+//code block
+}</code></pre></details></div></details></article>
+<article class="question thread-question" id="thread-question-22"><h2>22) What is the purpose of the Synchronized block?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The Synchronized block can be used to perform synchronization on any specific resource of the method. Only one thread at a time can execute on a particular resource, and all other threads which attempt to enter the synchronized block are blocked.</p><details class="supporting-notes"><summary>More detail</summary>
+<pre data-code-label="Code snippet" class="thread-code"><code>Synchronized block is used to lock an object for any shared resource.
+The scope of the synchronized block is limited to the block on which, it is applied. Its scope is smaller than a method.</code></pre></details></div></details></article>
+<article class="question thread-question" id="thread-question-23"><h2>23) Can Java object be locked down for exclusive use by a given thread?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Yes, we can lock an object by putting it in a &quot;synchronized&quot; block. The locked object is inaccessible to any thread other than the one that explicitly claimed it.</p></div></details></article>
+<article class="question thread-question" id="thread-question-24"><h2>24) What is static synchronization?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> If we declare any static method as synchronized, the lock will be on the class not on the object. If we use the synchronized keyword before a method so it will lock the object (one thread can access an object at a time) but if we use static synchronized so it will lock a class (one thread can access a class at a time).</p></div></details></article>
+<article class="question thread-question" id="thread-question-25"><h2>25) What is the difference between notify() and notifyAll() method?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The notify() method is used to unblock one waiting thread whereas notifyAll() method is used to unblock all the threads in waiting state.</p></div></details></article>
+<article class="question thread-question" id="thread-question-26"><h2>26) What is the deadlock situation in programming?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Deadlock is a situation in which every thread is waiting for a resource which is held by some other waiting thread. In this situation, neither of the thread executes nor it gets the chance to be executed. Instead, there exists a universal waiting state among all the threads. Deadlock is a very complicated situation that can break our code at runtime.</p></div></details></article>
+<article class="question thread-question" id="thread-question-27"><h2>27) How to detect a deadlock condition? How can it be avoided?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> We can detect the deadlock condition by running the code on CMD and collecting the Thread Dump, and if any deadlock is present in the code, then a message will appear on prompt (CMD).</p><details class="supporting-notes"><summary>More detail</summary>
+<p>There are the following ways to avoid the deadlock condition in Java:</p>
+<ol class="thread-points"><li>Avoid Nested Lock: Nested lock is the common reason for deadlock. Deadlock occurs when we provide locks to various threads, so we should give one lock to only one thread at particular time.</li><li>Avoid Unnecessary Locks: We must avoid the locks which are not required.</li><li>Using Thread Join: Thread join helps to wait for a thread until another thread does not finish its execution. Therefore, we can avoid deadlock by maximizing the use of join() method.</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-28"><h2>28) What is Thread Scheduler in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> In Java, when we create the threads, they are supervised with the help of a Thread Scheduler that is the part of JVM. Thread scheduler is only responsible for deciding which thread should be executed. Thread scheduler uses two mechanisms for scheduling the threads: Preemptive and Time Slicing.</p><details class="supporting-notes"><summary>More detail</summary>
+<p>Java thread scheduler also works for deciding the following for a thread:</p>
+<ol class="thread-points"><li>It selects the priority of the thread.</li><li>It determines the waiting time for a thread</li><li>It checks the Nature of thread</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-29"><h2>29) Does each thread have its stack in multithreaded programming?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Yes, in multithreaded programming every thread maintains its own or separate stack area in memory due to which every thread is independent of each other.</p></div></details></article>
+<article class="question thread-question" id="thread-question-30"><h2>30) How can we achieved thread safety?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> When a method or class object is used by multiple threads at a time without any race condition, then the class is thread-safe. Thread safety is used to make a program safe to use in multithreaded programming. It can be achieved by the following ways:</p><details class="supporting-notes"><summary>More detail</summary>
+<ol class="thread-points"><li>Using Synchronization</li><li>Using Volatile keyword</li><li>Using Lock Based Mechanism</li><li>Using Atomic Wrapper Classes</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-31"><h2>31) What is race-condition?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> A race condition is a problem which occurs in the multithreaded programming when multiple threads try to execute simultaneously by accessing a shared resource at the same time. The proper use of synchronization can avoid the race condition.</p></div></details></article>
+<article class="question thread-question" id="thread-question-32"><h2>32) What is the volatile keyword in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Volatile keyword is used in multithreaded programming to achieve the thread safety, as a change in one volatile variable is visible to all other threads so one variable can be used by one thread at a time.</p></div></details></article>
+<article class="question thread-question" id="thread-question-33"><h2>33) What do you understand by thread pool?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Java Thread pool represents a group of worker threads, which are waiting for the task to be allocated.</p><details class="supporting-notes"><summary>More detail</summary><ol class="thread-points"><li>Threads in the thread pool are supervised by the service provider which pulls one thread from the pool and assign a job to it.</li><li>After completion of the given task, thread again came to the thread pool.</li><li>The size of the thread pool depends on the total number of threads kept at reserve for execution.</li><li>The advantages of the thread pool are :</li></ol>
+<ol class="thread-points"><li>Performance can be enhanced.</li><li>Better system stability can occur.</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-34"><h2>34) What is the difference between user-level and kernel-level threads?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> User-level threads are managed by the application, and the operating system is unaware of their existence. On the other hand, Kernel-level threads are managed by the operating system kernel, providing better support for multitasking and parallel execution.</p></div></details></article>
+<article class="question thread-question" id="thread-question-35"><h2>35) Explain the concept of race conditions in multithreading and how they can be mitigated.</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Race conditions occur when the outcome of a program depends on the timing or interleaving of multiple threads accessing shared resources. They can be mitigated using synchronization mechanisms like locks, atomic variables, or by using immutable data structures.</p></div></details></article>
+<article class="question thread-question" id="thread-question-36"><h2>36) What is the significance of the volatile keyword in Java multithreading?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The volatile keyword ensures that the value of a variable is always read from and written to main memory, rather than from a thread&#39;s cache. It guarantees visibility of changes made by one thread to all other threads, preventing caching-related inconsistencies.</p></div></details></article>
+<article class="question thread-question" id="thread-question-37"><h2>37) How does synchronization impact performance in multithreaded programs?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Synchronization can impact performance due to the overhead of acquiring and releasing locks. Excessive synchronization can lead to contention and reduced parallelism. It is important to balance synchronization to ensure thread safety without sacrificing performance.</p></div></details></article>
+<article class="question thread-question" id="thread-question-38"><h2>38) What is the purpose of the Atomic classes?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The Atomic classes provide atomic operations on variables without requiring explicit synchronization. They are used to perform compound actions like incrementing a counter or updating a shared variable in a thread-safe manner.</p></div></details></article>
+<article class="question thread-question" id="thread-question-39"><h2>39) Explain the concept of thread-local variables and their usage.</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Thread-local variables are variables that have a separate copy for each thread. They are typically used to maintain thread-specific data without the need for synchronization. ThreadLocal class in Java provides support for creating thread-local variables.</p></div></details></article>
+<article class="question thread-question" id="thread-question-40"><h2>40) Can we implement mutual exclusion without using synchronized blocks or methods?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Yes, mutual exclusion can be implemented using other synchronization mechanisms like ReentrantLock or Semaphore by using the java.util.concurrent package. These classes provide more flexibility and features compared to synchronized blocks.</p></div></details></article>
+<article class="question thread-question" id="thread-question-41"><h2>41) Discuss the benefits and limitations of using locks in multithreaded programming.</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Locks provide explicit control over synchronization and can handle more complex scenarios than intrinsic locks (synchronized blocks). However, they require careful management to avoid issues like deadlock and can introduce additional overhead compared to synchronized blocks.</p></div></details></article>
+<article class="question thread-question" id="thread-question-42"><h2>42) What is the Java Memory Model, and how does it relate to multithreading?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The Java Memory Model defines how threads interact through memory. It ensures that changes made by one thread to shared variables are visible to other threads according to specific rules. Understanding the Java Memory Model is crucial for writing correct and efficient multithreaded programs.</p></div></details></article>
+<article class="question thread-question" id="thread-question-43"><h2>43) How does Java handle thread priorities, and what are their implications?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Java provides thread priorities to influence the scheduling order of threads by the thread scheduler. Higher priority threads are scheduled with preference, but priority-based thread scheduling behavior can vary across different platforms and JVM implementations.</p></div></details></article>
+<article class="question thread-question" id="thread-question-44"><h2>44) What is a daemon thread, and how does it differ from user threads?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> A daemon thread is a low-priority thread that runs in the background, providing services to user threads. Unlike user threads, daemon threads do not prevent the JVM from exiting when all user threads have finished executing.</p></div></details></article>
+<article class="question thread-question" id="thread-question-45"><h2>45) Discuss the advantages and disadvantages of using wait() and notify() methods for inter-thread communication.</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Advantages: The wait() and notify() methods provide a simple mechanism for inter-thread communication, allowing threads to efficiently wait for specific conditions. It can be used to implement producer-consumer patterns and other synchronization scenarios.</p><details class="supporting-notes"><summary>More detail</summary>
+<p>Disadvantages: They require proper synchronization using synchronized blocks, and incorrect usage can lead to issues like missed signals or deadlock. Additionally, notify() wakes up only one waiting thread, which may not be desirable in some situations.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-46"><h2>46) Explain the concept of thread safety and why it is important in concurrent programming.</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Thread safety ensures that shared resources are accessed in a manner that avoids race conditions and maintains data consistency. It is crucial in concurrent programming to prevent unpredictable behavior and ensure the correctness of multithreaded programs.</p></div></details></article>
+<article class="question thread-question" id="thread-question-47"><h2>47) What are the challenges associated with debugging multithreaded applications?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Multithreaded applications introduce non-deterministic behavior, making it difficult to reproduce and debug issues. Challenges include race conditions, deadlocks, and thread interleaving that require careful analysis and debugging techniques like thread dumps and synchronization debugging tools.</p></div></details></article>
+<article class="question thread-question" id="thread-question-48"><h2>48) Explain the differences between optimistic and pessimistic locking?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Optimistic locking assumes that conflicts between threads are rare and allows multiple threads to access shared resources concurrently. On the other hand, pessimistic locking, assumes conflicts are common and restricts access to shared resources, typically using locks to enforce mutual exclusion.</p></div></details></article>
+<article class="question thread-question" id="thread-question-49"><h2>49) How does Java support parallelism and concurrency in modern processors with multiple cores?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Java provides support for parallelism and concurrency through features like the Executor framework, ForkJoinPool, and java.util.concurrent package, allowing developers to leverage multiple cores for efficient execution of concurrent tasks.</p></div></details></article>
+<article class="question thread-question" id="thread-question-50"><h2>50) What is the purpose of the Executor framework in Java, and how does it simplify multithreaded programming?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The Executor framework provides a higher-level abstraction for managing thread execution and scheduling tasks. It decouples task submission from execution, simplifies thread management, and allows for easy configuration of thread pools and task execution policies.</p></div></details></article>
+<article class="question thread-question" id="thread-question-51"><h2>51) What are the main components of concurrency API?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Concurrency API can be developed using the class and interfaces of java.util.Concurrent package. There are the following classes and interfaces in java.util.Concurrent package.</p><details class="supporting-notes"><summary>More detail</summary>
+<ol class="thread-points"><li>Executor</li><li>FarkJoinPool</li><li>ExecutorService</li><li>ScheduledExecutorService</li><li>Future</li><li>TimeUnit(Enum)</li><li>CountDownLatch</li><li>CyclicBarrier</li><li>Semaphore</li><li>ThreadFactory</li><li>BlockingQueue</li><li>DelayQueue</li><li>Locks</li><li>Phaser</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-52"><h2>52) What is the Executor interface in Concurrency API in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The Executor interface belong to the package java.util.concurrent. It is an interface used to execute the new task. The execute() method of the Executor interface is used to execute specified command. The syntax of the execute() method is given below.</p><details class="supporting-notes"><summary>More detail</summary>
+<ol class="thread-points"><li>void execute(Runnable command)</li><li>Consider the following example:</li></ol>
+<pre data-code-label="Code snippet" class="thread-code"><code>import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>public class TestThread {
+public static void main(final String[] arguments) throws InterruptedException {
+Executor e = Executors.newCachedThreadPool();
+e.execute(new Thread());
+ThreadPoolExecutor pool = (ThreadPoolExecutor)e;
+pool.shutdown();
+}</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>static class Thread implements Runnable {
+public void run() {
+try {
+Long duration = (long) (Math.random() * 5);
+System.out.println(&quot;Running Thread!&quot;);
+TimeUnit.SECONDS.sleep(duration);
+System.out.println(&quot;Thread Completed&quot;);
+} catch (InterruptedException ex) {
+ex.printStackTrace();
+}
+}
+}
+}
+Output</code></pre>
+<ol class="thread-points"><li>Running Thread!</li><li>Thread Completed</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-53"><h2>53) What is BlockingQueue?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The java.util.concurrent.BlockingQueue is the subinterface of Queue interface. It supports the operations such as waiting for the space availability before inserting a new value or waiting for the queue to become non-empty before retrieving an element from it. Consider the following example.</p><details class="supporting-notes"><summary>More detail</summary>
+<pre data-code-label="Code snippet" class="thread-code"><code>import java.util.Random;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>public class TestThread {</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>public static void main(final String[] arguments) throws InterruptedException {
+BlockingQueue&lt;Integer&gt; queue = new ArrayBlockingQueue&lt;Integer&gt;(10);</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>Insert i = new Insert(queue);
+Retrieve r = new Retrieve(queue);</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>new Thread(i).start();
+new Thread(r).start();</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>Thread.sleep(2000);
+}</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>static class Insert implements Runnable {
+private BlockingQueue&lt;Integer&gt; queue;</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>public Insert(BlockingQueue queue) {
+this.queue = queue;
+}</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>@Override
+public void run() {
+Random random = new Random();</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>try {
+int result = random.nextInt(200);
+Thread.sleep(1000);
+queue.put(result);
+System.out.println(&quot;Added: &quot; + result);</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>result = random.nextInt(10);
+Thread.sleep(1000);
+queue.put(result);
+System.out.println(&quot;Added: &quot; + result);</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>result = random.nextInt(50);
+Thread.sleep(1000);
+queue.put(result);
+System.out.println(&quot;Added: &quot; + result);
+} catch (InterruptedException e) {
+e.printStackTrace();
+}
+}
+}</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>static class Retrieve implements Runnable {
+private BlockingQueue&lt;Integer&gt; queue;</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>public Retrieve(BlockingQueue queue) {
+this.queue = queue;
+}</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>@Override
+public void run() {</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>try {
+System.out.println(&quot;Removed: &quot; + queue.take());
+System.out.println(&quot;Removed: &quot; + queue.take());
+System.out.println(&quot;Removed: &quot; + queue.take());
+} catch (InterruptedException e) {
+e.printStackTrace();
+}
+}
+}
+}
+Output</code></pre>
+<ol class="thread-points"><li>Added: 96</li><li>Removed: 96</li><li>Added: 8</li><li>Removed: 8</li><li>Added: 5</li><li>Removed: 5</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-54"><h2>54) How to implement producer-consumer problem by using BlockingQueue?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The producer-consumer problem can be solved by using BlockingQueue in the following way.</p><details class="supporting-notes"><summary>More detail</summary>
+<pre data-code-label="Code snippet" class="thread-code"><code>import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+public class ProducerConsumerProblem {
+public static void main(String args[]){
+//Creating shared object
+BlockingQueue sharedQueue = new LinkedBlockingQueue();</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>//Creating Producer and Consumer Thread
+Thread prod = new Thread(new Producer(sharedQueue));
+Thread cons = new Thread(new Consumer(sharedQueue));</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>//Starting producer and Consumer thread
+prod.start();
+cons.start();
+}</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>}</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>//Producer Class in Java
+class Producer implements Runnable {</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>private final BlockingQueue sharedQueue;</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>public Producer(BlockingQueue sharedQueue) {
+this.sharedQueue = sharedQueue;
+}</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>@Override
+public void run() {
+for(int i=0; i&lt;10; i++){
+try {
+System.out.println(&quot;Produced: &quot; + i);
+sharedQueue.put(i);
+} catch (InterruptedException ex) {
+Logger.getLogger(Producer.class.getName()).log(Level.SEVERE, null, ex);
+}
+}
+}</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>}</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>//Consumer Class in Java
+class Consumer implements Runnable{</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>private final BlockingQueue sharedQueue;</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>public Consumer (BlockingQueue sharedQueue) {
+this.sharedQueue = sharedQueue;
+}</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>@Override
+public void run() {
+while(true){
+try {
+System.out.println(&quot;Consumed: &quot;+ sharedQueue.take());
+} catch (InterruptedException ex) {
+Logger.getLogger(Consumer.class.getName()).log(Level.SEVERE, null, ex);
+}
+}
+}
+}
+Output</code></pre>
+<ol class="thread-points"><li>Produced: 0</li><li>Produced: 1</li><li>Produced: 2</li><li>Produced: 3</li><li>Produced: 4</li><li>Produced: 5</li><li>Produced: 6</li><li>Produced: 7</li><li>Produced: 8</li><li>Produced: 9</li><li>Consumed: 0</li><li>Consumed: 1</li><li>Consumed: 2</li><li>Consumed: 3</li><li>Consumed: 4</li><li>Consumed: 5</li><li>Consumed: 6</li><li>Consumed: 7</li><li>Consumed: 8</li><li>Consumed: 9</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-55"><h2>55) What is the difference between Java Callable interface and Runnable interface?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The Callable and Runnable interface both are used by the classes which wanted to execute with multiple threads. However, there are the following key differences between the both:</p><details class="supporting-notes"><summary>More detail</summary>
+<ol class="thread-points"><li>A Callable &lt;V&gt; interface can return a result, whereas the Runnable interface cannot return any result.</li><li>A Callable &lt;V&gt; interface can throw a checked exception, whereas the Runnable interface cannot throw checked exception.</li><li>A Callable &lt;V&gt; interface cannot be used prior Java 5 version whereas the Runnable interface can be used.</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-56"><h2>56) What is the Atomic action in Concurrency in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The Atomic action is the operation which can be performed in a single unit of a task without any interference of the other operations.</p><details class="supporting-notes"><summary>More detail</summary><ol class="thread-points"><li>The Atomic action cannot be stopped in between the task. Once started it fill stop after the completion of the task only.</li><li>An increment operation such as a++ does not allow an atomic action.</li><li>All reads and writes operation for the primitive variable (except long and double) are the atomic operation.</li><li>All reads and writes operation for the volatile variable (including long and double) are the atomic operation.</li><li>The Atomic methods are available in java.util.Concurrent package.</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-57"><h2>57) What is Lock interface in Concurrency API in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The java.util.concurrent.locks.Lock interface is used as the synchronization mechanism. It works similar to the synchronized block. There are a few differences between the lock and synchronized block that are given below.</p><details class="supporting-notes"><summary>More detail</summary>
+<ol class="thread-points"><li>Lock interface provides the guarantee of sequence in which the waiting thread will be given the access, whereas the synchronized block does not guarantee it.</li><li>Lock interface provides the option of timeout if the lock is not granted whereas the synchronized block does not provide that.</li><li>The methods of Lock interface, i.e., lock() and unlock() can be called in different methods whereas single synchronized block must be fully contained in a single method.</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-58"><h2>58) Explain the ExecutorService Interface.</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The ExecutorService Interface is the subinterface of Executor interface and adds the features to manage the lifecycle. Consider the following example.</p><details class="supporting-notes"><summary>More detail</summary>
+<pre data-code-label="Code snippet" class="thread-code"><code>import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>public class TestThread {
+public static void main(final String[] arguments) throws InterruptedException {
+ExecutorService e = Executors.newSingleThreadExecutor();</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>try {
+e.submit(new Thread());
+System.out.println(&quot;Shutdown executor&quot;);
+e.shutdown();
+e.awaitTermination(5, TimeUnit.SECONDS);
+} catch (InterruptedException ex) {
+System.err.println(&quot;tasks interrupted&quot;);
+} finally {</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>if (!e.isTerminated()) {
+System.err.println(&quot;cancel non-finished tasks&quot;);
+}
+e.shutdownNow();
+System.out.println(&quot;shutdown finished&quot;);
+}
+}</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>static class Task implements Runnable {</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>public void run() {</code></pre>
+<pre data-code-label="Code snippet" class="thread-code"><code>try {
+Long duration = (long) (Math.random() * 20);
+System.out.println(&quot;Running Task!&quot;);
+TimeUnit.SECONDS.sleep(duration);
+} catch (InterruptedException ex) {
+ex.printStackTrace();
+}
+}
+}
+}
+Output</code></pre>
+<ol class="thread-points"><li>Shutdown executor</li><li>shutdown finished</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-59"><h2>59) What are the differences between Synchronous programming and Asynchronous programming regarding a thread?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Synchronous execution means the caller waits for the current task to finish before proceeding. Asynchronous execution lets the caller continue without waiting for the task to finish.</p><details class="supporting-notes"><summary>More detail</summary><ol class="thread-points"><li>Synchronous execution means the caller waits for the current task to finish before proceeding.</li><li>Asynchronous execution lets the caller continue without waiting for the task to finish. The task may run on a thread pool, an event loop, or another execution mechanism; it does not necessarily require multiple threads.</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-60"><h2>60) What do you understand by Callable and Future in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> In Java 5, Callable interface defined in java.util.concurrent package. It is similar to the Runnable interface.</p><details class="supporting-notes"><summary>More detail</summary><ol class="thread-points"><li>Java Callable Interface: In Java 5, Callable interface defined in java.util.concurrent package. It is similar to the Runnable interface. But it can return a result, and it can throw an Exception. Its single abstract method is call(), which returns a result and may throw an exception. Java Callable can return any object as it uses Generic.</li><li>Syntax:</li><li class="code-point"><pre data-code-label="Code snippet" class="thread-code"><code>public interface Callable&lt;V&gt;</code></pre></li><li>Java Future interface: Java Future interface gives the result of a concurrent process. The Callable interface returns the object of java.util.concurrent.Future.</li><li>Java Future interface provides following methods for implementation.</li><li>cancel(boolean mayInterruptIfRunning): It is used to cancel the execution of the assigned task.</li><li>get(): get() waits for the task to complete if necessary, then returns its result.</li><li>isCancelled(): It returns the Boolean value as it returns true if the task was cancelled before the completion.</li><li>isDone(): It returns true if the job is completed successfully else returns false.</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-61"><h2>61) What is the difference between ScheduledExecutorService and ExecutorService interface?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> ExecutorService extends Executor with task submission, Future results, and lifecycle management. I submit tasks, then shut the service down and await completion when appropriate.</p><details class="supporting-notes"><summary>More detail</summary><p>ExecutorServcie and ScheduledExecutorService both are the interfaces of java.util.Concurrent package but scheduledExecutorService provides some additional methods to execute the Runnable and Callable tasks with the delay or every fixed time period.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-62"><h2>62) Define FutureTask class in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Java FutureTask class provides a base implementation of the Future interface. The result can only be obtained if the execution of one task is completed, and if the computation is not achieved then get method will be blocked.</p><details class="supporting-notes"><summary>More detail</summary><ol class="thread-points"><li>Java FutureTask class provides a base implementation of the Future interface. The result can only be obtained if the execution of one task is completed, and if the computation is not achieved then get method will be blocked. If the execution is completed, then it cannot be re-started and cannot be cancelled.</li><li>Syntax</li><li class="code-point"><pre data-code-label="Code snippet" class="thread-code"><code>public class FutureTask&lt;V&gt; extends Object implements RunnableFuture&lt;V&gt;</code></pre></li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-63"><h2>63) What is a Semaphore?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> A Semaphore is a synchronization primitive that restricts the number of threads that can access a shared resource concurrently. It maintains a set of permits that control access to the resource, allowing a fixed number of threads to acquire permits and execute code that accesses the shared resource.</p><details class="supporting-notes"><summary>More detail</summary><p>A Semaphore is a synchronization primitive that restricts the number of threads that can access a shared resource concurrently. It maintains a set of permits that control access to the resource, allowing a fixed number of threads to acquire permits and execute code that accesses the shared resource.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-64"><h2>64) Explain the concept of a CountdownLatch.</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> CountdownLatch is a synchronization aid that allows one or more threads to wait until a set of operations being performed in other threads completes. It is initialized with a count, and each thread decrements the count when it completes its operation.</p><details class="supporting-notes"><summary>More detail</summary><p>CountdownLatch is a synchronization aid that allows one or more threads to wait until a set of operations being performed in other threads completes. It is initialized with a count, and each thread decrements the count when it completes its operation. Threads waiting on the latch are released when the count reaches zero.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-65"><h2>65) What is a CyclicBarrier and how is it used?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> A CyclicBarrier is a synchronization aid that allows a group of threads to wait at a predefined barrier until all threads reach the barrier before proceeding. Once all threads have reached the barrier, they are released simultaneously.</p><details class="supporting-notes"><summary>More detail</summary><p>A CyclicBarrier is a synchronization aid that allows a group of threads to wait at a predefined barrier until all threads reach the barrier before proceeding. Once all threads have reached the barrier, they are released simultaneously. CyclicBarrier can be reset to its initial state after all threads have crossed the barrier.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-66"><h2>66) Discuss the purpose of the Phaser class.</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Phaser is a synchronization barrier that allows multiple threads to synchronize their execution at predefined phases. It provides more flexible synchronization than CountDownLatch and CyclicBarrier, allowing threads to dynamically register and deregister at different phases.</p><details class="supporting-notes"><summary>More detail</summary><p>Phaser is a synchronization barrier that allows multiple threads to synchronize their execution at predefined phases. It provides more flexible synchronization than CountDownLatch and CyclicBarrier, allowing threads to dynamically register and deregister at different phases. Phaser can be used for implementing multi-phase algorithms.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-67"><h2>67) What is the purpose of the Exchanger class?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The Exchanger class provides a synchronization point at which two threads can exchange objects. Each thread calls the exchange() method, providing an object to exchange, and waits until the other thread also calls exchange().</p><details class="supporting-notes"><summary>More detail</summary><p>The Exchanger class provides a synchronization point at which two threads can exchange objects. Each thread calls the exchange() method, providing an object to exchange, and waits until the other thread also calls exchange(). Once both threads have called exchange(), they swap their objects and continue execution.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-68"><h2>68) Explain the concept of thread confinement.</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Thread confinement is a concurrency control technique where a particular data is accessible only by a single thread at a time. It ensures that the data remains consistent and avoids race conditions by preventing concurrent access from multiple threads.</p><details class="supporting-notes"><summary>More detail</summary><p>Thread confinement is a concurrency control technique where a particular data is accessible only by a single thread at a time. It ensures that the data remains consistent and avoids race conditions by preventing concurrent access from multiple threads. Thread confinement can be achieved by encapsulating the data within a thread or using synchronization mechanisms.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-69"><h2>69) What is the purpose of the ReadWriteLock interface?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The ReadWriteLock interface provides a mechanism for controlling access to shared resources in a multi-threaded environment. Unlike traditional locks, ReadWriteLock allows multiple threads to read the resource concurrently while providing exclusive access for writing.</p><details class="supporting-notes"><summary>More detail</summary><p>The ReadWriteLock interface provides a mechanism for controlling access to shared resources in a multi-threaded environment. Unlike traditional locks, ReadWriteLock allows multiple threads to read the resource concurrently while providing exclusive access for writing. It can improve performance in scenarios where reads are more frequent than writes.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-70"><h2>70) Discuss the concept of thread-safe collections.</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Thread-safe collections are data structures provided by the java.util.concurrent package that can be safely accessed and modified by multiple threads concurrently. These collections, such as ConcurrentHashMap and CopyOnWriteArrayList, handle synchronization internally to ensure thread safety without requiring external synchronization by the user.</p><details class="supporting-notes"><summary>More detail</summary><p>Thread-safe collections are data structures provided by the java.util.concurrent package that can be safely accessed and modified by multiple threads concurrently. These collections, such as ConcurrentHashMap and CopyOnWriteArrayList, handle synchronization internally to ensure thread safety without requiring external synchronization by the user.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-71"><h2>71) What is the purpose of the ForkJoinPool class?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> ForkJoinPool is a special-purpose ExecutorService implementation designed for parallelizing recursive divide-and-conquer algorithms. It manages a pool of worker threads that execute tasks using a work-stealing algorithm, where idle threads steal tasks from other threads&#39; queues to maximize CPU utilization and minimize contention.</p><details class="supporting-notes"><summary>More detail</summary><p>ForkJoinPool is a special-purpose ExecutorService implementation designed for parallelizing recursive divide-and-conquer algorithms. It manages a pool of worker threads that execute tasks using a work-stealing algorithm, where idle threads steal tasks from other threads&#39; queues to maximize CPU utilization and minimize contention.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-72"><h2>72) Explain the concept of parallel streams.</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Parallel streams are a feature introduced in Java 8 to leverage multi-core processors for parallel execution of stream operations. They enable automatic parallelization of operations like map, filter, and reduce on collections, distributing the workload across multiple threads for improved performance on multi-core systems.</p><details class="supporting-notes"><summary>More detail</summary><p>Parallel streams are a feature introduced in Java 8 to leverage multi-core processors for parallel execution of stream operations. They enable automatic parallelization of operations like map, filter, and reduce on collections, distributing the workload across multiple threads for improved performance on multi-core systems.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-73"><h2>73) What is the purpose of the CompletableFuture class?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> CompletableFuture is a class introduced in Java 8 to represent a future result of an asynchronous computation. It provides a powerful API for composing asynchronous operations, handling exceptions, and chaining dependent computations.</p><details class="supporting-notes"><summary>More detail</summary><p>CompletableFuture is a class introduced in Java 8 to represent a future result of an asynchronous computation. It provides a powerful API for composing asynchronous operations, handling exceptions, and chaining dependent computations. CompletableFuture supports both synchronous and asynchronous execution, making it versatile for building complex asynchronous workflows.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-74"><h2>74) Discuss the concept of non-blocking algorithms.</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Non-blocking algorithms are concurrency control techniques that ensure progress even in the presence of contention or thread failures without requiring locks or blocking synchronization primitives. They use atomic operations and compare-and-swap (CAS) instructions to perform operations on shared data without blocking threads, leading to better scalability and responsiveness.</p><details class="supporting-notes"><summary>More detail</summary><p>Non-blocking algorithms are concurrency control techniques that ensure progress even in the presence of contention or thread failures without requiring locks or blocking synchronization primitives. They use atomic operations and compare-and-swap (CAS) instructions to perform operations on shared data without blocking threads, leading to better scalability and responsiveness.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-75"><h2>75) What is the purpose of the Phaser class?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Phaser is a synchronization barrier introduced in Java 7 that allows synchronization of threads across multiple phases. It is similar to CountDownLatch and CyclicBarrier but provides more flexibility by allowing dynamic registration and deregistration of parties (threads) at different phases.</p><details class="supporting-notes"><summary>More detail</summary><p>Phaser is a synchronization barrier introduced in Java 7 that allows synchronization of threads across multiple phases. It is similar to CountDownLatch and CyclicBarrier but provides more flexibility by allowing dynamic registration and deregistration of parties (threads) at different phases. Phaser supports both one-shot and cyclic synchronization scenarios.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-76"><h2>76) Discuss the concept of the ThreadLocal class.</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> ThreadLocal is a class provided in Java to create thread-local variables, where each thread has its own independent copy of the variable. ThreadLocal variables are typically used to store thread-specific data without the need for synchronization, improving performance and reducing contention in multithreaded applications.</p><details class="supporting-notes"><summary>More detail</summary><p>ThreadLocal is a class provided in Java to create thread-local variables, where each thread has its own independent copy of the variable. ThreadLocal variables are typically used to store thread-specific data without the need for synchronization, improving performance and reducing contention in multithreaded applications.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-77"><h2>77) What is the purpose of the LockSupport class?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> LockSupport is a utility class provided in Java for low-level thread synchronization. It allows threads to block and unblock based on the availability of permits, similar to wait() and notify() methods, but with more flexibility and control.</p><details class="supporting-notes"><summary>More detail</summary><p>LockSupport is a utility class provided in Java for low-level thread synchronization. It allows threads to block and unblock based on the availability of permits, similar to wait() and notify() methods, but with more flexibility and control. LockSupport can be used to implement custom synchronization primitives and coordination mechanisms between threads.</p></details></div></details></article>
+<article class="question thread-question" id="thread-question-78"><h2>78) How to define the stack size explicitly for a Thread?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> The Thread class provides a constructor through which we can determine the stack size explicitly for the new thread. The effect of the stackSize parameter, if any, is highly platform dependent.</p><details class="supporting-notes"><summary>More detail</summary><ol class="thread-points"><li>The Thread class provides a constructor through which we can determine the stack size explicitly for the new thread.</li><li class="code-point"><pre data-code-label="Code snippet" class="thread-code"><code>new Thread(ThreadGroup group, Runnable target, String name, long stackSize);</code></pre></li><li>The effect of the stackSize parameter, if any, is highly platform dependent. In some platforms, a higher value of stack size may allow a deeper recursion depth before throwing StackOverflowError, and in other platforms, it may not have any effect at all.</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-79"><h2>79) Can we override Thread.start() method?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Yes, we can override the Thread.start() method, but note that overridden method will be executed just like a normal method call executed by the main thread only. It will not seed a new Thread similar to the default start() method.</p><details class="supporting-notes"><summary>More detail</summary><ol class="thread-points"><li>Yes, we can override the Thread.start() method, but note that overridden method will be executed just like a normal method call executed by the main thread only. It will not seed a new Thread similar to the default start() method. Consider the following example.</li><li class="code-point"><pre data-code-label="Code snippet" class="thread-code"><code>class ChildThread extends Thread {
+public void start() {
+System.out.println(&quot;Overriding start() method in ChildThread&quot;);
+}
+public void run(){
+System.out.println(&quot;ChildThread run() method&quot;);
+}
+}</code></pre></li><li>The above code snippet creates a new ChildThread instance and call its start() method. It does not start a new thread and run() method is not executed.</li><li>ChildThread childThread = new ChildThread();</li><li>childThread.start();</li><li>Output:</li><li>Overriding start() method in ChildThread</li><li>To initialize a new Thread, we must call the super.start() method from the child thread; only then the run() method will be executed.</li><li class="code-point"><pre data-code-label="Code snippet" class="thread-code"><code>public void start() {
+super.start();  //Calling Thread.start()
+System.out.println(&quot;Overriding start() method in ChildThread&quot;);
+}</code></pre></li><li>Output:</li><li>Overriding start() method in ChildThread</li><li>ChildThread run() method</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-80"><h2>80) What is thread priority? What is the default thread priority?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> In Java, JVM assigns a number between 1 to 10 to each thread that is known as thread priority. Priority is used by the thread scheduler at the time of thread execution.</p><details class="supporting-notes"><summary>More detail</summary><ol class="thread-points"><li>In Java, JVM assigns a number between 1 to 10 to each thread that is known as thread priority. Priority is used by the thread scheduler at the time of thread execution. While allocating the processor to the thread, the thread scheduler gives the first chance to the thread with the highest priority.</li><li>Note that the default priority for any thread is inherited from the parent thread. The default priority for the main thread is 5, so all the child threads will have the default priority of 5.</li><li>The Thread class defines three constants to represent the min, max, and default priority of any thread.</li><li class="code-point"><pre data-code-label="Code snippet" class="thread-code"><code>Thread.MIN_PRIORITY = 1;
+Thread.NORM_PRIORITY = 5;
+Thread.MAX_PRIORITY = 10;</code></pre></li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-81"><h2>81) What is daemon thread?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> Daemon Threads are the low-priority threads. It executes in the background to provide support for the non-daemon threads (a thread that executes the main logic of the project is called a non-daemon or user thread).</p><details class="supporting-notes"><summary>More detail</summary><ol class="thread-points"><li>Daemon Threads are the low-priority threads. It executes in the background to provide support for the non-daemon threads (a thread that executes the main logic of the project is called a non-daemon or user thread). Daemon Threads in Java are also known as Service Provider Threads.</li><li>Properties of Daemon Threads:</li><li>The life cycle of daemon threads depends on user threads. It provides services to user threads for background supporting tasks.</li><li>They cannot prevent the JVM from exiting when all the user threads finish their execution.</li><li>When all the user threads terminate, JVM terminates Daemon threads automatically.</li><li>It is a thread with the lowest priority possible.</li><li>JVM would not be concerned about whether the Daemon thread is active or not.</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-82"><h2>82) What are the differences between Daemon Thread and User Thread?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> User threads keep the JVM alive until they finish. Daemon threads provide background support and do not prevent JVM shutdown; I set daemon status before starting a thread.</p><details class="supporting-notes"><summary>More detail</summary><ol class="thread-points"><li>Aspect</li><li>Daemon Thread</li><li>User Thread</li><li>Creation</li><li>It is created by JVM.</li><li>It is created by an application.</li><li>Usage</li><li>It provide service to the user threads and always run in the background.</li><li>It is used for foreground and I/O tasks of an application.</li><li>Priority</li><li>These are low-priority threads.</li><li>These are high-priority threads.</li><li>JVM Behavior</li><li>JVM does not wait for daemon threads execution to complete.</li><li>JVM waits till the execution of the user thread is finished.</li><li>Life Cycle</li><li>Its life cycle depends on user thread.</li><li>It has independent life cycle.</li><li>Termination</li><li>Daemon threads are terminated once the last user thread has been terminated.</li><li>User threads are terminated after completing their corresponding jobs.</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-83"><h2>83) Can we declare synchronized method as abstract. If, no why?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> In general, synchronization requires a lock to be acquired before a method can be executed. We know that a lock is an implementation feature.</p><details class="supporting-notes"><summary>More detail</summary><ol class="thread-points"><li>In general, synchronization requires a lock to be acquired before a method can be executed. We know that a lock is an implementation feature. Since an abstract method does not have an implementation (and lock), it cannot be synchronized.</li><li>Hence declaring the synchronized method as abstract makes no sense.</li><li class="code-point"><pre data-code-label="Code snippet" class="thread-code"><code>public abstract synchronized int debitAccount();</code></pre></li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-84"><h2>84) What are the differences between submit() and execute() method?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> submit() execute()</p><details class="supporting-notes"><summary>More detail</summary><ol class="thread-points"><li class="code-point"><pre data-code-label="Code snippet" class="thread-code"><code>ExecutorService interface provides two methods submit() and execute() for submitting the new tasks to thread pool.</code></pre></li><li>submit()</li><li>execute()</li><li>It belongs to the ExecutorService interface.</li><li>It belongs to the Executor interface.</li><li>It can accept both Runnable and Callable.</li><li>It accepts only Runnable.</li><li>Its return type is the Future object for checking if the task is completed, and for obtaining the result of the task or to cancel it.</li><li>Its return type is void.</li></ol></details></div></details></article>
+<article class="question thread-question" id="thread-question-85"><h2>85) How do you create and use Streams in Java 8 concurrency?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p class="interview-answer"><strong>Interview answer:</strong> In Java 8, Streams API provides a way to work with large collections of data in parallel. We can use the stream() method of a collection or the Stream.of() method to create a stream.</p><details class="supporting-notes"><summary>More detail</summary><p>In Java 8, Streams API provides a way to work with large collections of data in parallel. We can use the stream() method of a collection or the Stream.of() method to create a stream. We can use a variety of intermediate operations like filter() or map() to manipulate the data in the stream before using a terminal operation like forEach() or collect() to obtain the final result.</p></details></div></details></article>
+</main><footer class="page-footer"><a href="index.html">Java Interview Track</a><span>Core Java</span></footer></div></div></body></html>
+
+
+
+

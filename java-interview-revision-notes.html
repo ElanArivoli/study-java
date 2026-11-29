@@ -1,0 +1,1015 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5f1"><title>Java Interview Revision Notes</title><style>
+:root{color-scheme:light;--ink:#17231f;--muted:#66736d;--paper:#f6f5f1;--surface:#fffefa;--line:#e6e7df;--green:#286b52;--green-dark:#1b4e3c;--green-soft:#e8f1eb;--lime:#c9e57b;--shadow:0 16px 40px rgba(31,47,38,.06)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);background:rgba(255,254,250,.9);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:750;letter-spacing:-.03em}.brand-mark{display:grid;width:36px;height:36px;place-items:center;border-radius:11px;background:var(--green);color:#fff;font-size:14px}.top-note{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,5vw,72px);max-width:1440px;margin:0 auto;padding:42px clamp(20px,5vw,72px) 90px}.sidebar{align-self:start;position:sticky;top:28px;padding:9px 0}.side-label{margin:0 0 12px 12px;color:#8a948e;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.course-name{margin:0 0 20px 12px;font-size:15px;font-weight:750;letter-spacing:-.02em}.nav-list{display:grid;gap:5px;margin:0;padding:0;list-style:none}.nav-list a{display:flex;gap:11px;align-items:center;padding:10px 12px;border-radius:10px;color:#53615a;font-size:13px;font-weight:600;text-decoration:none}.nav-list a:hover{background:#eceee8;color:var(--ink)}.nav-list a[aria-current=page]{background:var(--green-soft);color:var(--green-dark);font-weight:750}.nav-icon{display:inline-grid;width:22px;height:22px;place-items:center;border-radius:7px;background:rgba(36,90,67,.08);font-size:11px}.sidebar-rule{height:1px;margin:24px 12px;background:var(--line)}.side-foot{margin:0 12px;color:var(--muted);font-size:12px}main{min-width:0;max-width:1000px;margin:0 auto;width:100%}.breadcrumbs{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 20px;color:#8a948e;font-size:12px;font-weight:600}.breadcrumbs a{color:var(--muted);text-decoration:none}.hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,52px);border-radius:20px;background:var(--green-dark);color:#fff;box-shadow:var(--shadow)}.hero:after{position:absolute;right:-70px;top:-130px;width:350px;height:350px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 36px rgba(255,255,255,.035),0 0 0 72px rgba(255,255,255,.025);content:""}.eyebrow{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.eyebrow:before{width:7px;height:7px;border-radius:50%;background:var(--lime);content:""}h1{position:relative;z-index:1;max-width:700px;margin:0;font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.055em}.hero-copy{position:relative;z-index:1;max-width:660px;margin:17px 0 0;color:rgba(255,255,255,.76);font-size:15px}.hero-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}.pill{padding:6px 11px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:rgba(255,255,255,.9);font-size:11px;font-weight:650}.quick-links{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 8px}.quick-links a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--green-dark);font-size:12px;font-weight:650;text-decoration:none}.quick-links a:hover{border-color:#b9cfbf;background:var(--green-soft)}.chapter{scroll-margin-top:24px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:40px 0 15px;padding-top:4px}.section-heading h2{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.04em}.section-heading p{margin:5px 0 0;color:var(--muted);font-size:13px}.section-kicker{color:#87938b;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.topic-panel{margin:11px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 5px 18px rgba(31,47,38,.025);overflow:hidden}.topic-panel[open]{box-shadow:0 9px 25px rgba(31,47,38,.055)}.topic-panel summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;cursor:pointer;list-style:none}.topic-panel summary::-webkit-details-marker{display:none}.topic-panel summary:hover{background:#fcfcf8}.panel-title{font-size:15px;font-weight:730;line-height:1.45}.reveal-label{color:var(--green);font-size:11px;font-weight:750;white-space:nowrap}.reveal-label:after{content:" +"}.topic-panel[open] .reveal-label:after{content:" −"}.panel-body{padding:4px clamp(20px,4vw,32px) 26px;border-top:1px solid #eff0eb;color:#45544b;font-size:14px}.panel-body p{margin:11px 0}.panel-body ul,.panel-body ol{padding-left:23px;margin:10px 0 16px}.panel-body li{padding:3px 0}.source-heading{margin:22px 0 8px;color:var(--green-dark);font-size:17px;line-height:1.35}.source-heading:first-child{margin-top:18px}.answer-label{margin:22px 0 6px;color:var(--green-dark);font-size:11px;font-weight:850;letter-spacing:.11em;text-transform:uppercase}.arrow-point{padding-left:3px}.arrow-point span{color:var(--green);font-weight:850}.code-block{overflow-x:auto;margin:13px 0 17px;padding:16px 18px;border:1px solid #273a31;border-radius:11px;background:#17231f;color:#e7f2e9;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;tab-size:4}.panel-body code:not(pre code){padding:2px 5px;border-radius:5px;background:#f0f3ed;color:#254c38;font: .92em ui-monospace,SFMono-Regular,Consolas,monospace}.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:collapse;background:var(--surface);font-size:13px;text-align:left}th,td{padding:11px 13px;border-bottom:1px solid #eceee8;vertical-align:top}th{background:#f4f6f1;color:#53645a;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}tr:last-child td{border-bottom:0}blockquote{margin:14px 0;padding:12px 16px;border-left:3px solid var(--green);border-radius:0 9px 9px 0;background:#f2f6f1;color:#284b3a}.page-footer{display:flex;justify-content:space-between;gap:18px;margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:#87928b;font-size:11px}@media(max-width:820px){.layout{grid-template-columns:1fr;gap:24px;padding-top:22px}.sidebar{position:static;padding:0}.side-label,.course-name,.sidebar-rule,.side-foot{display:none}.nav-list{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}.nav-list a{white-space:nowrap}.top-note{display:none}}@media(max-width:480px){.topic-panel summary{padding:15px}.panel-body{font-size:13px}.code-block{font-size:11px}}
+.program-subheading{margin:30px 0 10px;padding-top:18px;border-top:1px solid var(--line);color:var(--green-dark);font-size:16px;letter-spacing:-.02em}.source-file{margin:17px 0 10px!important;color:#89948d!important;font-size:11px!important}.related-link{margin-top:10px!important;font-size:12px;font-weight:700}.related-link a{color:var(--green-dark);text-decoration:none}.related-link a:hover{text-decoration:underline}.source-divider{margin:22px 0;border:0;border-top:1px solid var(--line)}.code-legend{margin:14px 0 22px;padding:12px 15px;border:1px solid #e2e8de;border-radius:9px;background:#f6f8f3;color:#5c6a61;font-size:12px;line-height:1.6}.code-legend strong{color:var(--green-dark)}pre[data-code-label]::before{display:block;margin:0 0 8px;color:#9cae9f;font:800 9px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;content:attr(data-code-label)}.version-note{margin:16px 0;padding:12px 15px;border-left:3px solid var(--green);border-radius:0 9px 9px 0;background:#f2f6f1;color:#526057;font-size:13px;line-height:1.65}.prep-path{margin:38px 0 6px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.prep-path h2{margin:0;font-size:21px;letter-spacing:-.035em}.prep-path>p{margin:5px 0 17px;color:var(--muted);font-size:13px}.prep-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0;padding:0;list-style:none;counter-reset:prep}.prep-steps li{counter-increment:prep;display:grid;grid-template-columns:29px minmax(0,1fr);gap:9px;align-items:start;padding:11px 0;border-top:1px solid #eff0eb}.prep-steps li:before{content:counter(prep,decimal-leading-zero);color:var(--green);font-size:11px;font-weight:850;padding-top:3px}.prep-steps a{color:var(--ink);font-size:13px;font-weight:750;text-decoration:none}.prep-steps a:hover{color:var(--green)}.prep-steps span{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.5}@media(max-width:600px){.prep-steps{grid-template-columns:1fr}.prep-path{padding:18px}}</style></head><body><div class="app-shell"><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">IP</span><span>Interview Prep</span></a><span class="top-note">Java · Revision library</span></header><div class="layout"><aside class="sidebar"><p class="side-label">Your learning path</p><p class="course-name">Java Interview Track</p><p class="side-label">Study sections</p><nav aria-label="Java study sections"><ul class="nav-list"><li><a href="collections.html"><span class="nav-icon">01</span><span>Collections</span></a></li><li><a href="multithreading-concurrency.html"><span class="nav-icon">02</span><span>Multithreading</span></a></li><li><a href="core-java-interview-questions.html"><span class="nav-icon">03</span><span>Core Java</span></a></li><li><a href="company-interview-questions.html"><span class="nav-icon">04</span><span>Company Questions</span></a></li><li><a href="java-8-interview-questions.html"><span class="nav-icon">05</span><span>Java 8 Deep Dive</span></a></li><li><a href="java-interview-revision-notes.html" aria-current="page"><span class="nav-icon">06</span><span>Revision Notes</span></a></li><li><a href="microservices-interview-questions.html"><span class="nav-icon">07</span><span class="nav-text">Microservices</span></a></li><li><a href="angular-interview-questions.html"><span class="nav-icon">08</span><span class="nav-text">Angular</span></a></li><li><a href="spring.html"><span class="nav-icon">09</span><span class="nav-text">Spring</span></a></li></ul></nav><div class="sidebar-rule"></div><p class="side-foot">Unnumbered notes, organized for quick review.</p></aside><main><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Java Interview Track</a><span>/</span><span>Java Interview Revision Notes</span></nav><header class="hero"><div class="eyebrow">Java · Revision library</div><h1>Java Interview Revision Notes</h1><p class="hero-copy">Additional notes grouped by topic. Open a note when you want the full source material; existing question numbering stays separate.</p><div class="hero-meta"><span class="pill">18 source notes</span><span class="pill">6 topic groups</span><span class="pill">Unnumbered revision material</span></div></header><nav class="quick-links" aria-label="Jump to a topic group"><a href="#collections-maps">Collections &amp; Maps</a><a href="#core-java-objects">Core Java &amp; Objects</a><a href="#concurrency">Multithreading &amp; Concurrency</a><a href="#java-8">Java 8</a><a href="#design-principles">Design &amp; Architecture</a><a href="#coding-practice">Coding Practice</a></nav><section class="chapter" id="collections-maps"><div class="section-heading"><div><span class="section-kicker">Revision group 01</span><h2>Collections &amp; Maps</h2><p>Collection behavior, ordering, hashing, and map internals.</p><p class="related-link"><a href="collections.html">Review the Collections Framework question bank →</a></p></div></div><p class="code-legend"><strong>Code labels:</strong> “Code snippet” focuses on the relevant fragment. “Runnable Java example” includes a <code>main</code> entry point; imports or external dependencies may still be needed. Output is shown where included.</p><details class="topic-panel"><summary><span class="panel-title">ArrayList vs LinkedList</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: arrayListVsLinkedList.txt</p><h4 class="answer-label">ARRAYLIST GROWTH</h4>
+<hr class="source-divider">
+<ol><li>ArrayList uses an internal array.</li></ol>
+<p>ArrayList creates a larger array.</p>
+<ol><li>When the array becomes full,</li></ol>
+<ol><li>Growth is approximately 50%.</li></ol>
+<p>Formula:</p>
+<p>newCapacity = oldCapacity + (oldCapacity &gt;&gt; 1)</p>
+<p>Equivalent to:</p>
+<p>newCapacity ≈ oldCapacity * 1.5</p>
+<p>Example:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Old capacity = 10
+New capacity = 15
+
+Old capacity = 20
+New capacity = 30</code></pre>
+<p>from the old array to the new array.</p>
+<ol><li>Existing elements are copied</li></ol>
+<ol><li>Old array becomes eligible for GC.</li></ol>
+<h4 class="answer-label">IMPORTANT</h4>
+<p>ArrayList size != capacity</p>
+<p>Size     = Number of elements Capacity = Size of internal array</p>
+<h4 class="answer-label">INTERVIEW</h4>
+<p>ArrayList is dynamically resizable, but the underlying array itself is NOT resized.</p>
+<p>Instead:</p>
+<p>Old Array ↓ Create larger Array ↓ Copy elements ↓ Use new Array</p>
+<p>One important correction to remember: don&#39;t say “the array itself grows.” Say “ArrayList creates a new larger internal array and copies the elements.”</p></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Comparable vs Comparator</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: comparableVsComparator.txt</p><p>Sure. I&#39;ll keep the same <strong>pad format</strong> and put <code>Comparable</code> and <code>Comparator</code> side by side for easy interview revision.</p>
+<pre data-code-label="Code snippet" class="code-block"><code>==================================================
+COMPARABLE vs COMPARATOR - BANKING EXAMPLE
+==================================================
+
+
+==================================================
+1. BANK ACCOUNT CLASS
+==================================================
+
+class BankAccount {
+
+    private int accountNumber;
+    private double balance;
+
+    public BankAccount(int accountNumber, double balance) {
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+    }
+
+    public int getAccountNumber() {
+        return accountNumber;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}
+
+
+==================================================
+2. COMPARABLE
+==================================================
+
+Scenario:
+
+We want BankAccount to have a
+DEFAULT/NATURAL sorting order.
+
+Example:
+
+Sort accounts by balance.
+
+
+==================================================
+BANK ACCOUNT WITH COMPARABLE
+==================================================
+
+class BankAccount implements Comparable&lt;BankAccount&gt; {
+
+    private int accountNumber;
+    private double balance;
+
+    public BankAccount(int accountNumber, double balance) {
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+    }
+
+    public int getAccountNumber() {
+        return accountNumber;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    @Override
+    public int compareTo(BankAccount otherAccount) {
+
+        return Double.compare(
+            this.balance,
+            otherAccount.balance
+        );
+    }
+}
+
+
+==================================================
+SORT USING COMPARABLE
+==================================================
+
+Collections.sort(accounts);
+
+
+Result:
+
+Account 101 → ₹20,000
+Account 103 → ₹50,000
+Account 102 → ₹80,000
+
+
+IMPORTANT:
+
+The BankAccount class was MODIFIED.
+
+We added:
+
+implements Comparable&lt;BankAccount&gt;
+
+and:
+
+compareTo()
+
+
+Comparable defines the
+DEFAULT/NATURAL ordering of the class.
+
+
+==================================================
+3. COMPARATOR
+==================================================
+
+Scenario:
+
+Sometimes we want different sorting.
+
+For example:
+
+1. Sort by balance
+2. Sort by account number
+
+We don&#39;t want to keep changing
+BankAccount class.
+
+
+==================================================
+SORT BY BALANCE USING COMPARATOR
+==================================================
+
+Comparator&lt;BankAccount&gt; balanceComparator =
+    (account1, account2) -&gt;
+        Double.compare(
+            account1.getBalance(),
+            account2.getBalance()
+        );
+
+
+Collections.sort(accounts, balanceComparator);
+
+
+Result:
+
+Account 101 → ₹20,000
+Account 103 → ₹50,000
+Account 102 → ₹80,000
+
+
+==================================================
+SORT BY ACCOUNT NUMBER
+==================================================
+
+Comparator&lt;BankAccount&gt; accountNumberComparator =
+    (account1, account2) -&gt;
+        Integer.compare(
+            account1.getAccountNumber(),
+            account2.getAccountNumber()
+        );
+
+
+Collections.sort(accounts, accountNumberComparator);
+
+
+Result:
+
+Account 101
+Account 102
+Account 103
+
+
+==================================================
+4. IMPORTANT DIFFERENCE
+==================================================
+
+COMPARABLE:
+
+    BankAccount implements Comparable&lt;BankAccount&gt;
+
+    compareTo()
+
+    → Original class is modified
+    → Defines DEFAULT/NATURAL ordering
+    → Usually one natural ordering
+
+
+COMPARATOR:
+
+    BankAccount remains unchanged
+
+    Comparator&lt;BankAccount&gt;
+
+    compare()
+
+    → Original class need not be modified
+    → Defines CUSTOM ordering
+    → Can create multiple sorting rules
+
+
+==================================================
+5. EASY MEMORY
+==================================================
+
+Comparable
+    → &quot;I compare myself&quot;
+
+    BankAccount
+        |
+        +--&gt; compareTo()
+
+
+Comparator
+    → &quot;Someone else compares two objects&quot;
+
+    Comparator
+        |
+        +--&gt; compare()
+
+
+==================================================
+INTERVIEW MEMORY
+==================================================
+
+Comparable
+    → Modify original class
+    → compareTo()
+    → Natural/Default ordering
+
+
+Comparator
+    → Separate from original class
+    → compare()
+    → Custom ordering
+
+
+ONE-LINE MEMORY:
+
+Comparable = Default sorting
+
+Comparator = Custom sorting</code></pre></div></details>
+<details class="topic-panel"><summary><span class="panel-title">HashMap Node and Bucket Internals</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: HashMap contains array of node and .txt</p><p>HashMap contains array of node and a Node can represents following Objects</p>
+<ol><li>int Hash</li><li>K key</li><li>V value</li><li>Node next</li></ol>
+<p>In Java 8, the <code>HashMap</code> implementation uses a combination of hash tables and balanced trees to handle collisions in the underlying data structure. This approach is known as &quot;TreeBins&quot; or &quot;Self-Balancing Binary Search Trees.&quot;</p>
+<p>When two or more keys hash to the same bucket (i.e., they have the same hash code), a linked list of entries is created in that bucket to handle the collision. However, if the number of entries in a bucket exceeds a certain threshold, Java 8&#39;s <code>HashMap</code> implementation switches from using a linked list to a self-balancing binary search tree (specifically, a red-black tree) to improve performance.</p>
+<p>The decision to switch from a linked list to a tree is based on the concept of the &quot;bin count.&quot; If the number of entries in a bucket exceeds a threshold (defaulting to 8), the bucket is transformed into a tree. This transformation improves the worst-case performance from O(n) to O(log n) for operations such as <code>get</code>, <code>put</code>, and <code>remove</code>.</p>
+<p>Here&#39;s a simplified overview of the process:</p>
+<p>When a key-value pair is inserted into the <code>HashMap</code>, the key&#39;s hash code is used to determine the bucket location. If the bucket is empty, a new entry is added directly to that bucket. If the bucket already contains entries, the hash code is used to search for a matching key.</p>
+<ol><li>Initial Insertion:</li></ol>
+<p>If a matching key is found in the linked list of entries, the associated value is updated. However, if the number of entries in the bucket exceeds the threshold, the linked list is converted into a balanced tree.</p>
+<ol><li>Handling Collisions:</li></ol>
+<p>To convert a linked list to a balanced tree, the entries are first sorted based on their hash code. Then, the middle entry is chosen as the root of the tree. The remaining entries are recursively divided into smaller sub-trees until the tree is balanced. This balancing process follows the red-black tree algorithm.</p>
+<ol><li>Tree Conversion:</li></ol>
+<p>Once the tree is created, subsequent operations on that bucket, such as <code>get</code>, <code>put</code>, or <code>remove</code>, are performed using the tree structure. These operations have a worst-case time complexity of O(log n) since they operate on a balanced tree.</p>
+<ol><li>Tree Operations:</li></ol>
+<p>This combination of hash tables and balanced trees allows Java 8&#39;s <code>HashMap</code> to provide efficient performance for key-value operations, even when there are collisions. The self-balancing tree structure improves worst-case time complexity, ensuring predictable and efficient performance regardless of the distribution of hash codes.</p>
+<p>It&#39;s important to note that this implementation detail is specific to Java 8&#39;s <code>HashMap</code>. Subsequent versions of Java, such as Java 11, have introduced further enhancements to <code>HashMap</code> to improve its performance and address potential vulnerabilities.</p></div></details>
+<details class="topic-panel"><summary><span class="panel-title">HashMap vs ConcurrentHashMap</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: HashMapVsConcurrentHashMap.txt</p><p>Yes. For interviews, I would <strong>remove JDK version and package details</strong> unless specifically asked. Also, avoid saying <code>ConcurrentHashMap = slow</code>; that is misleading. It is designed for <strong>high concurrent performance</strong>.</p>
+<h4 class="source-heading">HashMap vs ConcurrentHashMap — Interview Version</h4>
+<div class="table-wrap"><table><thead><tr><th>Feature</th><th>HashMap</th><th>ConcurrentHashMap</th></tr></thead><tbody><tr><td><strong>Thread-safe?</strong></td><td>❌ No</td><td>✅ Yes</td></tr><tr><td><strong>Multiple threads?</strong></td><td>❌ Unsafe for concurrent modification</td><td>✅ Designed for concurrent access</td></tr><tr><td><strong>Null key?</strong></td><td>✅ One allowed</td><td>❌ Not allowed</td></tr><tr><td><strong>Null value?</strong></td><td>✅ Allowed</td><td>❌ Not allowed</td></tr><tr><td><strong>Iterator</strong></td><td>Fail-Fast</td><td>Weakly Consistent*</td></tr><tr><td><strong>Performance</strong></td><td>Fast in single-thread use</td><td>Fast for concurrent access</td></tr><tr><td><strong>Best use</strong></td><td>Single-thread / externally synchronized</td><td>Multi-threaded applications</td></tr><tr><td><strong>Package</strong></td><td><code>java.util</code></td><td><code>java.util.concurrent</code></td></tr></tbody></table></div>
+<h4 class="source-heading">⭐ Easy Interview Memory</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>==================================================
+HASHMAP vs CONCURRENTHASHMAP
+==================================================
+
+HashMap
+    → NOT thread-safe
+    → Allows null key
+    → Allows null values
+    → Fail-Fast iterator
+    → Single-threaded use
+
+
+ConcurrentHashMap
+    → Thread-safe
+    → NO null key
+    → NO null values
+    → Weakly Consistent iterator
+    → Multi-threaded use</code></pre>
+<h4 class="source-heading">🧠 One-line memory trick</h4>
+<blockquote><strong>HashMap = Simple + Null allowed + Not thread-safe</strong></blockquote>
+<blockquote><strong>ConcurrentHashMap = Concurrent + Null not allowed + Thread-safe</strong></blockquote>
+<ul><li><strong>Weakly Consistent</strong> means its iterator does not throw <code>ConcurrentModificationException</code> just because another thread modifies the map during iteration. It may reflect some modifications made during iteration.</li></ul></div></details>
+<details class="topic-panel"><summary><span class="panel-title">HashSet and Set Comparisons</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: HashSet.txt</p><p>Absolutely. Add the <strong>initialization syntax</strong> because it is useful in interviews.</p>
+<pre data-code-label="Code snippet" class="code-block"><code>==================================================
+HASHSET vs TREESET vs LINKEDHASHSET vs ARRAYLIST
+==================================================
+
+HashSet
+   |
+   +── vs TreeSet        → Hashing vs Sorting
+   |
+   +── vs LinkedHashSet  → No order vs Insertion order
+   |
+   +── vs ArrayList      → Unique vs Duplicate
+
+
+==================================================
+EASY MEMORY
+==================================================
+
+| Collection       | Type | Main Purpose              | Order                | Duplicates | Initialization |
+|------------------|------|---------------------------|----------------------|------------|----------------|
+| HashSet          | Set  | Unique elements           | No guaranteed order  | ❌         | new HashSet&lt;&gt;() |
+| LinkedHashSet    | Set  | Unique + insertion order  | Insertion order      | ❌         | new LinkedHashSet&lt;&gt;() |
+| TreeSet          | Set  | Unique + sorted           | Sorted order         | ❌         | new TreeSet&lt;&gt;() |
+| ArrayList        | List | Ordered collection        | Insertion order      | ✅         | new ArrayList&lt;&gt;() |
+
+
+==================================================
+INITIALIZATION SYNTAX
+==================================================
+
+HashSet:
+
+Set&lt;String&gt; accountNumbers = new HashSet&lt;&gt;();
+
+
+LinkedHashSet:
+
+Set&lt;String&gt; accountNumbers =
+    new LinkedHashSet&lt;&gt;();
+
+
+TreeSet:
+
+Set&lt;String&gt; accountNumbers =
+    new TreeSet&lt;&gt;();
+
+
+ArrayList:
+
+List&lt;String&gt; accountNumbers =
+    new ArrayList&lt;&gt;();
+
+
+==================================================
+INTERVIEW MEMORY
+==================================================
+
+HashSet
+    → Unique
+    → No guaranteed order
+    → Hashing
+
+
+LinkedHashSet
+    → Unique
+    → Insertion order
+    → Hashing + Linked List
+
+
+TreeSet
+    → Unique
+    → Sorted order
+    → Tree
+
+
+ArrayList
+    → Duplicates allowed
+    → Insertion order
+    → Index-based</code></pre>
+<h4 class="source-heading">⭐ Super-easy memory</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>HashSet
+    → UNIQUE + NO ORDER
+
+LinkedHashSet
+    → UNIQUE + INSERTION ORDER
+
+TreeSet
+    → UNIQUE + SORTED
+
+ArrayList
+    → DUPLICATES + INSERTION ORDER</code></pre>
+<p>For interviews, this <strong>4-line memory</strong> is probably the most useful part to memorize.</p></div></details></section>
+<section class="chapter" id="core-java-objects"><div class="section-heading"><div><span class="section-kicker">Revision group 02</span><h2>Core Java &amp; Objects</h2><p>Object copying, inheritance, serialization, and singleton design.</p><p class="related-link"><a href="core-java-interview-questions.html">Open the Core Java question bank →</a></p></div></div><details class="topic-panel"><summary><span class="panel-title">Object Cloning</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: Cloning.txt</p><p>In Java, cloning is the process of creating an exact copy of an object. There are two types of cloning: shallow cloning and deep cloning. Let&#39;s understand each of them:</p>
+<p>Shallow cloning creates a new object that is a copy of the original object, but the fields within the object are not duplicated. Instead, the cloned object contains references to the same objects as the original object. In other words, the cloned object shares the same references to the internal objects as the original object.</p>
+<ol><li>Shallow Cloning:</li></ol>
+<p>To perform a shallow clone in Java, you need to implement the <code>Cloneable</code> interface and override the <code>clone()</code> method. Here&#39;s an example:</p>
+<pre data-code-label="Runnable Java example" class="code-block"><code>public class Person implements Cloneable {
+    private String name;
+    private Address address;
+
+    public Person(String name, Address address) {
+        this.name = name;
+        this.address = address;
+    }
+
+    @Override
+    public Object clone() throws CloneNotSupportedException {
+        return super.clone();
+    }
+}
+
+public class Address {
+    // Address properties and methods
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Address address = new Address();
+        Person person1 = new Person(&quot;John&quot;, address);
+
+        try {
+            Person person2 = (Person) person1.clone();
+            System.out.println(person1 == person2); // Output: false
+            System.out.println(person1.getAddress() == person2.getAddress()); // Output: true
+        } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+        }
+    }
+}</code></pre>
+<p>In the above example, when we clone the <code>Person</code> object <code>person1</code>, we obtain a new <code>Person</code> object <code>person2</code>. However, both <code>person1</code> and <code>person2</code> share the same <code>Address</code> object reference. Therefore, changing the address in one object will affect the other, as they refer to the same object.</p>
+<p>Deep cloning, on the other hand, creates a new object with its own separate copies of all the fields within the object, including any internal objects. In deep cloning, each object is recursively cloned, ensuring that the cloned object and its internal objects are independent and not shared with the original object.</p>
+<ol><li>Deep Cloning:</li></ol>
+<p>To perform deep cloning in Java, you can use various techniques such as implementing custom deep clone methods or using libraries like Apache Commons Lang or Gson. Here&#39;s a simplified example using Apache Commons Lang:</p>
+<pre data-code-label="Runnable Java example" class="code-block"><code>import org.apache.commons.lang3.SerializationUtils;
+
+public class Person implements Serializable {
+    private String name;
+    private Address address;
+
+    public Person(String name, Address address) {
+        this.name = name;
+        this.address = address;
+    }
+
+    public Person deepClone() {
+        return SerializationUtils.clone(this);
+    }
+}
+
+public class Address {
+    // Address properties and methods
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Address address = new Address();
+        Person person1 = new Person(&quot;John&quot;, address);
+
+        Person person2 = person1.deepClone();
+        System.out.println(person1 == person2); // Output: false
+        System.out.println(person1.getAddress() == person2.getAddress()); // Output: false
+    }
+}</code></pre>
+<p>In this example, we use the <code>SerializationUtils</code> class from Apache Commons Lang to perform deep cloning. The <code>Person</code> class implements the <code>Serializable</code> interface, and the <code>deepClone()</code> method uses <code>SerializationUtils.clone()</code> to create a deep copy of the object.</p>
+<p>With deep cloning, changes made to the internal objects of the cloned object will not affect the original object or other cloned objects, as they have their own independent copies of the internal objects.</p>
+<p>It&#39;s important to note that deep cloning may have performance implications and requires careful consideration of object graph traversal, circular references, and</p></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Covariant Return Types</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: Co-variant_return_types.txt</p><p>Co-variant return types :</p>
+<p>Co-variant return types are related to method overriding, where a subclass can override a method in its superclass with a more specific return type. This feature allows you to return a more specialized type in the subclass, while still maintaining the method&#39;s compatibility with the superclass.</p>
+<p>Here&#39;s an example of a real-time scenario where co-variant return types can be useful:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>class Vehicle {
+    public Vehicle getVehicle() {
+        return new Vehicle();
+    }
+}
+
+class Car extends Vehicle {
+    @Override
+    public Car getVehicle() {
+        return new Car();
+    }
+}</code></pre>
+<p>In the above example, we have a superclass <code>Vehicle</code> and a subclass <code>Car</code>. Both classes have a method <code>getVehicle()</code>, which returns an instance of the respective class. The return type of the method in the subclass <code>Car</code> is more specific than the return type in the superclass <code>Vehicle</code>.</p>
+<p>Now, let&#39;s consider a scenario where we have a method that operates on a <code>Vehicle</code> object and expects to receive a more specific type of vehicle:</p>
+<pre data-code-label="Runnable Java example" class="code-block"><code>public class Main {
+    public static void main(String[] args) {
+        Vehicle vehicle = getVehicle();
+        vehicle.drive();
+    }
+    
+    public static Vehicle getVehicle() {
+        return new Car();
+    }
+}
+
+class Vehicle {
+    public void drive() {
+        System.out.println(&quot;Driving a vehicle&quot;);
+    }
+}
+
+class Car extends Vehicle {
+    @Override
+    public void drive() {
+        System.out.println(&quot;Driving a car&quot;);
+    }
+}</code></pre>
+<p>In this example, the <code>getVehicle()</code> method returns an instance of <code>Car</code>, which is a subclass of <code>Vehicle</code>. However, since the return type of <code>getVehicle()</code> is declared as <code>Vehicle</code>, the calling code operates on it as a <code>Vehicle</code> object. When the <code>drive()</code> method is invoked on the <code>vehicle</code> object, it calls the overridden <code>drive()</code> method in the <code>Car</code> class, printing &quot;Driving a car&quot; to the console.</p>
+<p>By utilizing co-variant return types, you can ensure that subclasses can override methods and return more specific types, allowing for more flexibility and specialization in your code.</p></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Serialization</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: serialization.txt</p><hr class="source-divider">
+<hr class="source-divider">
+<p>Serialization is the process of converting an object into a byte stream, which can be stored in a file, sent over a network, or persisted in a database. When an object is serialized, the instance variables of that object are written to the byte stream.</p>
+<p>During serialization in Java, class variables (also known as static variables) are not serialized. Only instance variables (non-static variables) are serialized.</p>
+<p>Static variables are associated with the class itself, not with the individual instances of the class. They are not part of the object&#39;s state and are not serialized along with the object. Instead, static variables are typically considered part of the class definition and remain in memory throughout the lifetime of the program.</p>
+<p>When an object is deserialized (i.e., reconstructed from the byte stream), the static variables are not restored because they are not part of the serialized data. The values of the static variables are retained based on the current state of the class in memory.</p>
+<p>In summary, during serialization, class variables are not stored or serialized. Only instance variables are serialized, representing the state of individual objects. Static variables remain associated with the class definition and are not part of the serialized object&#39;s data.</p>
+<p>serialVersionUID is a unique identifier used during the serialization and deserialization process to ensure that the serialized and deserialized objects are compatible.</p>
+<p>By default, if the serialVersionUID is not explicitly declared in a class, Java calculates a default value based on the class structure, fields, and other factors. However, it is recommended to explicitly declare the serialVersionUID to have more control over versioning and avoid potential conflicts</p>
+<hr class="source-divider">
+<hr class="source-divider"></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Singleton Class</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: SingletonClass.txt</p><h4 class="source-heading">1. Singleton Using Inner Class (Bill Pugh Pattern)</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>class Singleton {
+
+    private Singleton() {} // Prevents external object creation
+
+    private static class Holder {
+        private static final Singleton INSTANCE = new Singleton();
+        // Created when Holder is first initialized
+    }
+
+    public static Singleton getInstance() {
+        return Holder.INSTANCE; // Returns the single instance
+    }
+}
+
+// Usage
+Singleton obj = Singleton.getInstance();</code></pre>
+<p><strong>Interview explanation:</strong> Uses lazy initialization and is thread-safe because Java guarantees thread-safe class initialization. No <code>synchronized</code> keyword is required.</p>
+<h4 class="source-heading">2. Singleton Using <code>synchronized</code></h4>
+<pre data-code-label="Code snippet" class="code-block"><code>class Singleton {
+
+    private static Singleton instance; // Initially null
+
+    private Singleton() {} // Prevents external object creation
+
+    public static synchronized Singleton getInstance() {
+        if (instance == null) { // Create only once
+            instance = new Singleton();
+        }
+        return instance; // Return the same instance
+    }
+}
+
+// Usage
+Singleton obj = Singleton.getInstance();</code></pre>
+<p><strong>Interview explanation:</strong> Lazy initialization is thread-safe because <code>synchronized</code> allows only one thread at a time to execute <code>getInstance()</code>. However, every call requires synchronization, which adds overhead.</p></div></details></section>
+<section class="chapter" id="concurrency"><div class="section-heading"><div><span class="section-kicker">Revision group 03</span><h2>Multithreading &amp; Concurrency</h2><p>Thread creation, synchronization, locks, and task execution.</p><p class="related-link"><a href="multithreading-concurrency.html">Review Multithreading &amp; Concurrency questions →</a></p></div></div><details class="topic-panel"><summary><span class="panel-title">Class Lock vs Object Lock</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: class_lock_object_lock.txt</p><p>In Java, there are two types of locks: object-level locks and class-level locks. Let&#39;s explain each of them in simple terms:</p>
+<ol><li>Object-Level Lock:</li></ol>
+<p>An object-level lock, also known as an intrinsic lock or monitor lock, is associated with each individual object in Java. When a thread wants to access a synchronized block or method on an object, it needs to acquire the object&#39;s lock. The lock ensures that only one thread at a time can execute the synchronized code block or method on that particular object.</p>
+<p>Think of it like a key to a room. Only one person (thread) can hold the key (lock) at a time. When someone has the key, they can enter the room and perform their task. Other people (threads) who want to enter the room have to wait until the person with the key is done and releases the lock.</p>
+<pre data-code-label="Code snippet" class="code-block"><code>public class BankAccount {
+
+    private double balance = 10000.00;</code></pre>
+<p>// Shared lock object</p>
+<pre data-code-label="Code snippet" class="code-block"><code>    private final Object lock = new Object();
+
+    public void withdraw(double amount) {
+
+        synchronized (lock) {</code></pre>
+<p>// Check sufficient balance</p>
+<pre data-code-label="Code snippet" class="code-block"><code>            if (balance &gt;= amount) {</code></pre>
+<p>System.out.println( Thread.currentThread().getName() + &quot; is processing withdrawal&quot;</p>
+<pre data-code-label="Code snippet" class="code-block"><code>                );</code></pre>
+<p>// Simulate processing time</p>
+<pre data-code-label="Code snippet" class="code-block"><code>                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return;
+                }
+
+                balance = balance - amount;</code></pre>
+<p>System.out.println( &quot;Withdrawal successful: &quot; + amount</p>
+<pre data-code-label="Code snippet" class="code-block"><code>                );</code></pre>
+<p>System.out.println( &quot;Remaining balance: &quot; + balance</p>
+<pre data-code-label="Code snippet" class="code-block"><code>                );
+
+            } else {
+                System.out.println(&quot;Insufficient balance&quot;);
+            }
+        }
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}</code></pre>
+<p>A class-level lock, also known as a static lock, is associated with the entire class rather than individual objects. When a thread wants to access a synchronized static block or method, it needs to acquire the class-level lock. Similar to the object-level lock, the class-level lock ensures that only one thread at a time can execute the synchronized code block or method on the class.</p>
+<ol><li>Class-Level Lock:</li></ol>
+<p>Using the room analogy again, the class-level lock is like a key to a common room shared by multiple people. Only one person (thread) can hold the key (lock) for the common room at a time. When someone has the key, they can enter the common room and perform their task. Other people (threads) who want to enter the common room have to wait until the person with the key is done and releases the lock.</p>
+<p>Object-level locks and class-level locks provide a way to synchronize access to shared resources, ensuring thread safety and preventing conflicts when multiple threads try to modify or access the same data simultaneously.</p>
+<p>It&#39;s important to note that locks in Java are used in conjunction with synchronized blocks or methods to provide mutual exclusion and ensure thread-safe access to shared resources.</p>
+<pre data-code-label="Code snippet" class="code-block"><code>public class Example {
+    public static synchronized void synchronizedStaticMethod() {</code></pre>
+<p>// Code block synchronized at the class level // Only one thread can execute this block at a time // ...</p>
+<pre data-code-label="Code snippet" class="code-block"><code>    }
+}</code></pre></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Executor Framework</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: Executor_framework.txt</p><p>For interviews, don&#39;t explain all the theory and multiple use cases. Use one banking-related real-time example for each executor, explain why you chose it, and show a small code snippet.</p>
+<p>Here is how I would prepare this for your Java Lead interview.</p>
+<h2 class="source-heading">Java Executor Framework – Real-time examples</h2>
+<hr class="source-divider">
+<hr class="source-divider">
+<h3 class="source-heading">1. SingleThreadExecutor</h3>
+<hr class="source-divider">
+<p>Meaning: Executes tasks one after another using a single background thread.</p>
+<p>Banking example: Processing trade messages received from an upstream system. We want to process them sequentially to avoid concurrent updates to a shared resource.</p>
+<pre data-code-label="Code snippet" class="code-block"><code>ExecutorService executor = Executors.newSingleThreadExecutor();
+
+// Process trade 1
+executor.execute(() -&gt; processTrade(&quot;TRADE-101&quot;));
+
+// Process trade 2
+executor.execute(() -&gt; processTrade(&quot;TRADE-102&quot;));
+
+// Process trade 3
+executor.execute(() -&gt; processTrade(&quot;TRADE-103&quot;));
+
+executor.shutdown();</code></pre>
+<p>Interview explanation:</p>
+<p>&quot;In a banking application, suppose we receive multiple trade messages that need sequential processing. I can use SingleThreadExecutor to ensure that tasks are executed one after another using a single background thread.&quot;</p>
+<p>Remember: One thread → Sequential execution.</p>
+<hr class="source-divider">
+<hr class="source-divider">
+<h3 class="source-heading">2. FixedThreadPool</h3>
+<hr class="source-divider">
+<p>Meaning: Maintains a fixed number of worker threads and executes multiple tasks concurrently.</p>
+<p>Banking example: Processing multiple customer account statements simultaneously.</p>
+<pre data-code-label="Code snippet" class="code-block"><code>ExecutorService executor = Executors.newFixedThreadPool(5);
+
+// Process different customer statements
+for (int i = 1; i &lt;= 10; i++) {
+
+    int customerId = i;
+
+    executor.execute(() -&gt; {
+        generateStatement(customerId);
+    });
+}
+
+executor.shutdown();</code></pre>
+<p>Interview explanation:</p>
+<p>&quot;Suppose we need to generate statements for multiple customers. Instead of processing them one by one, I can use a FixedThreadPool with five threads. It allows five tasks to execute concurrently, while remaining tasks wait until a thread becomes available.&quot;</p>
+<p>Remember: Fixed threads → Controlled concurrency.</p>
+<hr class="source-divider">
+<hr class="source-divider">
+<h3 class="source-heading">3. CachedThreadPool</h3>
+<hr class="source-divider">
+<p>Meaning: Creates new threads when needed and reuses previously created idle threads. Idle threads are removed after a timeout.</p>
+<p>Banking example: Executing independent, short-lived background tasks, such as fetching information from multiple external services.</p>
+<pre data-code-label="Code snippet" class="code-block"><code>ExecutorService executor = Executors.newCachedThreadPool();
+
+executor.execute(() -&gt; fetchPricingFromICE());
+
+executor.execute(() -&gt; fetchPricingFromBloomberg());
+
+executor.execute(() -&gt; fetchExchangeRates());
+
+executor.shutdown();</code></pre>
+<p>Interview explanation:</p>
+<p>&quot;Suppose we need to call multiple external systems for independent pricing information. CachedThreadPool can create or reuse threads dynamically to execute these tasks concurrently. However, I would use it carefully because it does not impose a fixed upper limit on thread creation.&quot;</p>
+<p>Important</p>
+<p>For production applications with unpredictable traffic, an unbounded CachedThreadPool can create too many threads. A bounded ThreadPoolExecutor is often safer.</p>
+<p>Remember: Dynamic threads → Reuse idle threads.</p>
+<hr class="source-divider">
+<hr class="source-divider">
+<h3 class="source-heading">4. ScheduledExecutorService</h3>
+<hr class="source-divider">
+<p>Meaning: Executes tasks after a specified delay or repeatedly at scheduled intervals.</p>
+<p>Banking example: Periodically checking the status of pending trade processing.</p>
+<pre data-code-label="Code snippet" class="code-block"><code>ScheduledExecutorService executor =
+        Executors.newScheduledThreadPool(2);
+
+// Execute after 10 seconds
+executor.schedule(() -&gt; {
+    checkPendingTrades();
+}, 10, TimeUnit.SECONDS);
+
+// Execute every 1 minute
+executor.scheduleAtFixedRate(() -&gt; {
+    syncTradeStatus();
+}, 0, 1, TimeUnit.MINUTES);</code></pre>
+<p>Interview explanation:</p>
+<p>&quot;In a banking application, we may need to periodically check pending trade statuses or synchronize data with external systems. ScheduledExecutorService allows us to execute these background tasks after a delay or at regular intervals.&quot;</p>
+<p>Remember: Delay or recurring execution → ScheduledExecutorService.</p>
+<hr class="source-divider">
+<hr class="source-divider">
+<h3 class="source-heading">5. Quick comparison – Interview revision</h3>
+<div class="table-wrap"><table><thead><tr><th>Executor</th><th>Threads</th><th>Real-time example</th></tr></thead><tbody><tr><td>SingleThreadExecutor</td><td>One</td><td>Sequential trade processing</td></tr><tr><td>FixedThreadPool(5)</td><td>Five</td><td>Customer statement generation</td></tr><tr><td>CachedThreadPool</td><td>Dynamic</td><td>Independent pricing calls</td></tr><tr><td>ScheduledExecutor</td><td>Configurable pool</td><td>Periodic trade status checks</td></tr></tbody></table></div>
+<hr class="source-divider">
+<hr class="source-divider">
+<h3 class="source-heading">6. One important Java Lead follow-up question</h3>
+<p>Manager: &quot;Which executor would you prefer in a production Spring Boot application?&quot;</p>
+<p>Your answer:</p>
+<p>&quot;It depends on the workload. For predictable concurrent tasks, I prefer a bounded thread pool with a configurable maximum size and queue capacity. For scheduled jobs, I use ScheduledExecutorService. I avoid blindly using CachedThreadPool in production because it can create an excessive number of threads under heavy load.&quot;</p>
+<h4 class="source-heading">Additional points worth remembering</h4>
+<ul><li><code>execute()</code> – Executes a task without returning a result.</li><li><code>submit()</code> – Submits a task and returns a <code>Future</code>, which can be used to retrieve the result or check completion.</li><li><code>shutdown()</code> – Stops accepting new tasks but allows submitted tasks to finish.</li><li><code>shutdownNow()</code> – Attempts to interrupt running tasks and returns tasks that haven&#39;t started.</li></ul>
+<p>One technical distinction: <code>newFixedThreadPool()</code> uses an unbounded task queue internally. For production workloads where you need to control resource consumption, consider configuring <code>ThreadPoolExecutor</code> directly with a bounded queue.</p>
+<h3 class="source-heading">Let&#39;s practise like an interviewer</h3>
+<p>Question: You have a Spring Boot application receiving 1,000 requests simultaneously. Would you use SingleThreadExecutor, FixedThreadPool or CachedThreadPool? Why?</p>
+<p>Answer:</p>
+<p>I would prefer a FixedThreadPool or, more specifically, a configurable ThreadPoolExecutor with a bounded queue. This allows me to control the maximum number of concurrent threads and manage incoming tasks efficiently. If all threads are busy, additional tasks can wait in the queue or be handled through a rejection policy. I would determine the pool size based on CPU, workload and performance testing rather than blindly creating 1,000 threads.</p></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Synchronization</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: Synchronization is a mechanism in Java.txt</p><p>Synchronization is a mechanism in Java that allows multiple threads to coordinate their access to shared resources or critical sections of code. It ensures that only one thread can execute a synchronized section of code at a time, preventing concurrent access and potential data corruption or inconsistency.</p>
+<p>Synchronized Method: A synchronized method is a method that is declared with the <code>synchronized</code> keyword. When a thread enters a synchronized method, it acquires the intrinsic lock (also known as monitor lock) of the object on which the method is called. This lock prevents other threads from executing synchronized methods of the same object concurrently. The lock is released when the method completes or when an exception is thrown. Only one thread can execute a synchronized method at a time.</p>
+<p>Example:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>public synchronized void synchronizedMethod() {
+    // Synchronized code block
+}</code></pre>
+<p>Synchronized Block: A synchronized block is a block of code enclosed within synchronized parentheses. Unlike synchronized methods, synchronized blocks allow finer-grained control over which part of the code is synchronized. Instead of acquiring the intrinsic lock of the entire object, a synchronized block can specify a particular object to be used as the lock. This allows multiple threads to execute different synchronized blocks simultaneously, as long as they are using different lock objects.</p>
+<p>Example:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>public void someMethod() {
+    // Non-synchronized code
+
+    synchronized (lockObject) {
+        // Synchronized code block
+    }
+
+    // Non-synchronized code
+}</code></pre>
+<p>In the synchronized block example above, <code>lockObject</code> can be any valid Java object. If multiple threads try to execute the synchronized block with the same <code>lockObject</code>, only one thread will be allowed to execute it at a time.</p>
+<p>In summary, a synchronized method synchronizes the entire method using the intrinsic lock of the object, while a synchronized block allows finer-grained control by specifying a specific lock object for synchronization.</p></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Thread Basics and Creation</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: Thread.txt</p><hr class="source-divider">
+<hr class="source-divider">
+<p>Here are two simple Java examples using a real-world banking scenario.</p>
+<h3 class="source-heading">1. Using <code>Thread</code> — extend the Thread class</h3>
+<pre data-code-label="Runnable Java example" class="code-block"><code>public class TradeProcessingThread extends Thread {
+
+    @Override
+    public void run() {
+        System.out.println(&quot;Processing trade using Thread&quot;);
+    }
+
+    public static void main(String[] args) {
+        TradeProcessingThread thread = new TradeProcessingThread();
+        thread.start();
+    }
+}</code></pre>
+<p>Remember: Extend <code>Thread</code> and override <code>run()</code>. Call <code>start()</code> to create a new thread of execution.</p>
+<hr class="source-divider">
+<hr class="source-divider">
+<h3 class="source-heading">2. Using <code>Runnable</code> — implement the Runnable interface</h3>
+<pre data-code-label="Runnable Java example" class="code-block"><code>public class PaymentProcessingTask implements Runnable {
+
+    @Override
+    public void run() {
+        System.out.println(&quot;Processing payment using Runnable&quot;);
+    }
+
+    public static void main(String[] args) {
+        PaymentProcessingTask task = new PaymentProcessingTask();
+        Thread thread = new Thread(task);
+        thread.start();
+    }
+}</code></pre>
+<p>Remember: Implement <code>Runnable</code>, pass the task to a <code>Thread</code>, and call <code>start()</code>.</p>
+<h3 class="source-heading">Key difference</h3>
+<div class="table-wrap"><table><thead><tr><th><code>Thread</code></th><th><code>Runnable</code></th></tr></thead><tbody><tr><td>Extend a class</td><td>Implement an interface</td></tr><tr><td>Cannot extend another class</td><td>Can still extend another class</td></tr><tr><td>Task and thread are coupled</td><td>Task and thread are separate</td></tr><tr><td>Less flexible</td><td>Generally preferred for task design</td></tr></tbody></table></div>
+<p>Interview tip: <code>Runnable</code> is generally preferred because it separates the work from the thread that executes it. Also, calling <code>run()</code> directly does not start a new thread; calling <code>start()</code> does.</p>
+<hr class="source-divider">
+<hr class="source-divider"></div></details>
+<details class="topic-panel"><summary><span class="panel-title">Avoiding Thread Locks</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: To avoid thread locks in Java, you .txt</p><p>To avoid thread locks in Java, you need to understand and follow good concurrency practices. Here are a few approaches and techniques to prevent thread locks:</p>
+<ol><li>Synchronization and Locking:</li></ol>
+<p>Consider whether you can achieve thread safety using other concurrency mechanisms like atomic variables or concurrent collections.</p>
+<p>Acquire and release locks around the smallest possible sections of code to reduce the chances of contention and potential deadlock situations.</p>
+<p>Acquiring locks in a consistent order across threads can prevent circular dependencies.</p>
+<ul><li>Minimize the use of locks: Locks, such as <code>synchronized</code> blocks and <code>ReentrantLock</code>, should be used sparingly and only when necessary.</li><li>Keep lock scopes minimal:</li><li>Use lock ordering: If you must acquire multiple locks, establish a consistent order in which the locks are acquired to avoid potential deadlocks.</li></ul>
+<ol><li>Atomic Operations and Concurrent Data Structures:</li></ol>
+<p>Atomic variables, such as <code>AtomicInteger</code> or <code>AtomicReference</code>, provide thread-safe operations without the need for explicit locking.</p>
+<p>Concurrent data structures like <code>ConcurrentHashMap</code> or <code>ConcurrentLinkedQueue</code> offer thread-safe operations, reducing the need for external synchronization.</p>
+<ul><li>Utilize atomic variables:</li><li>Use concurrent collections:</li></ul>
+<ol><li>Thread Coordination:</li></ol>
+<p>Utilize higher-level concurrency utilities provided by the Java platform, such as <code>ExecutorService</code>, <code>CompletionService</code>, and <code>CountDownLatch</code>. These utilities help manage thread execution and synchronization in a more controlled and structured manner.</p>
+<p>When dealing with shared resources, consider using thread-safe alternatives, such as <code>ThreadLocal</code> or <code>CopyOnWriteArrayList</code>, which provide thread-isolation or safe concurrent access without explicit locking.</p>
+<ul><li>Use higher-level concurrency utilities:</li><li>Consider thread-safe alternatives:</li></ul>
+<ol><li>Avoiding Nested Locks:</li></ol>
+<p>If you must nest locks, ensure that the order of acquiring and releasing locks is consistent.</p>
+<ul><li>Be cautious with nested locking: Avoid acquiring multiple locks within a thread if possible. Nested locks can increase the risk of deadlock.</li></ul>
+<ol><li>Proper Exception Handling:</li></ol>
+<p>preventing deadlocks caused by exceptions being thrown and not properly handled.</p>
+<ul><li>Ensure proper exception handling: Handle exceptions correctly within critical sections of code to release locks and resources,</li></ul>
+<ol><li>Thorough Testing and Profiling:</li></ol>
+<p>Use profiling tools to analyze and identify performance bottlenecks or areas of contention.</p>
+<ul><li>Test and profile concurrent code: Thoroughly test your code under various concurrent scenarios to uncover potential issues.</li></ul>
+<p>It&#39;s important to note that avoiding thread locks entirely may not always be feasible or desirable. In some cases, proper synchronization and locking are necessary to ensure correctness and consistency. The key is to use locking judiciously, minimize its usage where possible, and follow best practices to reduce the likelihood of thread locks and deadlocks.</p></div></details></section>
+<section class="chapter" id="java-8"><div class="section-heading"><div><span class="section-kicker">Revision group 04</span><h2>Java 8</h2><p>An additional Optional note alongside the Java 8 deep dive.</p><p class="related-link"><a href="java-8-interview-questions.html#feature-guide">Open the Java 8 Deep Dive →</a></p></div></div><details class="topic-panel"><summary><span class="panel-title">Optional in Java</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: The `Optional` keyword in Java is u.txt</p><hr class="source-divider">
+<hr class="source-divider">
+<p>The <code>Optional</code> keyword in Java is used to represent an optional value, which can either contain a non-null value or be empty. It provides a way to handle scenarios where a value may or may not be present. Here are some common uses of the <code>Optional</code> keyword:</p>
+<p>It enforces a more explicit handling of potentially absent values.</p>
+<ol><li>Avoiding NullPointerExceptions: By using <code>Optional</code>, you can avoid explicit null checks and NullPointerExceptions in your code.</li></ol>
+<ol><li>Returning Optional from Methods: You can use <code>Optional</code> as a return type for methods that may not always have a result. Instead of returning <code>null</code>, you can return an <code>Optional</code> object, indicating whether a value is present or not.</li></ol>
+<ol><li>Extracting Value Safely: <code>Optional</code> provides methods like <code>orElse</code>, <code>orElseGet</code>, and <code>orElseThrow</code> to safely extract the value if it is present or provide a default value or exception if the value is absent.</li></ol>
+<ol><li>Chaining Operations: <code>Optional</code> supports method chaining, allowing you to perform a sequence of operations on the value if it is present. Methods like <code>map</code>, <code>flatMap</code>, and <code>filter</code> help streamline the processing of optional values.</li></ol>
+<ol><li>Encouraging Defensive Programming: By using <code>Optional</code>, you encourage a defensive programming style that explicitly handles the absence of values. It makes it clearer where and how to handle scenarios when a value may be missing.</li></ol>
+<ol><li>API Design: <code>Optional</code> can be useful in designing APIs to indicate that a return value may be optional. This guides developers to handle the presence or absence of the returned value appropriately.</li></ol>
+<ol><li>Null-Safe Stream Operations: <code>Optional</code> can be used in stream operations like <code>findFirst</code> or <code>max</code> to handle cases where no matching elements are found, ensuring that an <code>Optional</code> is returned instead of <code>null</code>.</li></ol>
+<ol><li>Method Parameters: You can use <code>Optional</code> as a parameter type to indicate that the parameter is optional. It provides a clear indication to callers that the argument is not mandatory.</li></ol>
+<ol><li>Testing and Assertions: <code>Optional</code> can be helpful in tests and assertions when checking expected values. Assertions on <code>Optional</code> values can be more explicit and provide better error messages when a value is not present.</li></ol>
+<p>It&#39;s worth noting that the use of <code>Optional</code> is subjective and depends on the specific use case and coding style. It can be beneficial in scenarios where nullable values need to be handled explicitly and where the absence of a value has a specific meaning or requires a default behavior.</p>
+<h4 class="answer-label">ABYPE6110E</h4></div></details></section>
+<section class="chapter" id="design-principles"><div class="section-heading"><div><span class="section-kicker">Revision group 05</span><h2>Design &amp; Architecture</h2><p>Reusable design patterns and the SOLID principles.</p></div></div><details class="topic-panel"><summary><span class="panel-title">Design Patterns</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: DesignPatterns.txt</p><p><strong>English correction:</strong> A more natural version is: <strong>“Give me some practically used design patterns in a Spring Boot microservices architecture when someone asks, ‘What design patterns are you using in your application?’”</strong></p>
+<p><strong>Design pattern</strong> /dɪˈzaɪn ˈpætərn/ = a reusable solution to a commonly occurring software design problem.</p>
+<p>For a <strong>Java + Spring Boot microservices interview</strong>, don&#39;t just list 10–15 patterns. Mention patterns you can actually explain with your project.</p>
+<h4 class="source-heading">Practical patterns you can confidently mention</h4>
+<div class="table-wrap"><table><thead><tr><th>Pattern</th><th>Where you use it in Spring Boot</th></tr></thead><tbody><tr><td><strong>Dependency Injection</strong></td><td>Spring injects <code>Service</code>, <code>Repository</code>, etc.</td></tr><tr><td><strong>Factory</strong></td><td>Create different implementations based on type/request</td></tr><tr><td><strong>Strategy</strong></td><td>Different business rules/algorithms</td></tr><tr><td><strong>Builder</strong></td><td>Building complex request/response objects</td></tr><tr><td><strong>Singleton</strong></td><td>Spring beans are singleton by default</td></tr><tr><td><strong>Template Method</strong></td><td>Spring&#39;s <code>JdbcTemplate</code>, <code>RestTemplate</code> patterns</td></tr><tr><td><strong>Adapter</strong></td><td>Adapting an external API response to your internal model</td></tr><tr><td><strong>Facade</strong></td><td>Service layer hiding complexity from controllers</td></tr><tr><td><strong>Circuit Breaker</strong></td><td>Protecting microservices from failing downstream services</td></tr><tr><td><strong>Observer / Event-driven</strong></td><td>Kafka events between services</td></tr></tbody></table></div>
+<h4 class="source-heading">⭐ Most useful example for your microservices interview</h4>
+<p>I&#39;d recommend explaining <strong>Strategy Pattern</strong>, because it is a genuine application-level design pattern rather than simply saying &quot;Spring uses Singleton.&quot;</p>
+<p>Imagine your application handles different types of trades:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Trade Request
+     |
+     v
+TradeService
+     |
+     +---- EQUITY  ---&gt; EquityTradeProcessor
+     |
+     +---- DERIVATIVE ---&gt; DerivativeTradeProcessor
+     |
+     +---- BOND ---&gt; BondTradeProcessor</code></pre>
+<p>Instead of writing:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>if (tradeType.equals(&quot;EQUITY&quot;)) {
+    // equity logic
+} else if (tradeType.equals(&quot;DERIVATIVE&quot;)) {
+    // derivative logic
+} else if (tradeType.equals(&quot;BOND&quot;)) {
+    // bond logic
+}</code></pre>
+<p>You can define a common interface:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>public interface TradeProcessor {
+    void process(Trade trade);
+}</code></pre>
+<p>Then:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>@Service
+public class EquityTradeProcessor implements TradeProcessor {
+
+    public void process(Trade trade) {
+        // equity processing
+    }
+}</code></pre>
+<pre data-code-label="Code snippet" class="code-block"><code>@Service
+public class DerivativeTradeProcessor implements TradeProcessor {
+
+    public void process(Trade trade) {
+        // derivative processing
+    }
+}</code></pre>
+<p>Now the service selects the appropriate strategy.</p>
+<h4 class="source-heading">How to answer the interviewer</h4>
+<p>You can say:</p>
+<blockquote><strong>“In our Spring Boot microservices application, we use several design patterns depending on the requirement. Dependency Injection is extensively used through Spring&#39;s IoC container. At the application level, we use Strategy Pattern when we have different business processing rules, and Factory Pattern when object creation depends on a particular type. We also use Builder for constructing complex objects and Adapter when integrating external systems. In our microservices communication, we use patterns such as Circuit Breaker for handling downstream service failures and event-driven patterns with Kafka.”</strong></blockquote>
+<p>Then <strong>pick one and explain your actual use case</strong>.</p>
+<p>For your interviews, I would memorize these <strong>5 first</strong>:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>1. Dependency Injection → Spring manages dependencies
+2. Strategy              → Different business rules
+3. Factory               → Different object creation
+4. Adapter               → External API → Internal model
+5. Circuit Breaker       → Downstream service failure</code></pre>
+<p>These give you much more credibility than simply saying <strong>“I know Singleton, Factory, Abstract Factory, Prototype…”</strong> because you can connect each one to a real microservices scenario.</p></div></details>
+<details class="topic-panel"><summary><span class="panel-title">SOLID Principles</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: solidPriciples.txt</p><p>Yes. The easiest way to remember SOLID is to attach <strong>one very simple real-world coding example</strong> to each principle.</p>
+<h4 class="source-heading">SOLID — simple examples</h4>
+<div class="table-wrap"><table><thead><tr><th>Letter</th><th>Principle</th><th>Simple meaning</th><th>Simple example</th></tr></thead><tbody><tr><td><strong>S</strong></td><td><strong>Single Responsibility Principle</strong></td><td>One class should have one main responsibility</td><td><code>InvoiceService</code> should calculate invoice, not send email</td></tr><tr><td><strong>O</strong></td><td><strong>Open/Closed Principle</strong></td><td>Open for extension, closed for modification</td><td>Add <code>UPIPayment</code> without changing existing <code>CardPayment</code></td></tr><tr><td><strong>L</strong></td><td><strong>Liskov Substitution Principle</strong></td><td>Child should be usable wherever parent is expected</td><td><code>Dog</code> should work wherever <code>Animal</code> is expected</td></tr><tr><td><strong>I</strong></td><td><strong>Interface Segregation Principle</strong></td><td>Don&#39;t force a class to implement methods it doesn&#39;t need</td><td>Separate <code>Printer</code> and <code>Scanner</code> interfaces</td></tr><tr><td><strong>D</strong></td><td><strong>Dependency Inversion Principle</strong></td><td>Depend on abstractions, not concrete classes</td><td><code>PaymentService</code> depends on <code>PaymentProcessor</code>, not <code>UPIPaymentProcessor</code></td></tr></tbody></table></div>
+<hr class="source-divider">
+<h4 class="source-heading">1. S — Single Responsibility</h4>
+<p><strong>Meaning:</strong> One class should have <strong>one main job</strong>.</p>
+<p>Bad:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>class InvoiceService {
+
+    void calculateInvoice() {
+    }
+
+    void saveInvoice() {
+    }
+
+    void sendEmail() {
+    }
+}</code></pre>
+<p>Here one class is doing calculation, database work, and email.</p>
+<p>Better:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>InvoiceCalculator → Calculate
+InvoiceRepository → Save
+EmailService      → Send email</code></pre>
+<p><strong>Memory:</strong></p>
+<blockquote><strong>S = Single Job</strong></blockquote>
+<hr class="source-divider">
+<h4 class="source-heading">2. O — Open/Closed</h4>
+<p><strong>Meaning:</strong> Add new functionality <strong>without modifying existing code</strong>.</p>
+<p>For payment:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>PaymentProcessor
+       |
+       +-- CardPayment
+       +-- UPIPayment
+       +-- NetBankingPayment</code></pre>
+<p>If you add <code>NetBankingPayment</code>, you create a new implementation instead of changing existing payment classes.</p>
+<p><strong>Memory:</strong></p>
+<blockquote><strong>O = Add, don&#39;t modify</strong></blockquote>
+<p>This is commonly achieved using <strong>interfaces + Strategy Pattern</strong>.</p>
+<hr class="source-divider">
+<h4 class="source-heading">3. L — Liskov Substitution</h4>
+<p><strong>Meaning:</strong> If <code>B</code> is a child of <code>A</code>, you should be able to use <code>B</code> wherever <code>A</code> is expected without breaking the application.</p>
+<p>Example:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>class Animal {
+    void eat() {}
+}
+
+class Dog extends Animal {
+}</code></pre>
+<p>This is fine:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Animal animal = new Dog();
+animal.eat();</code></pre>
+<p>The <code>Dog</code> behaves like an <code>Animal</code>.</p>
+<p><strong>Memory:</strong></p>
+<blockquote><strong>L = Child should behave like Parent</strong></blockquote>
+<p>A classic problematic example is making <code>Penguin</code> inherit from a <code>Bird</code> class that requires every bird to <code>fly()</code>. A penguin is a bird, but it cannot satisfy that behavior.</p>
+<hr class="source-divider">
+<h4 class="source-heading">4. I — Interface Segregation</h4>
+<p><strong>Meaning:</strong> Don&#39;t create one huge interface that forces classes to implement methods they don&#39;t need.</p>
+<p>Bad:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>interface Machine {
+    void print();
+    void scan();
+    void fax();
+}</code></pre>
+<p>A simple printer may only need:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>void print();</code></pre>
+<p>Better:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>interface Printer {
+    void print();
+}
+
+interface Scanner {
+    void scan();
+}
+
+interface Fax {
+    void fax();
+}</code></pre>
+<p>Now a class implements only what it needs.</p>
+<p><strong>Memory:</strong></p>
+<blockquote><strong>I = Small interfaces</strong></blockquote>
+<hr class="source-divider">
+<h4 class="source-heading">5. D — Dependency Inversion</h4>
+<p>This one is <strong>very important for Spring Boot</strong>.</p>
+<p><strong>Meaning:</strong></p>
+<blockquote>High-level code should depend on an <strong>interface/abstraction</strong>, not directly on a concrete implementation.</blockquote>
+<p>Instead of:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>class PaymentService {
+    private UPIPaymentProcessor processor;
+}</code></pre>
+<p>Use:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>class PaymentService {
+    private PaymentProcessor processor;
+}</code></pre>
+<p>where:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>interface PaymentProcessor {
+    void process();
+}</code></pre>
+<p>Spring can then inject:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>PaymentService
+      ↓
+PaymentProcessor  ← interface
+      ↑
+      |
+UPIPaymentProcessor</code></pre>
+<p>This gives <strong>loose coupling</strong>.</p>
+<p>And this is exactly where your earlier <strong>Dependency Injection</strong> discussion connects:</p>
+<pre data-code-label="Code snippet" class="code-block"><code>Dependency Inversion Principle
+             ↓
+Depend on interface
+             ↓
+Dependency Injection
+             ↓
+Spring injects implementation</code></pre>
+<h4 class="source-heading">One-line memory trick</h4>
+<pre data-code-label="Code snippet" class="code-block"><code>S → Single Job
+O → Open to Extension
+L → Child behaves like Parent
+I → Small Interfaces
+D → Depend on Interface</code></pre>
+<p>For your <strong>Spring Boot interview</strong>, especially remember <strong>O + D</strong>. They come up naturally when explaining <strong>Strategy, Dependency Injection, loose coupling, and Spring&#39;s IoC container</strong>.</p></div></details></section>
+<section class="chapter" id="coding-practice"><div class="section-heading"><div><span class="section-kicker">Revision group 06</span><h2>Coding Practice</h2><p>A focused string coding exercise.</p></div></div><details class="topic-panel"><summary><span class="panel-title">String Rotation</span><span class="reveal-label">Open note</span></summary><div class="panel-body"><p class="source-file">Source: StringRotation.txt</p><pre data-code-label="Runnable Java example" class="code-block"><code>public class StringRotation {
+    public static void main(String[] args) {
+        String s1 = &quot;banana&quot;;
+        String s2 = &quot;ananab&quot;;
+
+        if (s1.length() != s2.length()) {
+            System.out.println(&quot;Rotation not equal&quot;);
+            return;
+        }
+
+        for (int i = 0; i &lt; s1.length(); i++) {
+            if (s1.charAt(i) != s2.charAt(s1.length() - 1 - i)) {
+                System.out.println(&quot;Rotation not equal&quot;);
+                return;
+            }
+        }
+
+        System.out.println(&quot;Rotation equal&quot;);
+    }
+}</code></pre></div></details></section><footer class="page-footer"><a href="index.html">Java Interview Track</a><span>Java Interview Revision Notes</span></footer></main></div></div></body></html>
+

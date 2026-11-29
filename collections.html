@@ -1,0 +1,510 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f6f5f1"><title>Java Collections | Interview Prep</title><style>
+  :root {
+    color-scheme: light;
+    --ink: #17231f;
+    --muted: #66736d;
+    --paper: #f6f5f1;
+    --surface: #fffefa;
+    --line: #e6e7df;
+    --green: #286b52;
+    --green-dark: #1b4e3c;
+    --green-soft: #e8f1eb;
+    --lime: #c9e57b;
+    --gold: #e9b96a;
+    --shadow: 0 16px 40px rgba(31, 47, 38, .06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 28px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--green-dark); }
+  .app-shell { min-height: 100vh; }
+  .topbar { height: 72px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px, 5vw, 72px); background: rgba(255,254,250,.88); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+  .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; background: var(--green); color: white; font-size: 14px; letter-spacing: -.07em; }
+  .top-note { color: var(--muted); font-size: 13px; }
+  .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); max-width: 1440px; margin: 0 auto; padding: 42px clamp(20px, 5vw, 72px) 90px; }
+  .sidebar { align-self: start; position: sticky; top: 28px; padding: 9px 0; }
+  .side-label { margin: 0 0 12px 12px; color: #8a948e; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+  .course-name { margin: 0 0 20px 12px; font-size: 15px; font-weight: 750; letter-spacing: -.02em; }
+  .nav-list { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+  .nav-list a { display: flex; gap: 11px; align-items: center; padding: 10px 12px; border-radius: 10px; color: #53615a; font-size: 13px; font-weight: 600; text-decoration: none; transition: background .18s ease, color .18s ease; }
+  .nav-list a:hover { background: #eceee8; color: var(--ink); }
+  .nav-list a[aria-current="page"] { background: var(--green-soft); color: var(--green-dark); font-weight: 750; }
+  .nav-icon { display: inline-grid; width: 22px; height: 22px; place-items: center; border-radius: 7px; background: rgba(36,90,67,.08); font-size: 11px; }
+  .sidebar-rule { height: 1px; margin: 24px 12px; background: var(--line); }
+  .side-foot { margin: 0 12px; color: var(--muted); font-size: 12px; }
+  main { min-width: 0; max-width: 900px; }
+  .breadcrumbs { display: flex; gap: 9px; align-items: center; margin: 0 0 20px; color: #8a948e; font-size: 12px; font-weight: 600; }
+  .breadcrumbs a { color: var(--muted); text-decoration: none; }
+  .breadcrumbs span:last-child { color: var(--green-dark); }
+  .hero { position: relative; overflow: hidden; padding: clamp(28px, 5vw, 52px); border-radius: 20px; background: var(--green-dark); color: #fff; box-shadow: var(--shadow); }
+  .hero::after { position: absolute; right: -70px; top: -130px; width: 350px; height: 350px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; box-shadow: 0 0 0 36px rgba(255,255,255,.035), 0 0 0 72px rgba(255,255,255,.025); content: ""; }
+  .eyebrow { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+  .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); content: ""; }
+  h1 { position: relative; z-index: 1; max-width: 640px; margin: 0; font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -.055em; }
+  .hero-copy { position: relative; z-index: 1; max-width: 590px; margin: 17px 0 0; color: rgba(255,255,255,.75); font-size: 15px; }
+  .hero-meta { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+  .pill { padding: 6px 11px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; color: rgba(255,255,255,.88); font-size: 11px; font-weight: 650; }
+  .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 42px 0 18px; }
+  .section-heading h2 { margin: 0; font-size: 23px; line-height: 1.25; letter-spacing: -.04em; }
+  .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+  .question { margin: 16px 0; padding: clamp(22px, 3vw, 32px); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 5px 18px rgba(31,47,38,.025); }
+  .question-top { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; }
+  .question-number { display: grid; flex: 0 0 auto; width: 32px; height: 32px; place-items: center; border-radius: 10px; background: var(--green-soft); color: var(--green-dark); font-size: 12px; font-weight: 800; }
+  .question-label { color: #819087; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .question h2 { margin: 0 0 15px; font-size: clamp(21px, 3vw, 27px); line-height: 1.28; letter-spacing: -.04em; }
+  .question p { margin: 12px 0; color: #46544c; }
+  .question p:last-child { margin-bottom: 0; }
+  .answer-callout { margin: 18px 0 22px; padding: 16px 18px; border-left: 3px solid var(--green); border-radius: 0 10px 10px 0; background: #f2f6f1; color: #284b3a; font-size: 15px; font-weight: 550; }
+  .breakdown { margin-top: 27px; padding-top: 25px; border-top: 1px solid var(--line); }
+  .breakdown-intro { margin: 0 0 22px !important; color: var(--muted) !important; font-size: 14px; }
+  .part { margin-top: 27px; }
+  .part h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 13px; color: var(--green-dark); font-size: 13px; font-weight: 800; letter-spacing: .035em; }
+  .part h3::after { height: 1px; flex: 1; background: var(--line); content: ""; }
+  .step { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 11px; padding: 13px 0; border-bottom: 1px solid #eff0eb; }
+  .step:last-child { border-bottom: 0; }
+  .step-number { padding-top: 2px; color: #9aa49d; font-size: 11px; font-weight: 800; }
+  .step strong { display: block; color: var(--ink); font-size: 14px; line-height: 1.5; }
+  .step p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .step ul { display: flex; flex-wrap: wrap; gap: 7px; margin: 9px 0 0; padding: 0; list-style: none; }
+  .step li { padding: 3px 9px; border: 1px solid #e8ebe4; border-radius: 6px; background: #fafbf8; color: #56635c; font-size: 12px; }
+  .table-wrap { overflow-x: auto; margin-top: 20px; border: 1px solid var(--line); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 13px; text-align: left; }
+  th, td { padding: 12px 15px; border-bottom: 1px solid #eceee8; vertical-align: top; }
+  th { background: #f4f6f1; color: #53645a; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { color: var(--ink); font-weight: 700; }
+  .page-footer { display: flex; justify-content: space-between; gap: 18px; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); color: #87928b; font-size: 11px; }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; gap: 25px; padding-top: 22px; }
+    .sidebar { position: static; padding: 0; }
+    .side-label, .course-name, .sidebar-rule, .side-foot { display: none; }
+    .nav-list { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; }
+    .nav-list a { white-space: nowrap; }
+    .top-note { display: none; }
+  }
+  @media (max-width: 540px) {
+    .topbar { height: 62px; }
+    .brand { font-size: 14px; }
+    .layout { padding-right: 16px; padding-left: 16px; }
+    .hero { border-radius: 15px; }
+    .question { border-radius: 13px; }
+    .section-heading { align-items: start; flex-direction: column; }
+    th, td { padding: 10px 11px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  /* Finishing details */
+  body { background: radial-gradient(ellipse at 78% 5%, rgba(201,229,123,.12), transparent 28rem), var(--paper); }
+  .topbar { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); }
+  .brand-mark { box-shadow: inset 0 -3px 0 rgba(0,0,0,.13); }
+  .layout { align-items: start; }
+  .sidebar { border-right: 1px solid var(--line); padding-right: 18px; }
+  .nav-list a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--green); }
+  .hero { background: linear-gradient(125deg, #173e31 0%, #245941 58%, #347452 100%); }
+  .hero::before { position: absolute; right: 45px; bottom: 27px; z-index: 1; color: rgba(255,255,255,.12); content: "{ }"; font: 700 68px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: -.12em; transform: rotate(-8deg); }
+  .hero-copy { font-size: 16px; line-height: 1.7; }
+  .section-heading { margin-top: 46px; }
+  .question { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .question:hover { transform: translateY(-2px); border-color: #d8e1d6; box-shadow: var(--shadow); }
+  .question-top { margin-bottom: 18px; }
+  .question-number { box-shadow: inset 0 0 0 1px rgba(40,107,82,.08); }
+  .answer-callout { position: relative; padding: 18px 20px 18px 22px; line-height: 1.7; }
+  .breakdown { margin-top: 34px; }
+  .breakdown .section-heading { margin: 0 0 12px; }
+  .breakdown .section-heading h2 { font-size: 20px; }
+  .part { padding: 17px 18px 12px; border: 1px solid #eceee8; border-radius: 12px; background: #fcfcf9; }
+  .part h3 { margin-bottom: 10px; }
+  .step { grid-template-columns: 38px minmax(0, 1fr); }
+  .step-number { display: inline-grid; width: 27px; height: 24px; place-items: center; border-radius: 7px; background: #f0f2ed; color: #64746a; }
+  .step p { line-height: 1.6; }
+  .table-wrap { box-shadow: 0 5px 18px rgba(31,47,38,.025); }
+  tbody tr:hover { background: #f8faf6; }
+  :focus-visible { outline: 3px solid #87ad63; outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: #dcebb5; color: #173e31; }
+  @media (max-width: 820px) {
+    .sidebar { border-right: 0; padding-right: 0; }
+    .nav-list a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--green); }
+  }
+  @media (max-width: 540px) {
+    .hero::before { right: 20px; bottom: 16px; font-size: 48px; }
+    .part { padding: 13px 12px 8px; }
+    .question:hover { transform: none; }
+  }
+  .question-bank { margin-top: 54px; }
+  .question-bank > .section-heading { margin-bottom: 20px; }
+  .question-bank .question { scroll-margin-top: 92px; }
+  .answer-details summary::marker { color: var(--green); }
+  .answer-details[open] summary { margin-bottom: 13px; }
+  .answer-details pre { overflow-x: auto; margin: 0; padding: 15px; border-radius: 10px; background: #f5f6f1; color: #46544c; font: 13px/1.7 inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .menu-toggle { display: flex; justify-content: flex-end; margin: 0 0 20px; }
+  .menu-toggle input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+  .menu-toggle label { display: inline-flex; align-items: center; gap: 8px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); cursor: pointer; font-size: 11px; font-weight: 700; }
+  .menu-toggle label:hover { background: #eceee8; color: var(--ink); }
+  .toggle-icon { display: inline-grid; width: 18px; height: 18px; place-items: center; border-radius: 5px; background: var(--green-soft); color: var(--green-dark); font-size: 17px; line-height: 1; transition: transform .2s ease; }
+  .menu-toggle input:focus-visible + label { outline: 3px solid #87ad63; outline-offset: 3px; }
+  .nav-text { min-width: 0; }
+  .layout:has(#compact-menu:checked) { grid-template-columns: 66px minmax(0, 1fr); }
+  .layout:has(#compact-menu:checked) main { margin-inline: auto; }
+  .layout:has(#compact-menu:checked) .sidebar { padding-right: 8px; }
+  .layout:has(#compact-menu:checked) .menu-toggle { justify-content: center; }
+  .layout:has(#compact-menu:checked) .toggle-text,
+  .layout:has(#compact-menu:checked) .side-label,
+  .layout:has(#compact-menu:checked) .course-name,
+  .layout:has(#compact-menu:checked) .sidebar-rule,
+  .layout:has(#compact-menu:checked) .side-foot,
+  .layout:has(#compact-menu:checked) .nav-text { display: none; }
+  .layout:has(#compact-menu:checked) .toggle-icon { transform: rotate(180deg); }
+  .layout:has(#compact-menu:checked) .nav-list a { justify-content: center; padding: 9px 4px; }
+  .layout:has(#compact-menu:checked) .nav-icon { flex: 0 0 30px; width: 30px; height: 30px; }
+  @media (max-width: 820px) {
+    .menu-toggle { margin-bottom: 10px; }
+    .layout:has(#compact-menu:checked) { grid-template-columns: 1fr; }
+    .layout:has(#compact-menu:checked) .sidebar { padding-right: 0; }
+    .layout:has(#compact-menu:checked) .nav-list a { justify-content: center; padding: 8px; }
+  }
+  .memory-points { display: grid; gap: 8px; margin: 0; padding-left: 23px; }
+  .memory-points li { padding-left: 3px; color: #284b3a; line-height: 1.65; }
+  .memory-points li::marker { color: var(--green); font-weight: 800; }
+  .memory-points pre { overflow-x: auto; margin: 8px 0 2px; padding: 12px 14px; border: 1px solid #e6e9e1; border-radius: 9px; background: #f5f6f1; color: #33483b; font: 12px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+  .extra-question .question-top { margin-bottom: 10px; }
+  .extra-question h2 { margin-top: 0; }
+  .banking-example { margin: 14px 0 4px; }
+  .banking-example summary { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid #e2e8de; border-radius: 7px; background: #f8faf6; color: var(--green); cursor: pointer; font-size: 11px; font-weight: 750; list-style: none; }
+  .banking-example summary::-webkit-details-marker { display: none; }
+  .banking-example summary::before { content: "+"; font-size: 14px; line-height: 1; }
+  .banking-example[open] summary::before { content: "−"; }
+  .banking-example pre { max-width: 100%; overflow-x: auto; margin: 8px 0 0; padding: 12px 14px; border: 1px solid #e6e9e1; border-radius: 9px; background: #f5f6f1; color: #33483b; font: 12px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+  .banking-example pre { white-space: pre; tab-size: 4; }
+  .banking-example code { font: inherit; }
+  @media (max-width: 540px) { .banking-example pre { max-width: calc(100vw - 92px); } }
+  .example-output { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e6e9e1; }
+  .example-output h4 { margin: 0 0 7px; color: #76837a; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  .example-output pre { margin: 0; padding: 10px 12px; border-radius: 8px; background: #edf2eb; color: #3e5245; font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+  .thread-question-list { margin-top: 28px; }
+  .thread-question h3 { margin: 0 0 14px; font-size: 19px; line-height: 1.35; letter-spacing: -.025em; }
+  .thread-answer { color: #46544c; font-size: 14px; line-height: 1.75; white-space: normal; }
+  .thread-answer br { display: block; content: ""; margin-top: 7px; }
+  .thread-code { overflow-x: auto; max-width: 100%; margin: 14px 0; padding: 16px 18px; border: 1px solid #e3e8df; border-radius: 10px; background: #17231f; color: #e5f0e7; font: 12px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; tab-size: 4; }
+  .thread-code code { font: inherit; }
+  .thread-answer p { margin: 0 0 10px; }
+  .thread-answer p { margin: 14px 0 20px; padding: 16px 18px; border-left: 3px solid var(--green); border-radius: 0 10px 10px 0; background: #f2f6f1; color: #284b3a; font-size: 15px; font-weight: 550; line-height: 1.7; }
+
+  .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+  .topic-card { display: block; padding: 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: 0 5px 18px rgba(31,47,38,.025); transition: transform .2s ease, box-shadow .2s ease; }
+  .topic-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .topic-card h2 { margin: 10px 0; font-size: 23px; line-height: 1.25; letter-spacing: -.04em; }
+  .topic-card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .topic-count { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .child-nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 24px 0; }
+  .child-nav a { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--green); font-size: 12px; font-weight: 700; text-decoration: none; }
+  .child-nav a[aria-current="page"] { background: var(--green-soft); border-color: #d7e5d9; }
+  @media (max-width: 600px) { .topic-grid { grid-template-columns: 1fr; } }
+  .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+  .topic-card { display: block; padding: 26px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); text-decoration: none; box-shadow: 0 5px 18px rgba(31,47,38,.025); transition: transform .2s ease, box-shadow .2s ease; }
+  .topic-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .topic-card h2 { margin: 10px 0; font-size: 23px; line-height: 1.25; letter-spacing: -.04em; }
+  .topic-card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .topic-count { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  @media (max-width: 600px) { .topic-grid { grid-template-columns: 1fr; } }
+  .source-answer { display: block; }
+  .source-answer p { margin: 0 0 9px; }
+  .source-answer p:last-child { margin-bottom: 0; }.practice-answer{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.practice-answer>summary{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #dce6db;border-radius:8px;background:#f7faf5;color:var(--green-dark);cursor:pointer;font-size:12px;font-weight:750;list-style:none}.practice-answer>summary::-webkit-details-marker{display:none}.practice-answer>summary:after{content:"+";font-size:15px;line-height:1}.practice-answer[open]>summary:after{content:"−"}.practice-answer[open]>summary{margin-bottom:13px}.practice-answer:focus-within>summary{outline:3px solid #87ad63;outline-offset:3px}.banking-example summary{font-size:11px}.banking-example pre[data-code-label]::before{color:#87978b}.banking-example .example-output pre{white-space:pre-wrap}.code-legend{margin:14px 0 22px;padding:12px 15px;border:1px solid #e2e8de;border-radius:9px;background:#f6f8f3;color:#5c6a61;font-size:12px;line-height:1.6}.code-legend strong{color:var(--green-dark)}</style></head><body><div class="app-shell"><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">IP</span><span>Interview Prep</span></a><span class="top-note">Core Java · Interview track</span></header><div class="layout"><aside class="sidebar"><p class="side-label">Your learning path</p><p class="course-name">Java Interview Track</p><p class="side-label">Core Java</p><nav><ul class="nav-list"><li><a href="collections.html"><span class="nav-icon">01</span><span class="nav-text">Collections</span></a></li><li><a href="multithreading-concurrency.html"><span class="nav-icon">02</span><span class="nav-text">Multithreading &amp; Concurrency</span></a></li><li><a href="core-java-interview-questions.html"><span class="nav-icon">03</span><span class="nav-text">Core Java Questions</span></a></li><li><a href="company-interview-questions.html"><span class="nav-icon">04</span><span class="nav-text">Company Interview Questions</span></a></li><li><a href="java-interview-revision-notes.html"><span class="nav-icon">05</span><span class="nav-text">Revision Notes</span></a></li><li><a href="microservices-interview-questions.html"><span class="nav-icon">06</span><span class="nav-text">Microservices</span></a></li><li><a href="angular-interview-questions.html"><span class="nav-icon">07</span><span class="nav-text">Angular</span></a></li><li><a href="spring.html"><span class="nav-icon">08</span><span class="nav-text">Spring</span></a></li></ul></nav><div class="sidebar-rule"></div><p class="side-foot">Core concepts, explained one interview question at a time.</p></aside><main><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Java Interview Track</a><span>/</span><span>Core Java</span><span>/</span><span>Collections</span></nav><header class="hero"><div class="eyebrow">Core Java · Study guide</div><h1>Collections Framework</h1><p class="hero-copy">Build interview-ready answers about Java collections, their interfaces, implementations, and tradeoffs.</p><div class="hero-meta"><span class="pill">50 questions</span><span class="pill">Definitions &amp; comparisons</span></div></header><p class="code-legend"><strong>Banking code examples:</strong> Java 8-compatible snippets focus on the collection behavior; imports and surrounding class setup are omitted. Each snippet shows its expected output.</p><div class="section-heading"><div><h2>Questions and answers</h2><p>Definitions, comparisons, and practical examples.</p></div></div><article class="question extra-question" id="collections-question-1"><h2>1) What is the Collection framework in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> I’d describe the Java Collections Framework as the standard set of interfaces and ready-to-use classes for storing and working with groups of objects. I choose a List when order or duplicates matter, a Set when values must be unique, a Queue when items are processed in sequence, and a Map when I need key-value lookup. Map belongs to the framework, but it does not extend Collection.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; recentTransfers = new ArrayList&lt;&gt;();
+recentTransfers.add("TX-1001");
+System.out.println(recentTransfers.get(0));</code></pre><div class="example-output"><h4>Output</h4><pre>TX-1001</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-2"><h2>2) What are the differences between array and collection?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> An array has a fixed length and can store primitives or object references. A collection stores objects and gives me operations such as adding, removing, searching, and iterating; many collection implementations can grow or shrink as needed.</p><div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Array</th><th>Collection</th></tr></thead><tbody><tr><th>Size</th><td>Fixed size</td><td>Dynamically (resizable)</td></tr><tr><th>Type of Elements</th><td>One declared component type; reference arrays may also hold subtype instances.</td><td>Elements follow the declared generic type; broad or raw types can hold mixed values.</td></tr><tr><th>Methods</th><td>Limited methods available</td><td>Abundance of methods for manipulation and iteration</td></tr><tr><th>Flexibility</th><td>Limited flexibility</td><td>High flexibility for manipulation and expansion</td></tr><tr><th>Usage</th><td>Basic data storage</td><td>Advanced data manipulation and storage</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>String[] fixedAccountIds = {"AC-101", "AC-102"};
+List&lt;String&gt; recentAccountIds = new ArrayList&lt;&gt;(Arrays.asList(fixedAccountIds));
+recentAccountIds.add("AC-103");
+System.out.println(fixedAccountIds.length + " / " + recentAccountIds.size());</code></pre><div class="example-output"><h4>Output</h4><pre>2 / 3</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-3"><h2>3) Explain various interfaces used in Collection framework?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> The main interfaces I’d name are List, Set, Queue, and Deque, plus Map for key-value data. List keeps a sequence and allows duplicates; Set enforces uniqueness; Queue is for processing items; Deque supports both ends; and Map associates unique keys with values. Map is part of the framework but is separate from Collection.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; history = new ArrayList&lt;&gt;();
+Set&lt;String&gt; uniqueAccounts = new HashSet&lt;&gt;();
+Queue&lt;String&gt; pending = new ArrayDeque&lt;&gt;();
+Map&lt;String, BigDecimal&gt; balances = new HashMap&lt;&gt;();
+history.add(&quot;TX-1001&quot;); uniqueAccounts.add(&quot;AC-204&quot;);
+pending.offer(&quot;TX-1001&quot;); balances.put(&quot;AC-204&quot;, new BigDecimal(&quot;2500.00&quot;));
+System.out.println(history + &quot; | &quot; + uniqueAccounts + &quot; | &quot; + pending);</code></pre><div class="example-output"><h4>Output</h4><pre>[TX-1001] | [AC-204] | [TX-1001]</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-4"><h2>4) What are the difference between ArrayList and Vector?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> ArrayList is my usual choice for a resizable list when I don’t need synchronization. Vector is a legacy synchronized list. Its methods synchronize individually, but that does not automatically make a multi-step operation or iteration thread-safe.</p><div class="table-wrap"><table><thead><tr><th>Aspect</th><th>ArrayList</th><th>Vector</th></tr></thead><tbody><tr><th>Synchronization</th><td>ArrayList is not synchronized.</td><td>Vector is synchronized.</td></tr><tr><th>Legacy</th><td>ArrayList is not a legacy class.</td><td>Vector is a legacy class.</td></tr><tr><th>Resize Strategy</th><td>In common OpenJDK implementations, capacity grows by roughly 50%; this is an implementation detail, not an API guarantee.</td><td>Vector commonly doubles its capacity when no capacity increment is set; this is implementation behavior, not an API guarantee.</td></tr><tr><th>Thread Safety</th><td>ArrayList is not thread-safe as it is not synchronized.</td><td>Vector synchronizes individual methods, but compound actions and iteration may still need external synchronization.</td></tr><tr><th>Performance</th><td>Unsynchronized operations avoid synchronization overhead.</td><td>Individual synchronized operations may add overhead; actual performance depends on workload.</td></tr><tr><th>Iterator</th><td>ArrayList iterators are fail-fast on a best-effort basis.</td><td>Vector iterators are also fail-fast on a best-effort basis; Enumeration is not a fail-fast iterator.</td></tr><tr><th>Usage</th><td>Preferred in non-concurrent environments.</td><td>Used in legacy or concurrent environments.</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; today = new ArrayList&lt;&gt;();
+Vector&lt;String&gt; legacy = new Vector&lt;&gt;();
+today.add(&quot;TX-1001&quot;);
+legacy.add(&quot;TX-1001&quot;);
+System.out.println(today.get(0) + &quot; / &quot; + legacy.get(0));</code></pre><div class="example-output"><h4>Output</h4><pre>TX-1001 / TX-1001</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-5"><h2>5) What are the difference between ArrayList and LinkedList?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> I’d usually choose ArrayList for indexed reads and general list use. LinkedList can be useful for operations at either end or edits through an iterator at a known position, but it uses more memory and indexed lookup is slower. I wouldn’t choose it just because a workload has updates.</p><div class="table-wrap"><table><thead><tr><th>Aspect</th><th>ArrayList</th><th>LinkedList</th></tr></thead><tbody><tr><th>Data Structure</th><td>ArrayList uses a dynamic array.</td><td>LinkedList uses a doubly linked list.</td></tr><tr><th>Efficiency</th><td>Fast indexed access; inserting or removing in the middle shifts later elements.</td><td>O(1) insertion or removal at a known node/iterator position; finding an index still takes O(n).</td></tr><tr><th>Data Storage</th><td>Often a good default for general List use and indexed reads.</td><td>Use when frequent end operations or iterator-position changes justify its extra memory and traversal cost.</td></tr><tr><th>Access</th><td>ArrayList provides random access.</td><td>LinkedList does not provide random access.</td></tr><tr><th>Memory Overhead</th><td>Stores references in a backing array; unused capacity affects memory use.</td><td>Stores each element in a node with links, adding per-element memory overhead.</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; history = new ArrayList&lt;&gt;(
+    Arrays.asList(&quot;TX-101&quot;, &quot;TX-102&quot;)
+);
+LinkedList&lt;String&gt; workDeque = new LinkedList&lt;&gt;();
+workDeque.addFirst(&quot;TX-103&quot;);
+workDeque.addLast(&quot;TX-104&quot;);
+System.out.println(history.get(1) + &quot; / &quot; + workDeque.removeFirst());</code></pre><div class="example-output"><h4>Output</h4><pre>TX-102 / TX-103</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-6"><h2>6) What are the differences between Iterator and ListIterator?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> Iterator moves forward through a collection and may support removal. ListIterator is for List and can move in both directions, report indexes, and add, remove, or replace elements during traversal.</p><div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Iterator</th><th>ListIterator</th></tr></thead><tbody><tr><th>Traversal Direction</th><td>The Iterator traverses the elements in the forward direction only.</td><td>ListIterator traverses the elements in backward and forward directions both.</td></tr><tr><th>Applicable Collections</th><td>An Iterator traverses a Collection or a Map view such as entrySet(), keySet(), or values().</td><td>ListIterator can be used in List only.</td></tr><tr><th>Supported Operations</th><td>The Iterator can only perform remove operation while traversing the collection.</td><td>ListIterator can perform add, remove, and set operation while traversing the collection.</td></tr><tr><th>Current Position Management</th><td>It advances forward but exposes no index or backward-navigation methods</td><td>It supports forward and backward traversal and exposes nextIndex() and previousIndex().</td></tr><tr><th>Modification of Collection</th><td>It cannot add or modify elements during traversal.</td><td>It can add, remove, or modify elements during traversal.</td></tr><tr><th>Implementation Classes</th><td>java.util.Iterator</td><td>java.util.ListIterator</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; statuses = new ArrayList&lt;&gt;(
+    Arrays.asList(&quot;QUEUED&quot;, &quot;REVIEW&quot;, &quot;SETTLED&quot;)
+);
+ListIterator&lt;String&gt; it = statuses.listIterator();
+while (it.hasNext()) System.out.println(it.next());
+System.out.println(&quot;Previous: &quot; + it.previous());</code></pre><div class="example-output"><h4>Output</h4><pre>QUEUED
+REVIEW
+SETTLED
+Previous: SETTLED</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-7"><h2>7) What are the differences between Iterator and Enumeration?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> Enumeration is the older, read-only traversal API used by legacy classes such as Vector. Iterator is the modern API used across collections; it can optionally support removal. I would not assume Enumeration is faster or rely on fail-fast behavior for thread safety.</p><div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Iterator</th><th>Enumeration</th></tr></thead><tbody><tr><th>Traversal Capability</th><td>The Iterator can traverse legacy and non-legacy elements.</td><td>Enumeration can traverse only legacy elements.</td></tr><tr><th>Fail-Fast Behavior</th><td>Many collection iterators are fail-fast on a best-effort basis; this is not a synchronization guarantee.</td><td>Enumeration has no general fail-fast contract.</td></tr><tr><th>Speed</th><td>Performance varies by collection and operation; prefer the modern Iterator API.</td><td>Legacy traversal API; do not assume it is faster without a benchmark.</td></tr><tr><th>Modification of Collection</th><td>Iterator may support remove(); this is an optional operation and depends on the collection.</td><td>Enumeration is read-only.</td></tr><tr><th>Traversal position</th><td>Iterator advances forward and exposes no index-based navigation.</td><td>Enumeration also advances forward and exposes no index-based navigation.</td></tr><tr><th>Support for Collection Types</th><td>Collections and collection views; traverse a Map through keySet(), values(), or entrySet().</td><td>Mainly supports legacy collection classes like Vector, Hashtable, and Properties.</td></tr><tr><th>Concurrent modification</th><td>Fail-fast iterators may throw ConcurrentModificationException for external structural changes; this is best-effort.</td><td>Enumeration has no general concurrent-modification detection contract.</td></tr><tr><th>Methods</th><td>It has additional methods like hasNext(), next().</td><td>It has methods like hasMoreElements(), nextElement().</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>Vector&lt;String&gt; legacyIds = new Vector&lt;&gt;();
+legacyIds.add(&quot;TX-501&quot;);
+Enumeration&lt;String&gt; oldApi = legacyIds.elements();
+Iterator&lt;String&gt; modernApi = legacyIds.iterator();
+System.out.println(oldApi.nextElement());
+System.out.println(modernApi.next());</code></pre><div class="example-output"><h4>Output</h4><pre>TX-501
+TX-501</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-8"><h2>8) What are the differences between List and Set?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> A List preserves its sequence and can contain duplicates. A Set prevents duplicate elements. The Set’s ordering depends on the implementation: HashSet has no guaranteed order, LinkedHashSet preserves insertion order, and TreeSet sorts its elements.</p><div class="table-wrap"><table><thead><tr><th>Comparison Point</th><th>List</th><th>Set</th></tr></thead><tbody><tr><th>Duplication of Elements</th><td>It can contain duplicate elements.</td><td>It includes only unique items.</td></tr><tr><th>Ordering of Elements</th><td>It maintains insertion order.</td><td>A plain HashSet has no guaranteed order; LinkedHashSet preserves insertion order and TreeSet sorts elements.</td></tr><tr><th>Legacy Classes</th><td>It contains legacy class Vector.</td><td>It does not have any legacy class.</td></tr><tr><th>Null Values</th><td>Null support depends on the List implementation.</td><td>Null support depends on the Set implementation; for example, HashSet permits one null, while Set.of() rejects null and TreeSet null support depends on its ordering/comparator.</td></tr><tr><th>Subinterfaces</th><td>It includes ListIterator.</td><td>SortedSet and NavigableSet are ordered Set subinterfaces.</td></tr><tr><th>Example Classes</th><td>ArrayList, LinkedList, Vector.</td><td>HashSet, TreeSet.</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; auditLog = Arrays.asList(&quot;TX-101&quot;, &quot;TX-101&quot;);
+Set&lt;String&gt; uniqueIds = new LinkedHashSet&lt;&gt;(auditLog);
+System.out.println(auditLog);
+System.out.println(uniqueIds);</code></pre><div class="example-output"><h4>Output</h4><pre>[TX-101, TX-101]
+[TX-101]</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-9"><h2>9) What are the differences between HashSet and TreeSet?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> HashSet is the choice when I need uniqueness and don’t need ordering; basic operations are typically constant time with a good hash distribution. TreeSet keeps elements sorted and supports range and nearest-value operations, typically with logarithmic operation costs.</p><div class="table-wrap"><table><thead><tr><th>Aspect</th><th>HashSet</th><th>TreeSet</th></tr></thead><tbody><tr><th>Ordering of Elements</th><td>Maintains no specific order</td><td>Maintains elements in ascending order</td></tr><tr><th>Implementation Structure</th><td>Implemented using a hash table</td><td>Implemented using a tree structure</td></tr><tr><th>Performance</th><td>Generally faster due to constant-time operations</td><td>Slightly slower due to log(n) time operations</td></tr><tr><th>Backing Data Structure</th><td>Backed by a HashMap</td><td>Backed by a TreeMap</td></tr><tr><th>Ordering of Elements</th><td>Unordered</td><td>Ordered</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>Set&lt;String&gt; unique = new HashSet&lt;&gt;(
+    Arrays.asList(&quot;TX-12&quot;, &quot;TX-3&quot;, &quot;TX-12&quot;)
+);
+Set&lt;String&gt; sorted = new TreeSet&lt;&gt;(unique);
+System.out.println(unique.size());
+System.out.println(sorted);</code></pre><div class="example-output"><h4>Output</h4><pre>2
+[TX-12, TX-3]</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-10"><h2>10) What are the differences between Set and Map?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> A Set stores unique elements, while a Map stores key-value pairs and requires unique keys. I use a Set to answer ‘have I seen this value?’ and a Map to look up a value by a key. Map is not a subtype of Collection.</p><div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Set</th><th>Map</th></tr></thead><tbody><tr><th>Elements</th><td>It contains only values.</td><td>It contains key-value pairs.</td></tr><tr><th>Uniqueness of Elements</th><td>It contains unique values.</td><td>It can contain unique keys with duplicate values.</td></tr><tr><th>Handling of Null Values</th><td>It can hold a single null value.</td><td>It can have a single null key with multiple null values.</td></tr><tr><th>Accessing Elements</th><td>It is accessed by iteration or specific methods.</td><td>It is accessed by keys.</td></tr><tr><th>Examples</th><td>HashSet, TreeSet, LinkedHashSet</td><td>HashMap, TreeMap, LinkedHashMap</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>Set&lt;String&gt; flaggedIds = new HashSet&lt;&gt;();
+Map&lt;String, String&gt; statusById = new HashMap&lt;&gt;();
+flaggedIds.add(&quot;TX-202&quot;); statusById.put(&quot;TX-202&quot;, &quot;REVIEW&quot;);
+System.out.println(flaggedIds.contains(&quot;TX-202&quot;));
+System.out.println(statusById.get(&quot;TX-202&quot;));</code></pre><div class="example-output"><h4>Output</h4><pre>true
+REVIEW</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-11"><h2>11) What are the differences between HashSet and HashMap?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> HashSet represents unique values and supports set operations. HashMap associates keys with values, with unique keys but potentially repeated values. HashSet is commonly implemented using a HashMap internally, though callers should depend on the Set API rather than that implementation detail.</p><div class="table-wrap"><table><thead><tr><th>Aspect</th><th>HashSet</th><th>HashMap</th></tr></thead><tbody><tr><th>Elements</th><td>It contains only values.</td><td>It contains key-value pairs.</td></tr><tr><th>Interface Implementation</th><td>It implements Set interface.</td><td>It implements Map interface.</td></tr><tr><th>Iteration</th><td>It can be directly iterated.</td><td>It needs to be converted into Set for iteration.</td></tr><tr><th>Uniqueness of Elements</th><td>It cannot have duplicate values.</td><td>It can contain duplicate values with unique keys.</td></tr><tr><th>Handling of Null Values</th><td>It can hold a single null value.</td><td>It can have a single null key with multiple null values.</td></tr><tr><th>Internal Data Structure</th><td>It implements using a hash table.</td><td>It implements using an array of buckets (hash table and linked list).</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>Set&lt;String&gt; uniqueIds = new HashSet&lt;&gt;();
+Map&lt;String, String&gt; ownerById = new HashMap&lt;&gt;();
+uniqueIds.add(&quot;AC-501&quot;);
+ownerById.put(&quot;AC-501&quot;, &quot;Nina&quot;);
+System.out.println(uniqueIds.contains(&quot;AC-501&quot;));
+System.out.println(ownerById.get(&quot;AC-501&quot;));</code></pre><div class="example-output"><h4>Output</h4><pre>true
+Nina</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-12"><h2>12) What are the differences between HashMap and TreeMap?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> HashMap provides hash-based lookup and does not guarantee key order. TreeMap keeps keys sorted and supports ordered or range-based navigation; its basic operations are typically logarithmic. I’d choose based on whether sorted-key access is required.</p><div class="table-wrap"><table><thead><tr><th>Aspect</th><th>HashMap</th><th>TreeMap</th></tr></thead><tbody><tr><th>Ordering of Elements</th><td>There is no specific order.</td><td>It maintains elements in ascending order</td></tr><tr><th>Implementation Structure</th><td>It implements using a hash table.</td><td>It implements using a tree structure.</td></tr><tr><th>Sorting Capability</th><td>It does not maintain a sorted order by default.</td><td>It can be sorted by key only.</td></tr><tr><th>Null Key Handling</th><td>It can contain a null key with multiple null values.</td><td>It cannot have a null key but can have multiple null values.</td></tr><tr><th>Internal Data Structure</th><td>It uses hash table for storage and retrieval.</td><td>It uses a red-black tree for storage and retrieval.</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>Map&lt;String, BigDecimal&gt; fastLookup = new HashMap&lt;&gt;();
+Map&lt;String, BigDecimal&gt; orderedReport = new TreeMap&lt;&gt;();
+fastLookup.put(&quot;AC-9&quot;, new BigDecimal(&quot;90.00&quot;));
+orderedReport.put(&quot;AC-9&quot;, new BigDecimal(&quot;90.00&quot;));
+orderedReport.put(&quot;AC-2&quot;, new BigDecimal(&quot;20.00&quot;));
+System.out.println(fastLookup.get(&quot;AC-9&quot;));
+System.out.println(orderedReport.keySet());</code></pre><div class="example-output"><h4>Output</h4><pre>90.00
+[AC-2, AC-9]</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-13"><h2>13) What are the differences between HashMap and Hashtable?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> HashMap is the modern general-purpose map and permits one null key and null values. Hashtable is a legacy synchronized map and rejects null keys and values. For concurrent access, I’d normally consider ConcurrentHashMap instead of choosing Hashtable for new code.</p><div class="table-wrap"><table><thead><tr><th>Aspect</th><th>HashMap</th><th>Hashtable</th></tr></thead><tbody><tr><th>Synchronization</th><td>It is not synchronized.</td><td>It is synchronized.</td></tr><tr><th>Null Key and Value Handling</th><td>It can have one null key and multiple null values.</td><td>It cannot have null keys or values.</td></tr><tr><th>Thread Safety</th><td>It is not thread-safe.</td><td>It is Tthread-safe.</td></tr><tr><th>Inheritance</th><td>It inherits AbstractMap class.</td><td>It inherits Dictionary class.</td></tr><tr><th>Performance</th><td>It generally offers better performance.</td><td>It may have performance overhead due to synchronization.</td></tr><tr><th>Iteration Behavior</th><td>Order of iteration may not be predictable.</td><td>No guaranteed iteration order.</td></tr><tr><th>Iterator Fail-Safety</th><td>It is fail-fast iterator.</td><td>It is fail-safe iterator.</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>Map&lt;String, String&gt; current = new HashMap&lt;&gt;();
+Map&lt;String, String&gt; legacy = new Hashtable&lt;&gt;();
+current.put(&quot;TX-700&quot;, &quot;SETTLED&quot;);
+legacy.put(&quot;TX-700&quot;, &quot;SETTLED&quot;);
+System.out.println(current.get(&quot;TX-700&quot;) + &quot; / &quot; + legacy.get(&quot;TX-700&quot;));</code></pre><div class="example-output"><h4>Output</h4><pre>SETTLED / SETTLED</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-14"><h2>14) What are the differences between Collection and Collections?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> Collection is an interface that describes common operations for groups of elements. Collections is a utility class with static methods such as sort, reverse, and synchronized wrappers. The similar names refer to different things: one is a type, and the other provides utilities.</p><div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Collection</th><th>Collections</th></tr></thead><tbody><tr><th>Type</th><td>It is an interface.</td><td>It is a class.</td></tr><tr><th>Purpose</th><td>It defines a standard functionality for data structures like List, Set, and Queue.</td><td>It provides utility methods for sorting and synchronizing collections.</td></tr><tr><th>Methods</th><td>It defines methods for data structure manipulation.</td><td>It provides static methods for various collection operations.</td></tr><tr><th>Example Implementations</th><td>ArrayList, LinkedList, HashSet</td><td>Collections.sort(), Collections.synchronizedList()</td></tr><tr><th>Nullability</th><td>It can contain null elements.</td><td>It does not have any direct impact on nullability.</td></tr><tr><th>Extensibility</th><td>It can be implemented by other interfaces and classes.</td><td>It cannot be extended or implemented.</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;BigDecimal&gt; fees = new ArrayList&lt;&gt;(Arrays.asList(
+    new BigDecimal(&quot;4.50&quot;), new BigDecimal(&quot;1.25&quot;)
+));
+Collections.sort(fees);
+System.out.println(fees);</code></pre><div class="example-output"><h4>Output</h4><pre>[1.25, 4.50]</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-15"><h2>15) What are the differences between Comparable and Comparator?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> Comparable defines an object’s natural ordering through compareTo, usually inside the class being ordered. Comparator defines a separate ordering through compare, so I can provide multiple sort rules without changing the class.</p><div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Comparable</th><th>Comparator</th></tr></thead><tbody><tr><th>Sort Sequences</th><td>It provides one sort sequence.</td><td>It provides multiple sort sequences.</td></tr><tr><th>Method</th><td>It requires implementing compareTo() method.</td><td>It requires implementing compare() method.</td></tr><tr><th>Package</th><td>It belongs to java.lang package.</td><td>It belongs to java.util package.</td></tr><tr><th>Class Change</th><td>It modifies the actual class.</td><td>It does not modify the actual class.</td></tr><tr><th>Flexibility</th><td>It is less flexible as it&#39;s tied to the object&#39;s class.</td><td>It is more flexible, allows sorting based on different criteria.</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;BigDecimal&gt; fees = new ArrayList&lt;&gt;(Arrays.asList(
+    new BigDecimal(&quot;1.25&quot;), new BigDecimal(&quot;4.50&quot;)
+));
+Collections.sort(fees); // Natural order via Comparable
+fees.sort(Comparator.reverseOrder()); // Alternate order via Comparator
+System.out.println(fees);</code></pre><div class="example-output"><h4>Output</h4><pre>[4.50, 1.25]</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-16"><h2>16) What do you understand by BlockingQueue?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> BlockingQueue is a thread-safe queue for producer-consumer work. A producer can use put when it should wait for space, and a consumer can use take when it should wait for an item. I’d use timed or non-blocking methods when waiting indefinitely is not appropriate.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>BlockingQueue&lt;String&gt; work = new ArrayBlockingQueue&lt;&gt;(2);
+work.put(&quot;TX-401&quot;);
+System.out.println(work.take());</code></pre><div class="example-output"><h4>Output</h4><pre>TX-401</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-17"><h2>17) What is the advantage of Properties file?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> A properties file lets me keep simple configuration outside the Java code, so values such as endpoints or feature settings can change without recompiling the class. I’d avoid putting secrets there unless the file is protected and managed appropriately.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>Properties config = new Properties();
+config.setProperty(&quot;bank.transfer.mode&quot;, &quot;IMPS&quot;);
+System.out.println(config.getProperty(&quot;bank.transfer.mode&quot;));</code></pre><div class="example-output"><h4>Output</h4><pre>IMPS</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-18"><h2>18) What does the hashCode() method?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> hashCode returns an integer used by hash-based collections to find a bucket efficiently. The collection then uses equals to distinguish keys that land in the same bucket. If I override equals, I must override hashCode consistently: equal objects must have equal hash codes.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>String first = &quot;AC-1007&quot;;
+String second = new String(&quot;AC-1007&quot;);
+System.out.println(first.equals(second));
+System.out.println(first.hashCode() == second.hashCode());</code></pre><div class="example-output"><h4>Output</h4><pre>true
+true</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-19"><h2>19) Why we override equals() method?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> I override equals when two different object instances should count as the same value based on their fields—for example, account keys with the same account number. If I do that, I also override hashCode so hash-based collections behave correctly.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>final class AccountKey {
+    private final String accountNumber;
+    AccountKey(String accountNumber) { this.accountNumber = accountNumber; }
+    @Override public boolean equals(Object value) {
+        if (this == value) return true;
+        if (!(value instanceof AccountKey)) return false;
+        return accountNumber.equals(((AccountKey) value).accountNumber);
+    }
+    @Override public int hashCode() { return accountNumber.hashCode(); }
+}
+Set&lt;AccountKey&gt; keys = new HashSet&lt;&gt;();
+keys.add(new AccountKey(&quot;AC-1007&quot;));
+keys.add(new AccountKey(&quot;AC-1007&quot;));
+System.out.println(keys.size());</code></pre><div class="example-output"><h4>Output</h4><pre>1</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-20"><h2>20) How to synchronize List, Set, and Map elements?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> Collections provides synchronized wrapper methods such as synchronizedList and synchronizedMap. They synchronize individual operations, but iteration over a synchronized wrapper must be done inside a synchronized block on that wrapper. For compound actions, I need to protect the whole sequence or use a suitable concurrent collection.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>Map&lt;String, BigDecimal&gt; balanceByAccount =
+    Collections.synchronizedMap(new HashMap&lt;&gt;());
+balanceByAccount.put(&quot;AC-204&quot;, new BigDecimal(&quot;2500.00&quot;));
+synchronized (balanceByAccount) {
+    for (String id : balanceByAccount.keySet()) System.out.println(id);
+}</code></pre><div class="example-output"><h4>Output</h4><pre>AC-204</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-21"><h2>21) What are the advantages of the generic collection?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> Generics let me declare the element or key-value types a collection is meant to hold. The compiler can catch incompatible values earlier, and retrieval usually needs no cast. That makes collection code safer and easier to read.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;BigDecimal&gt; debits = new ArrayList&lt;&gt;();
+debits.add(new BigDecimal(&quot;125.00&quot;));
+System.out.println(debits.get(0).add(new BigDecimal(&quot;10.00&quot;)));</code></pre><div class="example-output"><h4>Output</h4><pre>135.00</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-22"><h2>22) What is hash-collision in Hashtable and how it is handled in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> A hash collision happens when different keys map to the same hash bucket. HashMap handles this by keeping multiple entries in that bucket and comparing keys with equals; modern implementations may treeify a heavily populated bucket. A collision does not mean the keys are equal.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>final class AccountKey {
+    private final String accountNumber;
+    AccountKey(String value) { accountNumber = value; }
+    @Override public int hashCode() { return 7; } // Force same hash bucket
+    @Override public boolean equals(Object value) {
+        return value instanceof AccountKey
+            &amp;&amp; accountNumber.equals(((AccountKey) value).accountNumber);
+    }
+}
+Map&lt;AccountKey, String&gt; owners = new HashMap&lt;&gt;();
+owners.put(new AccountKey(&quot;AC-101&quot;), &quot;Maya&quot;);
+owners.put(new AccountKey(&quot;AC-202&quot;), &quot;Ravi&quot;);
+System.out.println(owners.size());</code></pre><div class="example-output"><h4>Output</h4><pre>2</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-23"><h2>23) What is the Dictionary class?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> Dictionary is a legacy abstract class for key-value storage. Hashtable extends Dictionary, but for new code I’d normally use the Map interface with an implementation such as HashMap or ConcurrentHashMap, depending on the concurrency requirement.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>Map&lt;String, BigDecimal&gt; accountBalances = new HashMap&lt;&gt;();
+accountBalances.put(&quot;AC-101&quot;, new BigDecimal(&quot;1250.00&quot;));
+System.out.println(accountBalances.get(&quot;AC-101&quot;));</code></pre><div class="example-output"><h4>Output</h4><pre>1250.00</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-24"><h2>24) What is the default size of load factor in hashing based collection?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> For HashMap, the default load factor is 0.75. With an initial capacity of 16, the threshold is 12; after that, the map may resize as entries are added. I’d describe the threshold concept in an interview and avoid relying on implementation-specific resize timing.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>int capacity = 16;
+float loadFactor = 0.75f;
+int resizeThreshold = (int) (capacity * loadFactor);
+Map&lt;String, BigDecimal&gt; balanceCache = new HashMap&lt;&gt;(capacity, loadFactor);
+System.out.println(resizeThreshold);</code></pre><div class="example-output"><h4>Output</h4><pre>12</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-25"><h2>25) What do you understand by fail-fast?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> Fail-fast describes iterators that may throw ConcurrentModificationException if they detect a structural change outside the iterator. That check is best-effort, so it is not a thread-safety guarantee and code should not rely on the exception for correctness.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; txns = new ArrayList&lt;&gt;(
+    Arrays.asList(&quot;TX-101&quot;, &quot;TX-OLD&quot;, &quot;TX-102&quot;)
+);
+Iterator&lt;String&gt; it = txns.iterator();
+while (it.hasNext()) {
+    if (&quot;TX-OLD&quot;.equals(it.next())) it.remove();
+}
+System.out.println(txns);</code></pre><div class="example-output"><h4>Output</h4><pre>[TX-101, TX-102]</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-26"><h2>26) What are the differences between Array and ArrayList?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> An array has a fixed size and can hold primitives or references. ArrayList is a resizable List of objects, with generics for compile-time type checking. I’d use an array when fixed-size storage or primitive elements matter, and ArrayList for a changing sequence with collection APIs.</p><div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Array</th><th>ArrayList</th></tr></thead><tbody><tr><th>Size flexibility</th><td>Arrays are of fixed size.</td><td>ArrayList is dynamic in size.</td></tr><tr><th>Type</th><td>It is static type.</td><td>It is dynamic type.</td></tr><tr><th>Data types</th><td>It can store primitive types and objects.</td><td>It can only store objects, not primitives.</td></tr><tr><th>Declaration syntax</th><td>It uses square brackets (for example, int[] arr).</td><td>It uses &lt;&gt; for declaration (for example, ArrayListlist).</td></tr><tr><th>Framework affiliation</th><td>It is not a part of Java Collections Framework.</td><td>It is a part of Java Collections Framework.</td></tr><tr><th>Access methods</th><td>Direct access using indices.</td><td>Access through methods like get() and set().</td></tr><tr><th>Multi-dimensionality</th><td>It supports multi-dimensional arrays.</td><td>It is inherently one-dimensional.</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>String[] fixedIds = {&quot;AC-101&quot;, &quot;AC-102&quot;};
+List&lt;String&gt; growingIds = new ArrayList&lt;&gt;(Arrays.asList(fixedIds));
+growingIds.add(&quot;AC-103&quot;);
+System.out.println(fixedIds.length + &quot; / &quot; + growingIds.size());</code></pre><div class="example-output"><h4>Output</h4><pre>2 / 3</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-27"><h2>27) What are the differences between the length of an Array and the size of an ArrayList?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> The array’s length field is the number of slots allocated, and it stays fixed. ArrayList.size() is the number of elements currently in the list; it can change as elements are added or removed. Initial capacity does not increase the list’s size.</p><div class="table-wrap"><table><thead><tr><th>Feature</th><th>Array length</th><th>ArrayList size()</th></tr></thead><tbody><tr><th>Representation</th><td>It represent the total allocated capacity, i.e., the number of elements it can hold).</td><td>It represents the actual number of elements currently stored in the list.</td></tr><tr><th>Syntax</th><td>It is a public instance property / field (array.length).</td><td>It is a method call (list.size()).</td></tr><tr><th>Mutability</th><td>It is Fixed. It means it never changes once the array is initialized.</td><td>It is not fixed. It changes automatically as elements are added or removed.</td></tr><tr><th>Default state</th><td>If one creates an array of 50 elements, then the length is 50, even if all slots are empty (null or 0).</td><td>If one instantiates an ArrayList (even with an initial capacity of 50), size() will be 0 until items are added explicitly.</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>String[] accountIds = {&quot;AC-101&quot;, &quot;AC-102&quot;};
+List&lt;String&gt; transferIds = new ArrayList&lt;&gt;(
+    Arrays.asList(&quot;TX-1&quot;, &quot;TX-2&quot;, &quot;TX-3&quot;)
+);
+System.out.println(accountIds.length);
+System.out.println(transferIds.size());</code></pre><div class="example-output"><h4>Output</h4><pre>2
+3</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-28"><h2>28) How to convert ArrayList to Array and Array to ArrayList?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> To get an array from a list, I use List.toArray, preferably with a typed array when I need a specific type. Arrays.asList creates a fixed-size list backed by the array, so for a growable ArrayList I make a copy with new ArrayList&lt;&gt;(Arrays.asList(array)).</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>String[] accountIds = {&quot;AC-301&quot;, &quot;AC-302&quot;};
+List&lt;String&gt; mutableIds = new ArrayList&lt;&gt;(Arrays.asList(accountIds));
+mutableIds.add(&quot;AC-303&quot;);
+String[] snapshot = mutableIds.toArray(new String[0]);
+System.out.println(mutableIds);
+System.out.println(Arrays.toString(snapshot));</code></pre><div class="example-output"><h4>Output</h4><pre>[AC-301, AC-302, AC-303]
+[AC-301, AC-302, AC-303]</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-29"><h2>29) How to make Java ArrayList Read-Only?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> I can expose Collections.unmodifiableList(list) to prevent callers from changing the list through that reference. It is an unmodifiable view, not an immutable copy: changes through the original list are still visible, and the elements themselves may also be mutable.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; policyCodes = Collections.unmodifiableList(
+    new ArrayList&lt;&gt;(Arrays.asList(&quot;KYC-REQUIRED&quot;, &quot;LIMIT-CHECK&quot;))
+);
+System.out.println(policyCodes);</code></pre><div class="example-output"><h4>Output</h4><pre>[KYC-REQUIRED, LIMIT-CHECK]</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-30"><h2>30) How to remove duplicates from ArrayList?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> To remove duplicates while preserving the first-seen order, I can copy the list through a LinkedHashSet. A HashSet also removes duplicates, but it does not promise iteration order. If I need to keep the original list, I should create a new result rather than modify it unexpectedly.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; importedIds = Arrays.asList(&quot;TX-1&quot;, &quot;TX-2&quot;, &quot;TX-1&quot;, &quot;TX-3&quot;);
+Set&lt;String&gt; uniqueInOrder = new LinkedHashSet&lt;&gt;(importedIds);
+System.out.println(uniqueInOrder);</code></pre><div class="example-output"><h4>Output</h4><pre>[TX-1, TX-2, TX-3]</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-31"><h2>31) How to reverse ArrayList?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> I reverse a list in place with Collections.reverse(list). It changes the existing list’s order, so I make a copy first if the original order must be preserved.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; timeline = new ArrayList&lt;&gt;(
+    Arrays.asList(&quot;TX-OLD&quot;, &quot;TX-MID&quot;, &quot;TX-NEW&quot;)
+);
+Collections.reverse(timeline);
+System.out.println(timeline);</code></pre><div class="example-output"><h4>Output</h4><pre>[TX-NEW, TX-MID, TX-OLD]</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-32"><h2>32) How to sort ArrayList in descending order?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> For a list whose elements have a natural order, I can sort descending with list.sort(Collections.reverseOrder()) or Collections.sort(list, Collections.reverseOrder()). For custom objects, I provide a Comparator that defines the desired descending order.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;BigDecimal&gt; amounts = new ArrayList&lt;&gt;(Arrays.asList(
+    new BigDecimal(&quot;18.00&quot;), new BigDecimal(&quot;92.50&quot;), new BigDecimal(&quot;40.00&quot;)
+));
+Collections.sort(amounts, Collections.reverseOrder());
+System.out.println(amounts);</code></pre><div class="example-output"><h4>Output</h4><pre>[92.50, 40.00, 18.00]</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-33"><h2>33) How to synchronize ArrayList?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> I can wrap an ArrayList with Collections.synchronizedList. The wrapper synchronizes individual calls, but I still synchronize on the wrapper while iterating, and I protect multi-step operations as one unit when they must be atomic.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; queue = Collections.synchronizedList(new ArrayList&lt;&gt;());
+queue.add(&quot;TX-901&quot;); queue.add(&quot;TX-902&quot;);
+synchronized (queue) {
+    for (String id : queue) System.out.println(id);
+}</code></pre><div class="example-output"><h4>Output</h4><pre>TX-901
+TX-902</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-34"><h2>34) When to use ArrayList and LinkedList?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> I generally start with ArrayList because indexed reads are fast and its memory overhead is lower. LinkedList may fit frequent operations at either end or iterator-based edits at a known position. Searching for an index in LinkedList is still linear, so I compare the actual access pattern before choosing it.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; indexedHistory =
+    new ArrayList&lt;&gt;(Arrays.asList(&quot;TX-31&quot;, &quot;TX-32&quot;));
+LinkedList&lt;String&gt; endQueue = new LinkedList&lt;&gt;();
+endQueue.addLast(&quot;TX-33&quot;);
+endQueue.addLast(&quot;TX-34&quot;);
+System.out.println(indexedHistory.get(1) + &quot; / &quot; + endQueue.removeFirst());</code></pre><div class="example-output"><h4>Output</h4><pre>TX-32 / TX-33</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-35"><h2>35) What is ConcurrentHashMap in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> ConcurrentHashMap is a thread-safe Map designed for concurrent access. It supports atomic operations such as putIfAbsent and compute, and unlike Hashtable it does not synchronize the entire map for every operation. It also rejects null keys and values.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>ConcurrentMap&lt;String, String&gt; sessionByCustomer = new ConcurrentHashMap&lt;&gt;();
+sessionByCustomer.putIfAbsent(&quot;C-88&quot;, &quot;SESSION-9&quot;);
+System.out.println(sessionByCustomer.get(&quot;C-88&quot;));</code></pre><div class="example-output"><h4>Output</h4><pre>SESSION-9</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-36"><h2>36) What is the difference between HashMap and ConcurrentHashMap?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> HashMap is not thread-safe and is appropriate when access is confined or coordinated externally. ConcurrentHashMap supports concurrent access and atomic map operations, but rejects null keys and values. I’d choose based on the concurrency needs rather than assuming one is universally faster.</p><div class="table-wrap"><table><thead><tr><th>Feature</th><th>HashMap</th><th>ConcurrentHashMap</th></tr></thead><tbody><tr><th>Thread-Safety</th><td>Not thread-safe</td><td>Thread-safe</td></tr><tr><th>Null Keys/Values</th><td>Allows one null key and multiple null values</td><td>Does not allow null keys or values</td></tr><tr><th>Performance</th><td>Faster (single-threaded)</td><td>Slower than HashMap but efficient in multi-threading</td></tr><tr><th>Synchronization</th><td>Must be done manually</td><td>Built-in fine-grained locking</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>Map&lt;String, String&gt; ordinary = new HashMap&lt;&gt;();
+ConcurrentMap&lt;String, String&gt; sharedSessions = new ConcurrentHashMap&lt;&gt;();
+ordinary.put(&quot;C-11&quot;, &quot;SESSION-1&quot;);
+sharedSessions.put(&quot;C-12&quot;, &quot;SESSION-2&quot;);
+System.out.println(ordinary.get(&quot;C-11&quot;) + &quot; / &quot; + sharedSessions.get(&quot;C-12&quot;));</code></pre><div class="example-output"><h4>Output</h4><pre>SESSION-1 / SESSION-2</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-37"><h2>37) What is WeakHashMap in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> WeakHashMap holds its keys weakly, so an entry may disappear after the key is no longer strongly referenced and garbage collection runs. That can help with temporary metadata, but I would not use it for balances, transactions, or any data that must remain available.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>Map&lt;Object, String&gt; temporaryLabels = new WeakHashMap&lt;&gt;();
+Object requestToken = new Object();
+temporaryLabels.put(requestToken, &quot;risk-review&quot;);
+System.out.println(temporaryLabels.get(requestToken));</code></pre><div class="example-output"><h4>Output</h4><pre>risk-review</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-38"><h2>38) What are the differences between IdentityHashMap and HashMap?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> HashMap compares keys using equals, so distinct objects with equal values address the same mapping. IdentityHashMap compares references with ==, so two separate objects remain separate keys even if their contents match. IdentityHashMap is for specialized identity-based use, not ordinary business keys.</p><div class="table-wrap"><table><thead><tr><th>Feature</th><th>IdentityHashMap</th><th>HashMap</th></tr></thead><tbody><tr><th>Comparison Approach</th><td>Reference equality operator (==).</td><td>Logical equality method (equals()).</td></tr><tr><th>Hashing Mechanism</th><td>System.identityHashCode(Object).</td><td>Native hashCode() method.</td></tr><tr><th>Duplicate Keys</th><td>It allows separate instances of key that is holding identical contents.</td><td>Overwrites entries if keys evaluate as logically equal.</td></tr><tr><th>Underlying Layout</th><td>Flat linear-probe array.</td><td>Node/Bucket array (with linked lists or trees).</td></tr><tr><th>Thread Safety</th><td>It is non-synchronized (Fail-fast iterators).</td><td>Non-synchronized (Fail-fast iterators).</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>String first = new String("AC-700");
+String second = new String("AC-700");
+Map&lt;String, String&gt; byIdentity = new IdentityHashMap&lt;&gt;();
+Map&lt;String, String&gt; byValue = new HashMap&lt;&gt;();
+byIdentity.put(first, "primary"); byIdentity.put(second, "duplicate");
+byValue.put(first, "primary"); byValue.put(second, "replaced");
+System.out.println(byIdentity.size() + " / " + byValue.size());</code></pre><div class="example-output"><h4>Output</h4><pre>2 / 1</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-39"><h2>39) What is EnumSet in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> EnumSet is a compact Set specialized for values from one enum type. It rejects null, iterates in the enum’s declaration order, and is a good fit when I need a set of enum flags or states.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>enum TransferStatus { QUEUED, SETTLED, FAILED }
+EnumSet&lt;TransferStatus&gt; reportable =
+    EnumSet.of(TransferStatus.SETTLED, TransferStatus.FAILED);
+System.out.println(reportable);</code></pre><div class="example-output"><h4>Output</h4><pre>[SETTLED, FAILED]</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-40"><h2>40) What is EnumMap in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> EnumMap maps keys from one enum type to values. It is compact and efficient for enum keys, rejects null keys, and iterates in the enum’s declaration order. I’d use it when the key domain is a known enum.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>enum Currency { INR, USD }
+EnumMap&lt;Currency, BigDecimal&gt; dailyLimits = new EnumMap&lt;&gt;(Currency.class);
+dailyLimits.put(Currency.INR, new BigDecimal(&quot;500000.00&quot;));
+dailyLimits.put(Currency.USD, new BigDecimal(&quot;10000.00&quot;));
+System.out.println(dailyLimits.get(Currency.INR));</code></pre><div class="example-output"><h4>Output</h4><pre>500000.00</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-41"><h2>41) What is a NavigableSet in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> NavigableSet is a sorted Set with methods for finding nearby values. For a value such as a transfer band, lower, floor, ceiling, and higher let me find the closest value below or above it without scanning the whole set.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>NavigableSet&lt;Integer&gt; transferBands =
+    new TreeSet&lt;&gt;(Arrays.asList(100, 500, 1000));
+System.out.println(transferBands.ceiling(650));</code></pre><div class="example-output"><h4>Output</h4><pre>1000</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-42"><h2>42) What is a NavigableMap in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> NavigableMap is a sorted Map with navigation methods such as floorKey and ceilingKey. I use it when I need the mapping at or nearest to a key, for example selecting a fee tier by transaction amount.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>NavigableMap&lt;Integer, BigDecimal&gt; feeByAmount = new TreeMap&lt;&gt;();
+feeByAmount.put(1000, new BigDecimal(&quot;5.00&quot;));
+feeByAmount.put(5000, new BigDecimal(&quot;2.50&quot;));
+System.out.println(feeByAmount.floorEntry(4200));</code></pre><div class="example-output"><h4>Output</h4><pre>1000=5.00</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-43"><h2>43) What is Spliterator in Java Collections?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> Spliterator can traverse a source and split it into parts, which is how collections can support stream processing and possible parallel work. Its characteristics describe properties such as ordering or distinctness. Parallel processing is not automatically faster; it depends on the data and workload.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; batch = Arrays.asList(&quot;TX-801&quot;, &quot;TX-802&quot;, &quot;TX-803&quot;);
+Spliterator&lt;String&gt; split = batch.spliterator();
+split.tryAdvance(System.out::println);
+split.tryAdvance(System.out::println);</code></pre><div class="example-output"><h4>Output</h4><pre>TX-801
+TX-802</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-44"><h2>44) What is the difference between Iterator and Spliterator?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> Iterator provides straightforward one-way traversal. Spliterator can also split the source and report characteristics, which supports stream pipelines and parallel processing. I’d choose based on whether I need simple traversal or split-aware processing.</p><div class="table-wrap"><table><thead><tr><th>Feature</th><th>Iterator</th><th>Spliterator</th></tr></thead><tbody><tr><th>Introduced In</th><td>Java 1.2</td><td>Java 8</td></tr><tr><th>Parallel Processing</th><td>Not supported</td><td>Supported</td></tr><tr><th>Splitting Data</th><td>Not possible</td><td>Can split data into multiple parts</td></tr><tr><th>Methods</th><td>hasNext(), next(), remove()</td><td>tryAdvance(), forEachRemaining(), trySplit()</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; batch = Arrays.asList(&quot;TX-901&quot;, &quot;TX-902&quot;);
+Iterator&lt;String&gt; iterator = batch.iterator();
+while (iterator.hasNext()) System.out.println(iterator.next());
+batch.spliterator().forEachRemaining(id -&gt; System.out.println(&quot;Batch &quot; + id));</code></pre><div class="example-output"><h4>Output</h4><pre>TX-901
+TX-902
+Batch TX-901
+Batch TX-902</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-45"><h2>45) What is the difference between fail-fast and fail-safe iterators?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> Fail-fast iterators may detect an unexpected structural modification and throw ConcurrentModificationException. ‘Fail-safe’ is informal terminology; concurrent collections instead provide behaviors such as snapshot or weakly consistent iteration. I’d name the specific collection’s behavior in an interview.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>CopyOnWriteArrayList&lt;String&gt; notices =
+    new CopyOnWriteArrayList&lt;&gt;(Arrays.asList(&quot;KYC update&quot;));
+Iterator&lt;String&gt; snapshot = notices.iterator();
+notices.add(&quot;Planned maintenance&quot;);
+while (snapshot.hasNext()) System.out.println(snapshot.next());
+System.out.println(notices.size());</code></pre><div class="example-output"><h4>Output</h4><pre>KYC update
+2</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-46"><h2>46) What is a BlockingQueue in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> BlockingQueue is a thread-safe queue that can coordinate producers and consumers. put waits while a bounded queue is full, and take waits while it is empty; timed and non-blocking variants are available when waiting is not suitable.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>BlockingQueue&lt;String&gt; jobs = new ArrayBlockingQueue&lt;&gt;(2);
+jobs.put(&quot;TRANSFER-100&quot;);
+jobs.put(&quot;TRANSFER-101&quot;);
+System.out.println(jobs.take());
+System.out.println(jobs.take());</code></pre><div class="example-output"><h4>Output</h4><pre>TRANSFER-100
+TRANSFER-101</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-47"><h2>47) What is CopyOnWriteArrayList in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> CopyOnWriteArrayList gives iterators a snapshot of the list, so they can continue while another thread writes. Each write copies the backing array, making it useful for many reads and few writes, but expensive for frequent updates.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>CopyOnWriteArrayList&lt;String&gt; subscribers =
+    new CopyOnWriteArrayList&lt;&gt;(Arrays.asList(&quot;alerts&quot;, &quot;fraud&quot;));
+Iterator&lt;String&gt; currentView = subscribers.iterator();
+subscribers.add(&quot;statements&quot;);
+while (currentView.hasNext()) System.out.println(currentView.next());</code></pre><div class="example-output"><h4>Output</h4><pre>alerts
+fraud</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-48"><h2>48) What are the differences between Collections.synchronizedList() and CopyOnWriteArrayList?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> synchronizedList uses a shared lock around operations, and I must also hold that lock while iterating. CopyOnWriteArrayList gives snapshot iterators and avoids locking reads in the same way, but copies the array on writes. I choose based on the read/write balance and consistency needs.</p><div class="table-wrap"><table><thead><tr><th>Feature</th><th>synchronizedList()</th><th>CopyOnWriteArrayList</th></tr></thead><tbody><tr><th>Thread Safety</th><td>Uses synchronization</td><td>Uses copy-on-write</td></tr><tr><th>Performance (Reads)</th><td>Slower due to locks</td><td>Faster (no locking needed)</td></tr><tr><th>Performance (Writes)</th><td>Faster</td><td>Slower (new copy created)</td></tr><tr><th>Use Case</th><td>Frequent updates</td><td>Frequent reads, fewer writes</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; synchronizedIds =
+    Collections.synchronizedList(new ArrayList&lt;&gt;());
+CopyOnWriteArrayList&lt;String&gt; notices = new CopyOnWriteArrayList&lt;&gt;();
+synchronizedIds.add(&quot;TX-1&quot;);
+notices.add(&quot;MAINTENANCE&quot;);
+System.out.println(synchronizedIds.get(0) + &quot; / &quot; + notices.get(0));</code></pre><div class="example-output"><h4>Output</h4><pre>TX-1 / MAINTENANCE</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-49"><h2>49) What is the difference between Vector and ArrayList?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> Vector is a legacy list whose individual methods are synchronized; ArrayList is unsynchronized and is generally the simpler default. Neither makes a sequence of multiple operations atomic automatically. For concurrent access, I choose an appropriate wrapper or concurrent design based on the required behavior.</p><div class="table-wrap"><table><thead><tr><th>Feature</th><th>Vector</th><th>ArrayList</th></tr></thead><tbody><tr><th>Thread-Safety</th><td>Vector is Synchronized (thread-safe).</td><td>ArrayLists is not synchronized</td></tr><tr><th>Performance</th><td>Vector is slow due to synchronization.</td><td>ArrayList is quick.</td></tr><tr><th>Legacy</th><td>Vector is a legacy class (Java 1.0)</td><td>ArrayList is the part of Collections framework.</td></tr><tr><th>Growth Rate</th><td>Growth is implementation-dependent.</td><td>Growth is implementation-dependent.</td></tr><tr><th>Iteration</th><td>Vector has both enumeration and iterator.</td><td>ArrayList has only iterator.</td></tr></tbody></table></div></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>List&lt;String&gt; current = new ArrayList&lt;&gt;();
+Vector&lt;String&gt; legacy = new Vector&lt;&gt;();
+current.add("TX-204");
+legacy.add("TX-204");
+System.out.println(current.get(0) + " / " + legacy.get(0));</code></pre><div class="example-output"><h4>Output</h4><pre>TX-204 / TX-204</pre></div></details></details></article>
+<article class="question extra-question" id="collections-question-50"><h2>50) What is the difference between HashMap and IdentityHashMap in Java?</h2><details class="practice-answer"><summary>Reveal answer</summary><div class="answer-callout source-answer"><p><strong>Interview answer:</strong> HashMap treats keys as equal when equals returns true and their hash codes match. IdentityHashMap uses reference equality, so only the same object instance is considered the same key. I’d use IdentityHashMap only when object identity itself is the requirement.</p></div><details class="banking-example"><summary>Banking code example</summary><pre data-code-label="Java snippet"><code>String id1 = new String(&quot;AC-700&quot;);
+String id2 = new String(&quot;AC-700&quot;);
+Map&lt;String, String&gt; byValue = new HashMap&lt;&gt;();
+byValue.put(id1, &quot;account&quot;); byValue.put(id2, &quot;account&quot;);
+Map&lt;String, String&gt; byReference = new IdentityHashMap&lt;&gt;();
+byReference.put(id1, &quot;account&quot;); byReference.put(id2, &quot;account&quot;);
+System.out.println(byValue.size() + &quot; / &quot; + byReference.size());</code></pre><div class="example-output"><h4>Output</h4><pre>1 / 2</pre></div></details></details></article>
+</main><footer class="page-footer"><a href="index.html">Java Interview Track</a><span>Core Java</span></footer></div></div></body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
