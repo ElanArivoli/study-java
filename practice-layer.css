@@ -1,0 +1,43 @@
+.practice-dashboard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center;margin:22px 0 26px;padding:18px 20px;border:1px solid #dce6dc;border-radius:14px;background:#fffefa;box-shadow:0 8px 22px rgba(31,47,38,.045)}
+.practice-dashboard__title{margin:0;color:#1b4e3c;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.practice-dashboard__description{margin:4px 0 0;color:#66736d;font-size:12px;line-height:1.5}
+.practice-dashboard__stats{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.practice-stat{padding:6px 10px;border:1px solid #e1e8df;border-radius:999px;background:#f7f9f5;color:#53615a;font-size:11px;font-weight:750;white-space:nowrap}
+.practice-stat strong{color:#1b4e3c}
+.practice-dashboard__bar{grid-column:1/-1;display:flex;gap:12px;align-items:center}
+.practice-dashboard progress{width:min(250px,45vw);height:8px;accent-color:#286b52}
+.practice-dashboard__actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.practice-button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 11px;border:1px solid #dce5db;border-radius:8px;background:#fff;color:#365447;font:inherit;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.practice-button:hover{border-color:#8fae98;background:#f4f8f2}
+.practice-button:focus-visible,.practice-followups summary:focus-visible,.practice-answer-gate>summary:focus-visible{outline:3px solid rgba(40,107,82,.25);outline-offset:2px}
+.practice-button[aria-pressed="true"]{border-color:#286b52;background:#e8f1eb;color:#1b4e3c}
+.practice-button--review[aria-pressed="true"]{border-color:#d5a451;background:#fff5e3;color:#725015}
+.practice-dashboard__hint{color:#66736d;font-size:12px}
+.practice-tools{display:grid;gap:10px;margin:14px 0 17px;padding:13px 14px;border:1px solid #e6e9e1;border-radius:11px;background:#fafbf7}
+.practice-tools__top,.practice-tools__rating,.practice-tools__timer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.practice-tools__top{justify-content:space-between}
+.practice-tools__label{display:grid;gap:2px}
+.practice-tools__label strong{color:#244b39;font-size:12px}
+.practice-tools__label span{color:#738078;font-size:11px}
+.practice-tools__rating{padding-top:9px;border-top:1px solid #e9ece5}
+.practice-tools__rating-label{margin-right:auto;color:#65736b;font-size:11px;font-weight:700}
+.practice-tools__status{color:#7a857e;font-size:11px}
+.practice-tools__status[data-state="ready"]{color:#286b52;font-weight:750}
+.practice-tools__status[data-state="review"]{color:#956714;font-weight:750}
+.practice-timer-display{min-width:38px;color:#244b39;font:750 12px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;text-align:center}
+.practice-followups{border-top:1px solid #e9ece5;padding-top:8px}
+.practice-followups>summary{display:inline-flex;align-items:center;gap:7px;color:#365447;font-size:11px;font-weight:800;cursor:pointer;list-style:none;padding:0;border:0;background:none;box-shadow:none;justify-content:flex-start}
+.practice-followups>summary::-webkit-details-marker{display:none}
+.practice-followups>summary::after{content:"+";font-size:15px}
+.practice-followups[open]>summary::after{content:"−"}
+.practice-followups ol{margin:8px 0 2px;padding-left:22px;color:#43534a;font-size:12px;line-height:1.55}
+.practice-followups li{padding:3px 0}
+.practice-answer-gate{margin:12px 0}
+.practice-answer-gate>summary{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #dce6db;border-radius:8px;background:#f7faf5;color:#1b4e3c;cursor:pointer;font-size:12px;font-weight:750;list-style:none}
+.practice-answer-gate>summary::-webkit-details-marker{display:none}
+.practice-answer-gate>summary::after{content:"+";font-size:15px}
+.practice-answer-gate[open]>summary::after{content:"−"}
+.practice-answer-gate[open]>summary{margin-bottom:10px}
+.practice-hidden{display:none!important}
+@media(max-width:700px){.practice-dashboard{grid-template-columns:1fr}.practice-dashboard__stats{justify-content:flex-start}.practice-dashboard__bar{grid-column:1;flex-wrap:wrap}.practice-dashboard__actions{grid-column:1}.practice-tools__top{align-items:flex-start}.practice-tools__timer{width:100%}}
+@media(prefers-reduced-motion:reduce){.practice-button{transition:none}}
