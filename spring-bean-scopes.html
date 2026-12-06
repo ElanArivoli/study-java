@@ -1,803 +1,126 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5f1"><title>Spring Bean Scopes · Spring Interview Topics</title><style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f6f5f1" />
+<title>Spring Bean Scopes – Easy Memory</title>
+<style>
+
 
 :root{color-scheme:light;--ink:#17231f;--muted:#66736d;--paper:#f6f5f1;--surface:#fffefa;--line:#e6e7df;--green:#286b52;--green-dark:#1b4e3c;--green-soft:#e8f1eb;--lime:#c9e57b;--shadow:0 16px 40px rgba(31,47,38,.06)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);background:rgba(255,254,250,.9);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:750;letter-spacing:-.03em}.brand-mark{display:grid;width:36px;height:36px;place-items:center;border-radius:11px;background:var(--green);color:#fff;font-size:14px}.top-note{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,5vw,72px);max-width:1440px;margin:0 auto;padding:42px clamp(20px,5vw,72px) 90px}.sidebar{align-self:start;position:sticky;top:28px;padding:9px 0}.side-label{margin:0 0 12px 12px;color:#8a948e;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.course-name{margin:0 0 20px 12px;font-size:15px;font-weight:750;letter-spacing:-.02em}.nav-list{display:grid;gap:5px;margin:0;padding:0;list-style:none}.nav-list a{display:flex;gap:11px;align-items:center;padding:10px 12px;border-radius:10px;color:#53615a;font-size:13px;font-weight:600;text-decoration:none}.nav-list a:hover{background:#eceee8;color:var(--ink)}.nav-list a[aria-current=page]{background:var(--green-soft);color:var(--green-dark);font-weight:750}.nav-icon{display:inline-grid;width:22px;height:22px;place-items:center;border-radius:7px;background:rgba(36,90,67,.08);font-size:11px}.sidebar-rule{height:1px;margin:24px 12px;background:var(--line)}.side-foot{margin:0 12px;color:var(--muted);font-size:12px}main{min-width:0;max-width:1000px;margin:0 auto;width:100%}.breadcrumbs{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 20px;color:#8a948e;font-size:12px;font-weight:600}.breadcrumbs a{color:var(--muted);text-decoration:none}.hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,52px);border-radius:20px;background:var(--green-dark);color:#fff;box-shadow:var(--shadow)}.hero:after{position:absolute;right:-70px;top:-130px;width:350px;height:350px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 36px rgba(255,255,255,.035),0 0 0 72px rgba(255,255,255,.025);content:""}.eyebrow{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.eyebrow:before{width:7px;height:7px;border-radius:50%;background:var(--lime);content:""}h1{position:relative;z-index:1;max-width:700px;margin:0;font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.055em}.hero-copy{position:relative;z-index:1;max-width:660px;margin:17px 0 0;color:rgba(255,255,255,.76);font-size:15px}.hero-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}.pill{padding:6px 11px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:rgba(255,255,255,.9);font-size:11px;font-weight:650}.quick-links{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 8px}.quick-links a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--green-dark);font-size:12px;font-weight:650;text-decoration:none}.quick-links a:hover{border-color:#b9cfbf;background:var(--green-soft)}.chapter{scroll-margin-top:24px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:40px 0 15px;padding-top:4px}.section-heading h2{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.04em}.section-heading p{margin:5px 0 0;color:var(--muted);font-size:13px}.section-kicker{color:#87938b;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.topic-panel{margin:11px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 5px 18px rgba(31,47,38,.025);overflow:hidden}.topic-panel[open]{box-shadow:0 9px 25px rgba(31,47,38,.055)}.topic-panel summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;cursor:pointer;list-style:none}.topic-panel summary::-webkit-details-marker{display:none}.topic-panel summary:hover{background:#fcfcf8}.panel-title{font-size:15px;font-weight:730;line-height:1.45}.reveal-label{color:var(--green);font-size:11px;font-weight:750;white-space:nowrap}.reveal-label:after{content:" +"}.topic-panel[open] .reveal-label:after{content:" −"}.panel-body{padding:4px clamp(20px,4vw,32px) 26px;border-top:1px solid #eff0eb;color:#45544b;font-size:14px}.panel-body p{margin:11px 0}.panel-body ul,.panel-body ol{padding-left:23px;margin:10px 0 16px}.panel-body li{padding:3px 0}.source-heading{margin:22px 0 8px;color:var(--green-dark);font-size:17px;line-height:1.35}.source-heading:first-child{margin-top:18px}.answer-label{margin:22px 0 6px;color:var(--green-dark);font-size:11px;font-weight:850;letter-spacing:.11em;text-transform:uppercase}.arrow-point{padding-left:3px}.arrow-point span{color:var(--green);font-weight:850}.code-block{overflow-x:auto;margin:13px 0 17px;padding:16px 18px;border:1px solid #273a31;border-radius:11px;background:#17231f;color:#e7f2e9;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;tab-size:4}.panel-body code:not(pre code){padding:2px 5px;border-radius:5px;background:#f0f3ed;color:#254c38;font: .92em ui-monospace,SFMono-Regular,Consolas,monospace}.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:collapse;background:var(--surface);font-size:13px;text-align:left}th,td{padding:11px 13px;border-bottom:1px solid #eceee8;vertical-align:top}th{background:#f4f6f1;color:#53645a;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}tr:last-child td{border-bottom:0}blockquote{margin:14px 0;padding:12px 16px;border-left:3px solid var(--green);border-radius:0 9px 9px 0;background:#f2f6f1;color:#284b3a}.page-footer{display:flex;justify-content:space-between;gap:18px;margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:#87928b;font-size:11px}@media(max-width:820px){.layout{grid-template-columns:1fr;gap:24px;padding-top:22px}.sidebar{position:static;padding:0}.side-label,.course-name,.sidebar-rule,.side-foot{display:none}.nav-list{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}.nav-list a{white-space:nowrap}.top-note{display:none}}@media(max-width:480px){.topic-panel summary{padding:15px}.panel-body{font-size:13px}.code-block{font-size:11px}}
 .program-subheading{margin:30px 0 10px;padding-top:18px;border-top:1px solid var(--line);color:var(--green-dark);font-size:16px;letter-spacing:-.02em}.annotation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.annotation-card{padding:18px 19px;border:1px solid var(--line);border-radius:13px;background:var(--surface);box-shadow:0 5px 18px rgba(31,47,38,.025)}.annotation-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.annotation-card h3{margin:0;font-size:15px;line-height:1.5}.annotation-card h3 code{padding:0;background:none;color:var(--green-dark);font-size:14px}.annotation-card p{margin:11px 0 0;color:#526057;font-size:13px;line-height:1.6}.annotation-targets{display:flex;flex-wrap:wrap;gap:4px;flex:0 0 auto}.target-badge{display:inline-grid;width:20px;height:20px;place-items:center;border-radius:3px;color:white;font-size:10px;font-weight:850}.target-t{background:#8bbdd4}.target-f{background:#89be43}.target-c{background:#f2bb29}.target-m{background:#f36545}.target-p{background:#414141}.badge-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 17px;margin:23px 0 0;padding:14px 17px;border-radius:10px;background:#eef0ec;color:#56635b;font-size:12px}.badge-legend strong{color:var(--green-dark);font-size:13px}.legend-item{display:flex;align-items:center;gap:6px}.source-link{display:inline-flex;position:relative;z-index:1;margin-top:20px;padding:8px 12px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#fff;text-decoration:none;font-size:12px;font-weight:700}.source-link:hover{background:rgba(255,255,255,.1);color:#fff}@media(max-width:720px){.annotation-grid{grid-template-columns:1fr}}
 .note-content{margin-top:28px;padding:clamp(20px,4vw,34px);border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 5px 18px rgba(31,47,38,.025);color:#45544b;font-size:14px}.note-content h2,.note-content h3{margin:24px 0 9px;color:var(--green-dark);line-height:1.35}.note-content h2{font-size:21px}.note-content h3{font-size:16px}.note-content p{margin:10px 0;line-height:1.75}.note-content ul{margin:8px 0 18px;padding-left:23px}.note-content li{padding:4px 0}.note-content code:not(pre code){padding:2px 5px;border-radius:5px;background:#f0f3ed;color:#254c38;font: .92em ui-monospace,SFMono-Regular,Consolas,monospace}.numbered-point{padding-left:13px}.note-content .diagram{overflow-x:auto;margin:14px 0;padding:15px 18px;border:1px solid #e3e8df;border-radius:10px;background:#f5f6f1;color:#33483b;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;tab-size:4}.note-content .code-block{white-space:pre;overflow-x:auto}.page-footer a{color:var(--green);text-decoration:none}
-.code-legend{margin:14px 0 22px;padding:12px 15px;border:1px solid #e2e8de;border-radius:9px;background:#f6f8f3;color:#5c6a61;font-size:12px;line-height:1.6}.code-legend strong{color:var(--green-dark)}pre[data-code-label]::before{display:block;margin:0 0 8px;color:#9cae9f;font:800 9px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;content:attr(data-code-label)}.version-note{margin:16px 0;padding:12px 15px;border-left:3px solid var(--green);border-radius:0 9px 9px 0;background:#f2f6f1;color:#526057;font-size:13px;line-height:1.65}.prep-path{margin:38px 0 6px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.prep-path h2{margin:0;font-size:21px;letter-spacing:-.035em}.prep-path>p{margin:5px 0 17px;color:var(--muted);font-size:13px}.prep-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0;padding:0;list-style:none;counter-reset:prep}.prep-steps li{counter-increment:prep;display:grid;grid-template-columns:29px minmax(0,1fr);gap:9px;align-items:start;padding:11px 0;border-top:1px solid #eff0eb}.prep-steps li:before{content:counter(prep,decimal-leading-zero);color:var(--green);font-size:11px;font-weight:850;padding-top:3px}.prep-steps a{color:var(--ink);font-size:13px;font-weight:750;text-decoration:none}.prep-steps a:hover{color:var(--green)}.prep-steps span{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.5}@media(max-width:600px){.prep-steps{grid-template-columns:1fr}.prep-path{padding:18px}}</style><script src="sidebar.js" defer></script></head><body><div class="app-shell"><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">IP</span><span>Interview Prep</span></a><span class="top-note">Spring · Interview track</span></header><div class="layout"><aside class="sidebar"><p class="side-label">Your learning path</p><p class="course-name">Interview Prep</p><p class="side-label">Study sections</p><nav aria-label="Interview study sections"><ul class="nav-list"></ul></nav><div class="sidebar-rule"></div><p class="side-foot">Use the letter badges to see where each annotation applies.</p></aside><main><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Interview Prep</a><span>/</span><a href="spring.html">Spring</a><span>/</span><span>Spring Bean Scopes</span></nav><header class="hero"><div class="eyebrow">Spring Core · Study notes</div><h1>Spring Bean Scopes</h1><p class="hero-copy">Singleton, prototype, and web-aware scopes with examples and interview points.</p><div class="hero-meta"><a class="pill" href="spring.html" style="text-decoration:none">← Back to Spring topics</a><span class="pill">Spring Core</span></div></header><div class="version-note">Version-sensitive details should match the Spring Framework and Spring Boot versions used by the target project.</div><p class="code-legend"><strong>Code labels:</strong> Response, configuration, and flow examples are labeled. Java snippets may omit imports or application setup; match them to the target Spring version.</p><article class="note-content"><h2>Spring Bean Scopes</h2><p class="interview-answer"><strong>Interview answer:</strong> A bean scope controls how Spring creates and reuses a managed object. Singleton is one instance per application context and the default; prototype creates a new instance for each container lookup, while web scopes follow request or session lifecycles.</p>
-<h2>1. WHAT IS BEAN SCOPE?</h2>
-<p class="numbered-point">2. Bean Scope tells Spring:</p>
-<p class="numbered-point">1. How many objects should be created?</p>
-<p class="numbered-point">2. How long should the object live?</p>
-<p class="numbered-point">3. When should the same object be reused?</p>
-<p class="numbered-point">3. Simple flow:</p>
-<pre data-code-label="Flow diagram" class="diagram">Spring Container
-|
-v
-Creates Bean
-|
-v
-Bean Scope
-|
-+----&gt; Reuse same object?
-|
-+----&gt; Create new object?</pre>
-<p class="numbered-point">4. Spring commonly provides 6 scopes:</p>
-<p class="numbered-point">1. Singleton</p>
-<p class="numbered-point">2. Prototype</p>
-<p class="numbered-point">3. Request</p>
-<p class="numbered-point">4. Session</p>
-<p class="numbered-point">5. Application</p>
-<p class="numbered-point">6. WebSocket</p>
-<h2>2. SINGLETON SCOPE</h2>
-<h3>What it means</h3>
-<p>Only ONE bean instance is created per Spring ApplicationContext.</p>
-<p class="numbered-point">2. Singleton is the DEFAULT Spring bean scope.</p>
-<h3>Flow</h3>
-<pre data-code-label="Flow diagram" class="diagram">Application starts
-|
-v
-Spring Container
-|
-v
-Creates Bean Object-1
-|
-+----&gt; Request 1
-+----&gt; Request 2
-+----&gt; Request 3
-+----&gt; Request 4</pre>
-<p>Same object is reused.</p>
-<h3>Example</h3>
-<p>@Service public class PaymentService {</p>
-<pre data-code-label="Code snippet" class="code-block"><code>
-public void processPayment() {
-    System.out.println(&quot;Payment processing&quot;);
-}
-</code></pre>
-<p>}</p>
-<p class="numbered-point">1. @Service creates a Spring-managed bean.</p>
-<p class="numbered-point">2. No scope is specified.</p>
-<p class="numbered-point">3. Therefore, Singleton scope is used by default.</p>
-<h3>Real-time Example</h3>
-<p>Banking application:</p>
-<pre data-code-label="Flow diagram" class="diagram">PaymentService
-|
-+----&gt; Customer A
-+----&gt; Customer B
-+----&gt; Customer C</pre>
-<p>All requests normally use the same PaymentService object.</p>
-<h3>Important</h3>
-<p class="numbered-point">1. Singleton does NOT mean:</p>
-<p>&quot;Only one object in the entire JVM.&quot;</p>
-<p class="numbered-point">2. It means:</p>
-<p>&quot;One object per Spring ApplicationContext.&quot;</p>
-<h3>Interview Point</h3>
-<p>Q: What is the default Spring bean scope?</p>
-<p>A: Singleton.</p>
-<h3>Common Mistake</h3>
-<p>WRONG:</p>
-<p>Thinking Singleton automatically means thread-safe.</p>
-<p>CORRECT:</p>
-<p>Spring Singleton is NOT automatically thread-safe.</p>
-<p>If multiple threads modify shared fields, concurrency problems can occur.</p>
-<h2>3. PROTOTYPE SCOPE</h2>
-<h3>What it means</h3>
-<p>Spring creates a NEW bean instance whenever the bean is requested from the Spring container.</p>
-<h3>Flow</h3>
-<pre data-code-label="Flow diagram" class="diagram">Request Bean
-|
-v
-Object-1</pre>
-<pre data-code-label="Flow diagram" class="diagram">Request Bean again
-|
-v
-Object-2</pre>
-<pre data-code-label="Flow diagram" class="diagram">Request Bean again
-|
-v
-Object-3</pre>
-<h3>Example</h3>
-<p>@Component @Scope(&quot;prototype&quot;) public class ReportBuilder {</p>
-<pre data-code-label="Code snippet" class="code-block"><code>
-public ReportBuilder() {
-    System.out.println(&quot;New object created&quot;);
-}
-</code></pre>
-<p>}</p>
-<h3>Real-time Example</h3>
-<p>Suppose ReportBuilder contains temporary report state.</p>
-<pre data-code-label="Flow diagram" class="diagram">Report Request 1
-|
-v
-ReportBuilder-1</pre>
-<pre data-code-label="Flow diagram" class="diagram">Report Request 2
-|
-v
-ReportBuilder-2</pre>
-<pre data-code-label="Flow diagram" class="diagram">Report Request 3
-|
-v
-ReportBuilder-3</pre>
-<p>Each object has its own state.</p>
-<h3>Important</h3>
-<p>Prototype does NOT mean:</p>
-<p>&quot;New object for every method call.&quot;</p>
-<p>It means:</p>
-<p>&quot;New object when Spring&#39;s container is asked for the bean.&quot;</p>
-<h3>Interview Question</h3>
-<p>Q: What happens when a Prototype bean is injected into a Singleton bean?</p>
-<p>A:</p>
-<pre data-code-label="Flow diagram" class="diagram">Singleton created
-|
-v
-Prototype dependency created
-|
-v
-Same prototype reference is used by that Singleton</pre>
-<p>It does NOT automatically create a new Prototype object for every method call.</p>
-<h3>Getting a Fresh Prototype Object</h3>
-<p>Use ObjectProvider.</p>
-<p>Example:</p>
-<p>@Component public class ReportService {</p>
-<pre data-code-label="Code snippet" class="code-block"><code>
-@Autowired
-private ObjectProvider&lt;ReportBuilder&gt; provider;
+.code-legend{margin:14px 0 22px;padding:12px 15px;border:1px solid #e2e8de;border-radius:9px;background:#f6f8f3;color:#5c6a61;font-size:12px;line-height:1.6}.code-legend strong{color:var(--green-dark)}pre[data-code-label]::before{display:block;margin:0 0 8px;color:#9cae9f;font:800 9px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;content:attr(data-code-label)}.version-note{margin:16px 0;padding:12px 15px;border-left:3px solid var(--green);border-radius:0 9px 9px 0;background:#f2f6f1;color:#526057;font-size:13px;line-height:1.65}.prep-path{margin:38px 0 6px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.prep-path h2{margin:0;font-size:21px;letter-spacing:-.035em}.prep-path>p{margin:5px 0 17px;color:var(--muted);font-size:13px}.prep-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0;padding:0;list-style:none;counter-reset:prep}.prep-steps li{counter-increment:prep;display:grid;grid-template-columns:29px minmax(0,1fr);gap:9px;align-items:start;padding:11px 0;border-top:1px solid #eff0eb}.prep-steps li:before{content:counter(prep,decimal-leading-zero);color:var(--green);font-size:11px;font-weight:850;padding-top:3px}.prep-steps a{color:var(--ink);font-size:13px;font-weight:750;text-decoration:none}.prep-steps a:hover{color:var(--green)}.prep-steps span{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.5}@media(max-width:600px){.prep-steps{grid-template-columns:1fr}.prep-path{padding:18px}}
+.interview-question-list{margin:18px 0 24px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:#f6f8f3}.interview-question-list h3{margin:0 0 5px;color:var(--green-dark)}.interview-question-list p{margin:0 0 10px;color:var(--muted);font-size:13px}.interview-question-list ol{columns:2;column-gap:34px;margin:0;padding-left:22px}.interview-question-list li{break-inside:avoid;padding:3px 0;font-size:13px}.interview-question-list a{color:var(--green-dark);text-decoration:none}.interview-question-list a:hover{text-decoration:underline}@media(max-width:600px){.interview-question-list ol{columns:1}}
+.scope-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 28px;padding:0;list-style:none;counter-reset:scope}
+.scope-list li{counter-increment:scope;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.scope-list li:before{content:counter(scope);display:grid;flex:0 0 29px;width:29px;height:29px;place-items:center;border-radius:9px;background:var(--green-soft);color:var(--green-dark);font-size:13px;font-weight:850}
+.scope-list strong{display:block;color:var(--green-dark);font-size:15px}
+.scope-list span{display:block;margin-top:3px;color:#526057;font-size:13px}
+.section-title{margin:30px 0 10px;color:var(--green-dark);font-size:20px;letter-spacing:-.03em}
+.example-intro{margin:8px 0 12px;color:#526057;font-size:14px}
+@media(max-width:600px){.scope-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">IP</span><span>Interview Prep</span></a><span class="top-note">Spring · Core</span></header>
+<div class="layout" style="display:block;max-width:1040px">
+<main>
+<header class="hero">
+<div class="eyebrow">Spring Core · Easy memory</div>
+<h1>All 6 Spring Bean Scopes</h1>
+<p class="hero-copy">A bean scope defines how Spring creates, shares, and manages a bean instance.</p>
+<div class="hero-meta"><span class="pill">6 scopes</span><span class="pill">One example program</span><span class="pill">Common mistakes</span></div>
+</header>
+<article class="note-content">
+<h2>ALL 6 SCOPES - EASY MEMORY</h2>
+<ol class="scope-list">
+<li><div><strong>Singleton</strong><span>One object per ApplicationContext.</span></div></li>
+<li><div><strong>Prototype</strong><span>New object whenever requested from container.</span></div></li>
+<li><div><strong>Request</strong><span>One object per HTTP request.</span></div></li>
+<li><div><strong>Session</strong><span>One object per HTTP session.</span></div></li>
+<li><div><strong>Application</strong><span>One object per ServletContext.</span></div></li>
+<li><div><strong>WebSocket</strong><span>One object per WebSocket session.</span></div></li>
+</ol>
+<h2 class="section-title">Example program</h2>
+<p class="example-intro">This example compares Singleton and Prototype. The same principle applies to the four web scopes, whose lifetimes are tied to their respective web contexts.</p>
+<pre class="code-block" data-code-label="Java · Singleton pattern"><code>public class Singleton {
+    private static volatile Singleton instance;
 
-public void generate() {
-
-    ReportBuilder builder = provider.getObject();
-
-}
-</code></pre>
-<p>}</p>
-<p>Flow:</p>
-<pre data-code-label="Flow diagram" class="diagram">ReportService
-|
-v
-ObjectProvider
-+----&gt; getObject()
-|      |
-|      v
-|   Object-1
-|
-+----&gt; getObject()
-       |
-       v
-    Object-2</pre>
-<h2>4. REQUEST SCOPE</h2>
-<h3>What it means</h3>
-<p>One bean instance is created for ONE HTTP request.</p>
-<p class="numbered-point">2. Different HTTP requests get different objects.</p>
-<h3>Flow</h3>
-<pre data-code-label="Flow diagram" class="diagram">HTTP Request-1
-|
-v
-Request Bean-1</pre>
-<pre data-code-label="Flow diagram" class="diagram">HTTP Request-2
-|
-v
-Request Bean-2</pre>
-<pre data-code-label="Flow diagram" class="diagram">HTTP Request-3
-|
-v
-Request Bean-3</pre>
-<h3>Example</h3>
-<p>@Component @RequestScope public class RequestContext {</p>
-<pre data-code-label="Code snippet" class="code-block"><code>
-private String requestId;
-
-public void setRequestId(String requestId) {
-    this.requestId = requestId;
-}
-
-public String getRequestId() {
-    return requestId;
-}
-</code></pre>
-<p>}</p>
-<h3>Real-time Example</h3>
-<p>Suppose every API request has a unique Request ID.</p>
-<pre data-code-label="Flow diagram" class="diagram">Request A
-|
-+----&gt; RequestContext-A</pre>
-<pre data-code-label="Flow diagram" class="diagram">Request B
-|
-+----&gt; RequestContext-B</pre>
-<p>Request A data should NOT be shared with Request B.</p>
-<p class="numbered-point">6. Lifecycle</p>
-<pre data-code-label="Flow diagram" class="diagram">HTTP Request starts
-|
-v
-Request Bean created
-|
-v
-Request processing
-|
-v
-HTTP Request ends
-|
-v
-Bean destroyed</pre>
-<h3>Interview Point</h3>
-<p>Q: When is Request-scoped bean created?</p>
-<p>A: When the HTTP request requires it.</p>
-<p>Q: When is it destroyed?</p>
-<p>A: At the end of the HTTP request.</p>
-<h2>5. SESSION SCOPE</h2>
-<h3>What it means</h3>
-<p>One bean instance is created for ONE HTTP session.</p>
-<p class="numbered-point">2. Different users/sessions get different objects.</p>
-<h3>Flow</h3>
-<pre data-code-label="Flow diagram" class="diagram">User A
-|
-v
-HTTP Session A
-|
-v
-Session Bean A</pre>
-<pre data-code-label="Flow diagram" class="diagram">User B
-|
-v
-HTTP Session B
-|
-v
-Session Bean B</pre>
-<h3>Example</h3>
-<p>@Component @SessionScope public class ShoppingCart {</p>
-<pre data-code-label="Code snippet" class="code-block"><code>
-private int itemCount;
-
-public void addItem() {
-    itemCount++;
-}
-
-public int getItemCount() {
-    return itemCount;
-}
-</code></pre>
-<p>}</p>
-<h3>Real-time Example</h3>
-<p>Online shopping application:</p>
-<pre data-code-label="Flow diagram" class="diagram">User A
-|
-+----&gt; Shopping Cart A</pre>
-<pre data-code-label="Flow diagram" class="diagram">User B
-|
-+----&gt; Shopping Cart B</pre>
-<p>User A&#39;s cart is NOT shared with User B.</p>
-<h3>Important</h3>
-<p>Request Scope:</p>
-<p>New object for every HTTP request.</p>
-<p>Session Scope:</p>
-<p>Same object during one HTTP session.</p>
-<h3>Interview Point</h3>
-<p>Q: Is Session-scoped bean shared between users?</p>
-<p>A: No.</p>
-<p>Each HTTP session gets its own instance.</p>
-<h2>6. APPLICATION SCOPE</h2>
-<h3>What it means</h3>
-<p>One bean instance is created for the lifetime of the web application&#39;s ServletContext.</p>
-<h3>Flow</h3>
-<pre data-code-label="Flow diagram" class="diagram">Web Application
-|
-v
-ServletContext
-|
-v
-Application Bean
-|
-+----&gt; Request 1
-+----&gt; Request 2
-+----&gt; Session 1
-+----&gt; Session 2</pre>
-<h3>Example</h3>
-<p>@Component @ApplicationScope public class ApplicationStatistics {</p>
-<pre data-code-label="Code snippet" class="code-block"><code>
-private int totalRequests;
-
-public void increment() {
-    totalRequests++;
-}
-</code></pre>
-<p>}</p>
-<h3>Real-time Example</h3>
-<p>Can be used for application-level information such as:</p>
-<p class="numbered-point">1. Application statistics</p>
-<p class="numbered-point">2. Shared application configuration</p>
-<p class="numbered-point">3. Application-level counters</p>
-<h3>Important</h3>
-<p>Application Scope is associated with the web application&#39;s ServletContext.</p>
-<p>It is different from Spring Singleton in terms of the container/context that defines the lifecycle.</p>
-<h3>Interview Point</h3>
-<p>Q: Is Application Scope exactly the same as Singleton?</p>
-<p>A: No.</p>
-<p>Singleton:</p>
-<p>One instance per Spring ApplicationContext.</p>
-<p>Application:</p>
-<p>One instance per ServletContext/web application.</p>
-<h2>7. WEBSOCKET SCOPE</h2>
-<h3>What it means</h3>
-<p>One bean instance is created for ONE WebSocket session.</p>
-<h3>Flow</h3>
-<pre data-code-label="Flow diagram" class="diagram">WebSocket Connection A
-|
-v
-WebSocket Bean A</pre>
-<pre data-code-label="Flow diagram" class="diagram">WebSocket Connection B
-|
-v
-WebSocket Bean B</pre>
-<h3>Example</h3>
-<p>@Component @Scope(&quot;websocket&quot;) public class WebSocketSessionData {</p>
-<pre data-code-label="Code snippet" class="code-block"><code>
-private String userId;
-
-public void setUserId(String userId) {
-    this.userId = userId;
-}
-</code></pre>
-<p>}</p>
-<h3>Real-time Example</h3>
-<p>Real-time chat application:</p>
-<pre data-code-label="Flow diagram" class="diagram">User A
-|
-v
-WebSocket Connection A
-|
-v
-WebSocket Bean A</pre>
-<pre data-code-label="Flow diagram" class="diagram">User B
-|
-v
-WebSocket Connection B
-|
-v
-WebSocket Bean B</pre>
-<p>Each WebSocket session can have its own state.</p>
-<p class="numbered-point">5. Lifecycle</p>
-<pre data-code-label="Flow diagram" class="diagram">WebSocket connection starts
-|
-v
-Bean created
-|
-v
-Communication
-|
-v
-WebSocket connection ends
-|
-v
-Bean destroyed</pre>
-<p class="numbered-point">8. ALL 6 SCOPES - EASY MEMORY</p>
-<p class="numbered-point">1. Singleton</p>
-<p>One object per ApplicationContext.</p>
-<p class="numbered-point">2. Prototype</p>
-<p>New object whenever requested from container.</p>
-<p class="numbered-point">3. Request</p>
-<p>One object per HTTP request.</p>
-<p class="numbered-point">4. Session</p>
-<p>One object per HTTP session.</p>
-<p class="numbered-point">5. Application</p>
-<p>One object per ServletContext.</p>
-<p class="numbered-point">6. WebSocket</p>
-<p>One object per WebSocket session.</p>
-<h3>MEMORY TRICK</h3>
-<p>SINGLETON  --&gt; ApplicationContext PROTOTYPE  --&gt; New object REQUEST    --&gt; HTTP Request SESSION    --&gt; HTTP Session APPLICATION--&gt; ServletContext WEBSOCKET  --&gt; WebSocket Session</p>
-<p class="numbered-point">9. REAL-TIME SPRING BOOT EXAMPLE</p>
-<p>Imagine an Online Shopping Application.</p>
-<p class="numbered-point">1. PaymentService</p>
-<p>--&gt; Singleton</p>
-<p>Used by many requests.</p>
-<p class="numbered-point">2. ReportBuilder</p>
-<p>--&gt; Prototype</p>
-<p>New object when requested.</p>
-<p class="numbered-point">3. RequestContext</p>
-<p>--&gt; Request</p>
-<p>One object per HTTP request.</p>
-<p class="numbered-point">4. ShoppingCart</p>
-<p>--&gt; Session</p>
-<p>One object per user&#39;s HTTP session.</p>
-<p class="numbered-point">5. ApplicationStatistics</p>
-<p>--&gt; Application</p>
-<p>One object for the web application.</p>
-<p class="numbered-point">6. WebSocketSessionData</p>
-<p>--&gt; WebSocket</p>
-<p>One object per WebSocket session.</p>
-<h3>FLOW</h3>
-<pre data-code-label="Code snippet" class="code-block"><code>
-              SPRING APPLICATION
-                     |
-   +-----------------+-----------------+
-   |                 |                 |
-   v                 v                 v
-</code></pre>
-<pre data-code-label="Flow diagram" class="diagram">Singleton          Prototype         Request
-|
-
-|
-
-|
-Shared object      New object      HTTP request</pre>
-<pre data-code-label="Code snippet" class="code-block"><code>
-   +-----------------+-----------------+
-                     |
-              +------+------+
-              |             |
-              v             v
-           Session      Application
-              |             |
-         HTTP Session    ServletContext
-
-                     |
-                     v
-                 WebSocket
-                     |
-              WebSocket Session
-</code></pre>
-<p class="numbered-point">10. PROTOTYPE INSIDE SINGLETON</p>
-<p>This is a VERY common interview question.</p>
-<p class="numbered-point">1. Suppose:</p>
-<p>@Service public class OrderService {</p>
-<pre data-code-label="Code snippet" class="code-block"><code>
-   @Autowired
-   private OrderBuilder builder;
-</code></pre>
-<p>}</p>
-<p class="numbered-point">2. OrderService = Singleton.</p>
-<p class="numbered-point">3. OrderBuilder = Prototype.</p>
-<p class="numbered-point">4. What happens?</p>
-<pre data-code-label="Flow diagram" class="diagram">Application starts
-|
-v
-OrderService created
-|
-v
-OrderBuilder created
-|
-v
-OrderService keeps that reference</pre>
-<p class="numbered-point">5. Calling:</p>
-<p>orderService.createOrder() orderService.createOrder() orderService.createOrder()</p>
-<p>does NOT automatically create:</p>
-<p>Builder-1 Builder-2 Builder-3</p>
-<p class="numbered-point">6. To get fresh Prototype objects:</p>
-<p>Use:</p>
-<p class="numbered-point">1. ObjectProvider</p>
-<p class="numbered-point">2. ObjectFactory</p>
-<p class="numbered-point">3. jakarta.inject.Provider</p>
-<p class="numbered-point">4. @Lookup</p>
-<p class="numbered-point">11. SINGLETON THREAD-SAFETY</p>
-<p class="numbered-point">1. Singleton bean is shared.</p>
-<p class="numbered-point">2. Multiple HTTP requests can execute at the same time.</p>
-<p class="numbered-point">3. Therefore, avoid mutable shared fields.</p>
-<p>BAD:</p>
-<p>@Service public class UserService {</p>
-<pre data-code-label="Code snippet" class="code-block"><code>
-private String currentUser;
-</code></pre>
-<p>}</p>
-<p>Flow:</p>
-<pre data-code-label="Flow diagram" class="diagram">Request A
-----+ |
-Request B
-----+ ----&gt; SAME Singleton Object
-|
-Request C
-----+</pre>
-<p>This can cause incorrect shared state.</p>
-<h3>BETTER</h3>
-<p>@Service public class UserService {</p>
-<pre data-code-label="Code snippet" class="code-block"><code>
-public void process(String userId) {
-
-    // Use method-local/request data
-
-}
-</code></pre>
-<p>}</p>
-<p>Flow:</p>
-<p>Request A --&gt; userId A --&gt; process() Request B --&gt; userId B --&gt; process() Request C --&gt; userId C --&gt; process()</p>
-<p>Keep Singleton services generally STATELESS.</p>
-<p class="numbered-point">12. INTERVIEW QUESTIONS</p>
-<p class="numbered-point">1. Q: What is the default Spring bean scope?</p>
-<p>A: Singleton.</p>
-<p class="numbered-point">2. Q: How many Singleton instances are created?</p>
-<p>A: One per Spring ApplicationContext.</p>
-<p class="numbered-point">3. Q: Is Spring Singleton the same as GoF Singleton?</p>
-<p>A: No.</p>
-<p>Spring Singleton: One per ApplicationContext.</p>
-<p>GoF Singleton: Design pattern intended to restrict object creation.</p>
-<p class="numbered-point">4. Q: Is Singleton automatically thread-safe?</p>
-<p>A: No.</p>
-<p class="numbered-point">5. Q: When should Prototype be used?</p>
-<p>A: When a new bean instance is required whenever the bean is requested.</p>
-<p class="numbered-point">6. Q: What happens when Prototype is injected into Singleton?</p>
-<p>A: Normally, the prototype dependency is created when the Singleton is created and that reference is reused.</p>
-<p class="numbered-point">7. Q: How can we get a fresh Prototype object from Singleton?</p>
-<p>A:</p>
-<p class="numbered-point">1. ObjectProvider</p>
-<p class="numbered-point">2. ObjectFactory</p>
-<p class="numbered-point">3. Provider</p>
-<p class="numbered-point">4. @Lookup</p>
-<p class="numbered-point">8. Q: What is Request scope?</p>
-<p>A: One bean instance per HTTP request.</p>
-<p class="numbered-point">9. Q: What is Session scope?</p>
-<p>A: One bean instance per HTTP session.</p>
-<p class="numbered-point">10. Q: What is Application scope?</p>
-<p>A: One bean instance per ServletContext.</p>
-<p class="numbered-point">11. Q: What is WebSocket scope?</p>
-<p>A: One bean instance per WebSocket session.</p>
-<p class="numbered-point">12. Q: Which scopes are mainly used in web applications?</p>
-<p>A:</p>
-<p class="numbered-point">1. Request</p>
-<p class="numbered-point">2. Session</p>
-<p class="numbered-point">3. Application</p>
-<p class="numbered-point">4. WebSocket</p>
-<p class="numbered-point">13. COMMON MISTAKES</p>
-<p class="numbered-point">1. WRONG:</p>
-<p>Singleton = one object for the whole JVM.</p>
-<p>CORRECT:</p>
-<p>Singleton = one object per ApplicationContext.</p>
-<p class="numbered-point">2. WRONG:</p>
-<p>Prototype = new object for every method call.</p>
-<p>CORRECT:</p>
-<p>Prototype = new object when requested from container.</p>
-<p class="numbered-point">3. WRONG:</p>
-<p>Singleton = automatically thread-safe.</p>
-<p>CORRECT:</p>
-<p>Thread safety depends on how the bean is implemented.</p>
-<p class="numbered-point">4. WRONG:</p>
-<p>Store user-specific mutable data in Singleton fields.</p>
-<p>CORRECT:</p>
-<p>Keep services stateless whenever possible.</p>
-<p class="numbered-point">5. WRONG:</p>
-<p>Request = one object for the whole user session.</p>
-<p>CORRECT:</p>
-<p>Request = one object per HTTP request.</p>
-<p class="numbered-point">6. WRONG:</p>
-<p>Session = one object for every HTTP request.</p>
-<p>CORRECT:</p>
-<p>Session = one object for the HTTP session.</p>
-<p class="numbered-point">14. SENIOR SPRING BOOT DESIGN POINT</p>
-<p class="numbered-point">1. Most Spring Boot services are normally Singleton.</p>
-<p class="numbered-point">2. Typical examples:</p>
-<p class="numbered-point">1. @Service</p>
-<p class="numbered-point">2. @Repository</p>
-<p class="numbered-point">3. @Component</p>
-<p class="numbered-point">3. Prefer stateless design:</p>
-<pre data-code-label="Flow diagram" class="diagram">Request
-|
-v
-Method parameter
-|
-v
-Business logic
-|
-v
-Response</pre>
-<p class="numbered-point">4. Avoid:</p>
-<pre data-code-label="Flow diagram" class="diagram">Request-specific data
-|
-v
-Singleton field
-|
-v
-Shared mutable state</pre>
-<p class="numbered-point">5. This makes the application easier to:</p>
-<p class="numbered-point">1. Scale</p>
-<p class="numbered-point">2. Test</p>
-<p class="numbered-point">3. Maintain</p>
-<p class="numbered-point">4. Run safely with multiple concurrent requests</p>
-<p class="numbered-point">15. FINAL REVISION</p>
-<p class="numbered-point">1. Singleton</p>
-<p>ONE per ApplicationContext.</p>
-<p class="numbered-point">2. Prototype</p>
-<p>NEW instance when requested.</p>
-<p class="numbered-point">3. Request</p>
-<p>ONE per HTTP request.</p>
-<p class="numbered-point">4. Session</p>
-<p>ONE per HTTP session.</p>
-<p class="numbered-point">5. Application</p>
-<p>ONE per ServletContext.</p>
-<p class="numbered-point">6. WebSocket</p>
-<p>ONE per WebSocket session.</p>
-<h3>MOST IMPORTANT INTERVIEW POINTS</h3>
-<p class="numbered-point">1. Singleton is the DEFAULT scope.</p>
-<p class="numbered-point">2. Spring Singleton is NOT the same as GoF Singleton.</p>
-<p class="numbered-point">3. Singleton is NOT automatically thread-safe.</p>
-<p class="numbered-point">4. Prototype injected into Singleton does NOT automatically</p>
-<p>produce a new object for every method call.</p>
-<p class="numbered-point">5. Use ObjectProvider / Provider / @Lookup when a Singleton</p>
-<p>needs fresh Prototype instances.</p>
-<p class="numbered-point">6. Request, Session, Application and WebSocket are</p>
-<p>web-related scopes.</p>
-<h3>REMEMBER</h3>
-<p>Singleton   --&gt; SAME object Prototype   --&gt; NEW object Request     --&gt; ONE HTTP request Session     --&gt; ONE HTTP session Application --&gt; ONE ServletContext WebSocket   --&gt; ONE WebSocket session</p>
-<pre data-code-label="Code snippet" class="code-block"><code>
-              MOST IMPORTANT
-
-    Scope = Object creation + Object lifetime
-</code></pre>
-<p>END ===</p>
-<p>Yes. This is exactly the kind of <strong>follow-up interview discussion</strong> that often comes after you write a Singleton.</p>
-<p>For your level, I would prepare these questions:</p>
-<pre data-code-label="Interview follow-up checklist" class="code-block"><code>
-==================================================
-SINGLETON - INTERVIEW FOLLOW-UP QUESTIONS
-==================================================
-
-1. How do you make Singleton thread-safe?
---------------------------------------------------
-Expected:
-→ synchronized
-→ double-checked locking
-→ volatile
-
-
-2. Why do you need volatile?
---------------------------------------------------
-Expected:
-→ Prevents visibility/reordering issues
-→ Ensures other threads see the properly initialized object
-
-
-3. What happens if we remove the first if?
---------------------------------------------------
-
-synchronized (Singleton.class) {
-    if (instance == null) {
-        instance = new Singleton();
+    private Singleton() {
+        // Initialization code, if needed
     }
-}
 
-Expected:
-→ Still thread-safe
-→ But every getInstance() call acquires the lock
-→ Less efficient
-
-
-4. What happens if we remove synchronized?
---------------------------------------------------
-
-if (instance == null) {
-    if (instance == null) {
-        instance = new Singleton();
+    // Static method to get the instance
+    public static Singleton getInstance() {
+        if (instance == null) {
+            synchronized (Singleton.class) {
+                if (instance == null) {
+                    instance = new Singleton();
+                }
+            }
+        }
+        return instance;
     }
-}
+}</code></pre>
+<p><strong>Remember:</strong> <code>volatile</code> ensures visibility of the initialized instance, while <code>synchronized</code> ensures only one thread creates it.</p>
+<pre class="code-block" data-code-label="Java · Spring Boot"><code>import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-Expected:
-→ NOT thread-safe
-→ Multiple threads can create multiple objects
+@Component // Singleton is the default scope
+class SingletonBean { }
 
+@Component
+@Scope("prototype")
+class PrototypeBean { }
 
-5. What happens if we remove the second if?
---------------------------------------------------
+@SpringBootApplication
+public class ScopeDemo implements CommandLineRunner {
 
-if (instance == null) {
-    synchronized (Singleton.class) {
-        instance = new Singleton();
+    private final SingletonBean singleton1;
+    private final SingletonBean singleton2;
+    private final ObjectProvider&lt;PrototypeBean&gt; prototypeProvider;
+
+    public ScopeDemo(SingletonBean singleton1,
+                     SingletonBean singleton2,
+                     ObjectProvider&lt;PrototypeBean&gt; prototypeProvider) {
+        this.singleton1 = singleton1;
+        this.singleton2 = singleton2;
+        this.prototypeProvider = prototypeProvider;
     }
-}
 
-Expected:
-→ Thread-safe issue
-→ Two threads can enter based on the
-   first check and create separate objects
+    public static void main(String[] args) {
+        SpringApplication.run(ScopeDemo.class, args);
+    }
 
+    @Override
+    public void run(String... args) {
+        System.out.println(singleton1 == singleton2); // true
 
-6. What happens if we remove volatile?
---------------------------------------------------
-
-private static Singleton instance;
-
-Expected:
-→ Double-checked locking can be unsafe
-→ Due to instruction reordering / visibility issues
-
-
-7. Can we create Singleton using reflection?
---------------------------------------------------
-Question:
-→ Can reflection break Singleton?
-
-Expected:
-→ Yes
-→ Reflection can access the private constructor
-→ It can create another instance
-
-
-8. Can serialization break Singleton?
---------------------------------------------------
-Question:
-→ What happens if Singleton implements Serializable?
-
-Expected:
-→ Deserialization can create another instance
-
-Solution:
-→ Implement readResolve()
-
-
-9. Can cloning break Singleton?
---------------------------------------------------
-Question:
-→ What if Singleton implements Cloneable?
-
-Expected:
-→ clone() can potentially create another instance
-
-Solution:
-→ Override clone() and prevent cloning
-
-
-10. Can multiple class loaders break Singleton?
---------------------------------------------------
-Expected:
-→ Yes
-→ Each ClassLoader can load its own copy of the class
-→ Each copy can have its own Singleton instance
-
-
-11. Can you create Singleton without synchronized?
---------------------------------------------------
-Expected:
-→ Yes
-
-Common approaches:
-→ Eager initialization
-→ Bill Pugh Singleton
-→ enum Singleton
-
-
-12. How can you make Singleton using enum?
---------------------------------------------------
-
-enum Singleton {
-    INSTANCE;
-}
-
-Usage:
-
-Singleton.INSTANCE
-
-Expected:
-→ Thread-safe
-→ Serialization-safe
-→ Simple implementation
-</code></pre>
-<h3>The <strong>most important &quot;break Singleton&quot; questions</strong></h3>
-<p>For your interview, remember this chain:</p>
-<pre data-code-label="Code snippet" class="code-block"><code>
-Singleton
-   |
-   +--&gt; Thread?
-   |      → synchronized / volatile
-   |
-   +--&gt; Reflection?
-   |      → private constructor can be bypassed
-   |
-   +--&gt; Serialization?
-   |      → readResolve()
-   |
-   +--&gt; Cloning?
-   |      → prevent clone()
-   |
-   +--&gt; ClassLoader?
-   |      → separate Singleton per ClassLoader
-   |
-   +--&gt; Multiple instances?
-          → check how it can be created
-</code></pre>
-<p>And one very common interviewer follow-up:</p>
-<p>&gt; <strong>&quot;If you had to implement Singleton in production, which approach would you choose?&quot;</strong></p>
-<p>You should be prepared to discuss <strong>Bill Pugh vs enum vs double-checked locking</strong>, rather than simply saying one is universally best.</p>
-</article><footer class="page-footer"><a href="spring.html">Spring topics</a><span>Spring Bean Scopes</span></footer></main></div></div></body></html>
-
-
-
-
-
-
-
-
-
-
+        PrototypeBean first = prototypeProvider.getObject();
+        PrototypeBean second = prototypeProvider.getObject();
+        System.out.println(first == second); // false
+    }
+}</code></pre>
+<p><strong>Remember:</strong> Singleton reuses the same bean. Each call to <code>ObjectProvider.getObject()</code> asks Spring for a new prototype bean.</p>
+<h2 class="section-title">Common mistakes</h2>
+<ul>
+<li><strong>Singleton does not mean thread-safe.</strong> Multiple request threads can use the same singleton bean. Avoid storing request-specific mutable data in its instance fields.</li>
+<li><strong>Prototype does not mean a new object for every method call.</strong> Spring creates a new instance when the container is asked for that bean.</li>
+<li><strong>Injecting Prototype directly into Singleton does not refresh it.</strong> The singleton keeps the prototype reference it received during its own creation. Use <code>ObjectProvider</code> when you need a fresh instance.</li>
+<li><strong>Web scopes are not general-purpose scopes.</strong> Request, Session, Application, and WebSocket scopes require the relevant web environment/context.</li>
+<li><strong>Prototype destruction is not managed like Singleton destruction.</strong> Spring creates the prototype, but the caller is responsible for cleanup after receiving it.</li>
+</ul>
+</article>
+<footer class="page-footer"><span>Spring Bean Scopes · Quick revision</span><span>Interview Prep</span></footer>
+</main>
+</div>
+</div>
+</body>
+</html>

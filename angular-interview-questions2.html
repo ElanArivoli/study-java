@@ -1,0 +1,772 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5f1"><title>Angular Interview Questions</title><style>
+:root{color-scheme:light;--ink:#17231f;--muted:#66736d;--paper:#f6f5f1;--surface:#fffefa;--line:#e6e7df;--green:#286b52;--green-dark:#1b4e3c;--green-soft:#e8f1eb;--lime:#c9e57b;--shadow:0 16px 40px rgba(31,47,38,.06)}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);background:rgba(255,254,250,.9);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:750;letter-spacing:-.03em}.brand-mark{display:grid;width:36px;height:36px;place-items:center;border-radius:11px;background:var(--green);color:#fff;font-size:14px}.top-note{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,5vw,72px);max-width:1440px;margin:0 auto;padding:42px clamp(20px,5vw,72px) 90px}.sidebar{align-self:start;position:sticky;top:28px;padding:9px 0}.side-label{margin:0 0 12px 12px;color:#8a948e;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.course-name{margin:0 0 20px 12px;font-size:15px;font-weight:750;letter-spacing:-.02em}.nav-list{display:grid;gap:5px;margin:0;padding:0;list-style:none}.nav-list a{display:flex;gap:11px;align-items:center;padding:10px 12px;border-radius:10px;color:#53615a;font-size:13px;font-weight:600;text-decoration:none}.nav-list a:hover{background:#eceee8;color:var(--ink)}.nav-list a[aria-current=page]{background:var(--green-soft);color:var(--green-dark);font-weight:750}.nav-icon{display:inline-grid;width:22px;height:22px;place-items:center;border-radius:7px;background:rgba(36,90,67,.08);font-size:11px}.sidebar-rule{height:1px;margin:24px 12px;background:var(--line)}.side-foot{margin:0 12px;color:var(--muted);font-size:12px}main{min-width:0;max-width:1000px;margin:0 auto;width:100%}.breadcrumbs{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 0 20px;color:#8a948e;font-size:12px;font-weight:600}.breadcrumbs a{color:var(--muted);text-decoration:none}.hero{position:relative;overflow:hidden;padding:clamp(28px,5vw,52px);border-radius:20px;background:var(--green-dark);color:#fff;box-shadow:var(--shadow)}.hero:after{position:absolute;right:-70px;top:-130px;width:350px;height:350px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 36px rgba(255,255,255,.035),0 0 0 72px rgba(255,255,255,.025);content:""}.eyebrow{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.eyebrow:before{width:7px;height:7px;border-radius:50%;background:var(--lime);content:""}h1{position:relative;z-index:1;max-width:700px;margin:0;font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.055em}.hero-copy{position:relative;z-index:1;max-width:660px;margin:17px 0 0;color:rgba(255,255,255,.76);font-size:15px}.hero-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}.pill{padding:6px 11px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:rgba(255,255,255,.9);font-size:11px;font-weight:650}.quick-links{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 8px}.quick-links a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--green-dark);font-size:12px;font-weight:650;text-decoration:none}.quick-links a:hover{border-color:#b9cfbf;background:var(--green-soft)}.chapter{scroll-margin-top:24px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:40px 0 15px;padding-top:4px}.section-heading h2{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.04em}.section-heading p{margin:5px 0 0;color:var(--muted);font-size:13px}.section-kicker{color:#87938b;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.topic-panel{margin:11px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 5px 18px rgba(31,47,38,.025);overflow:hidden}.topic-panel[open]{box-shadow:0 9px 25px rgba(31,47,38,.055)}.topic-panel summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;cursor:pointer;list-style:none}.topic-panel summary::-webkit-details-marker{display:none}.topic-panel summary:hover{background:#fcfcf8}.panel-title{font-size:15px;font-weight:730;line-height:1.45}.reveal-label{color:var(--green);font-size:11px;font-weight:750;white-space:nowrap}.reveal-label:after{content:" +"}.topic-panel[open] .reveal-label:after{content:" −"}.panel-body{padding:4px clamp(20px,4vw,32px) 26px;border-top:1px solid #eff0eb;color:#45544b;font-size:14px}.panel-body p{margin:11px 0}.panel-body ul,.panel-body ol{padding-left:23px;margin:10px 0 16px}.panel-body li{padding:3px 0}.source-heading{margin:22px 0 8px;color:var(--green-dark);font-size:17px;line-height:1.35}.source-heading:first-child{margin-top:18px}.answer-label{margin:22px 0 6px;color:var(--green-dark);font-size:11px;font-weight:850;letter-spacing:.11em;text-transform:uppercase}.arrow-point{padding-left:3px}.arrow-point span{color:var(--green);font-weight:850}.code-block{overflow-x:auto;margin:13px 0 17px;padding:16px 18px;border:1px solid #273a31;border-radius:11px;background:#17231f;color:#e7f2e9;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;tab-size:4}.panel-body code:not(pre code){padding:2px 5px;border-radius:5px;background:#f0f3ed;color:#254c38;font: .92em ui-monospace,SFMono-Regular,Consolas,monospace}.table-wrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:collapse;background:var(--surface);font-size:13px;text-align:left}th,td{padding:11px 13px;border-bottom:1px solid #eceee8;vertical-align:top}th{background:#f4f6f1;color:#53645a;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}tr:last-child td{border-bottom:0}blockquote{margin:14px 0;padding:12px 16px;border-left:3px solid var(--green);border-radius:0 9px 9px 0;background:#f2f6f1;color:#284b3a}.page-footer{display:flex;justify-content:space-between;gap:18px;margin-top:38px;padding-top:18px;border-top:1px solid var(--line);color:#87928b;font-size:11px}@media(max-width:820px){.layout{grid-template-columns:1fr;gap:24px;padding-top:22px}.sidebar{position:static;padding:0}.side-label,.course-name,.sidebar-rule,.side-foot{display:none}.nav-list{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}.nav-list a{white-space:nowrap}.top-note{display:none}}@media(max-width:480px){.topic-panel summary{padding:15px}.panel-body{font-size:13px}.code-block{font-size:11px}}
+.program-subheading{margin:30px 0 10px;padding-top:18px;border-top:1px solid var(--line);color:var(--green-dark);font-size:16px;letter-spacing:-.02em}.question-number{display:grid;flex:0 0 auto;width:32px;height:32px;place-items:center;border-radius:10px;background:var(--green-soft);color:var(--green-dark);font-size:12px;font-weight:800}.topic-panel summary{display:grid;grid-template-columns:34px minmax(0,1fr) auto}.answer-point{margin:10px 0!important}.image-reference{display:inline-block!important;margin:4px 0!important;padding:2px 8px;border-radius:5px;background:#f0f3ed;color:#85918a!important;font-size:10px!important;font-style:italic}.quick-links a{max-width:100%}@media(max-width:820px){.topic-panel summary{grid-template-columns:32px minmax(0,1fr)}.topic-panel .reveal-label{grid-column:2}}.code-legend{margin:14px 0 22px;padding:12px 15px;border:1px solid #e2e8de;border-radius:9px;background:#f6f8f3;color:#5c6a61;font-size:12px;line-height:1.6}.code-legend strong{color:var(--green-dark)}pre[data-code-label]::before{display:block;margin:0 0 8px;color:#9cae9f;font:800 9px/1.4 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;content:attr(data-code-label)}.version-note{margin:16px 0;padding:12px 15px;border-left:3px solid var(--green);border-radius:0 9px 9px 0;background:#f2f6f1;color:#526057;font-size:13px;line-height:1.65}.prep-path{margin:38px 0 6px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.prep-path h2{margin:0;font-size:21px;letter-spacing:-.035em}.prep-path>p{margin:5px 0 17px;color:var(--muted);font-size:13px}.prep-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0;padding:0;list-style:none;counter-reset:prep}.prep-steps li{counter-increment:prep;display:grid;grid-template-columns:29px minmax(0,1fr);gap:9px;align-items:start;padding:11px 0;border-top:1px solid #eff0eb}.prep-steps li:before{content:counter(prep,decimal-leading-zero);color:var(--green);font-size:11px;font-weight:850;padding-top:3px}.prep-steps a{color:var(--ink);font-size:13px;font-weight:750;text-decoration:none}.prep-steps a:hover{color:var(--green)}.prep-steps span{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.5}@media(max-width:600px){.prep-steps{grid-template-columns:1fr}.prep-path{padding:18px}}</style><link rel="stylesheet" href="practice-layer.css"><script src="sidebar.js" defer></script></head><body><div class="app-shell"><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">IP</span><span>Interview Prep</span></a><span class="top-note">Frontend · Interview track</span></header><div class="layout"><aside class="sidebar"><p class="side-label">Your learning path</p><p class="course-name">Interview Prep</p><p class="side-label">Study sections</p><nav aria-label="Interview study sections"><ul class="nav-list"></ul></nav><div class="sidebar-rule"></div><p class="side-foot">Open a question to reveal its answer and examples.</p></aside><main><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Interview Prep</a><span>/</span><span>Angular</span></nav><header class="hero"><div class="eyebrow">Frontend · Interview preparation</div><h1>Angular Interview Questions</h1><p class="hero-copy">Review Angular concepts and examples from beginner through advanced topics, one question at a time.</p><div class="hero-meta"><span class="pill">58 questions</span><span class="pill">3 difficulty levels</span><span class="pill">Answers and examples</span></div></header><div class="version-note"><strong>Version note:</strong> Angular APIs and recommended patterns change over time. Confirm the target project version before relying on version-specific details.</div><nav class="quick-links" aria-label="Jump to a difficulty level"><a href="#beginner">Beginner questions</a><a href="#intermediate">Intermediate questions</a><a href="#advanced">Advanced questions</a></nav><section class="chapter" id="beginner"><div class="section-heading"><div><span class="section-kicker">Beginner questions</span><h2>Beginner</h2><p>Foundational Angular concepts, components, templates, and everyday framework features.</p></div></div><p class="code-legend"><strong>Code labels:</strong> “Angular example” marks framework code; surrounding setup may be omitted. Check the target Angular version and imports before running.</p><details class="topic-panel" id="angular-question-1"><summary><span class="question-number">1</span><span class="panel-title">What is Angular, and how is it different from AngularJS?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Angular is a TypeScript-based framework for building web applications. AngularJS is the original JavaScript-based MVC framework; Angular is its component-based rewrite.</p><details class="supporting-notes"><summary>More detail</summary><p>Google released Angular on September 14, 2016, to meet the needs of mobile web apps and large applications. It is a modern, TypeScript-based frontend framework with built-in tools and a dependency injection system. TypeScript, a superset of JavaScript, helps identify code errors before runtime.</p><div class="table-wrap"><table><thead><tr><th>Feature</th><th>Angular</th><th>AngularJS</th></tr></thead><tbody><tr><th scope="row">Data binding</th><td>One-way by default; two-way is available</td><td>Two-way data binding</td></tr><tr><th scope="row">Language</th><td>TypeScript</td><td>JavaScript</td></tr><tr><th scope="row">Architecture</th><td>Component-based</td><td>MVC (Model-View-Controller)</td></tr><tr><th scope="row">Performance</th><td>Faster</td><td>Slow in larger apps</td></tr><tr><th scope="row">Mobile support</th><td>Built for mobile and web</td><td>Limited mobile support</td></tr><tr><th scope="row">Support status</th><td>Active</td><td>No longer supported</td></tr></tbody></table></div></details></div></details>
+<details class="topic-panel" id="angular-question-2"><summary><span class="question-number">2</span><span class="panel-title">How does an Angular application work?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Angular bootstraps the root module or a standalone component, builds the component tree, renders templates, and updates the view as users interact or data changes.</p><details class="supporting-notes"><summary>More detail</summary><ol><li>The app starts when <code>main.ts</code> runs and loads the root <code>AppModule</code>. From Angular 14 onward, standalone components can also be bootstrapped directly.</li><li>Angular reads the root module and loads its components, services, and other parts.</li><li>It creates a component tree that starts with <code>AppComponent</code> and links its child components.</li><li>It turns each component template into HTML and displays it in the browser.</li><li>It listens and responds to user interactions through event binding.</li><li>When data changes, Angular checks the component tree and updates the view.</li></ol></details></div></details>
+<details class="topic-panel" id="angular-question-3"><summary><span class="question-number">3</span><span class="panel-title">What are Angular components?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> A component is a reusable UI building block created with <code>@Component</code>. It combines a template, a TypeScript class, styles, and metadata.</p><details class="supporting-notes"><summary>More detail</summary><p>Angular components are the building blocks of an Angular application. You create them using the <code>@Component</code> decorator. Components can be reused and nested to build complex user interfaces.</p><ol><li><strong>Template:</strong> HTML that controls what the component displays in the browser.</li><li><strong>Class:</strong> TypeScript code that stores data and handles user actions such as clicks.</li><li><strong>Styles:</strong> CSS that controls the component template’s appearance.</li><li><strong>Metadata:</strong> The <code>@Component</code> decorator that tells Angular how to process the component.</li></ol></details></div></details>
+<details class="topic-panel" id="angular-question-4"><summary><span class="question-number">4</span><span class="panel-title">What is an Angular module?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> An Angular module groups related components, services, and features. Its <code>@NgModule</code> configuration declares dependencies and the app’s bootstrap component.</p><details class="supporting-notes"><summary>More detail</summary><p>Every Angular application starts with a root module called <code>AppModule</code>. Larger applications can use feature modules to group related code and lazy loading to load modules only when needed.</p><ol><li><strong>Declarations:</strong> Components, directives, and other declarations created for this module.</li><li><strong>Imports:</strong> Other modules this module depends on.</li><li><strong>Providers:</strong> Services offered by this module.</li><li><strong>Bootstrap:</strong> The main component that starts the app, used only in the root module.</li></ol><p>Example module definition:</p><pre data-code-label="Angular example" class="code-block"><code>import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { AppComponent } from './app.component';
+
+@NgModule({
+  declarations: [AppComponent],      // Your components go here
+  imports: [BrowserModule],          // Other modules you need
+  providers: [],                     // Services you provide
+  bootstrap: [AppComponent]          // Your starting component
+})
+export class AppModule { }</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-5"><summary><span class="question-number">5</span><span class="panel-title">What is the Angular CLI?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Angular CLI is a command-line tool that automates common development tasks such as creating projects, serving the app, generating code, adding libraries, and linting.</p><details class="supporting-notes"><summary>More detail</summary><p>Angular CLI stands for Angular Command Line Interface. It helps build Angular applications by automating tasks such as project creation, running the app, and handling configuration.</p><ul><li><code>ng new project-name</code>: Create a new Angular project.</li><li><code>ng serve</code>: Start the development server.</li><li><code>ng generate service auth</code> or <code>ng g s auth</code>: Create a service.</li><li><code>ng add @angular/material</code>: Add a library.</li><li><code>ng lint</code>: Check code quality.</li></ul></details></div></details>
+<details class="topic-panel" id="angular-question-6"><summary><span class="question-number">6</span><span class="panel-title">What is the difference between @Input() and @Output()?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> <code>@Input()</code> passes data from a parent to a child; <code>@Output()</code> emits events from a child to its parent, commonly through <code>EventEmitter</code>.</p><details class="supporting-notes"><summary>More detail</summary><p>The child declares the data it accepts with <code>@Input()</code>, and the parent supplies it using property binding. For the reverse direction, the child uses <code>@Output()</code> with an <code>EventEmitter</code>; the parent listens with event binding and handles the emitted value.</p><pre data-code-label="Angular example" class="code-block"><code>import { Component, Input, Output, EventEmitter } from '@angular/core';
+
+@Component({
+  selector: 'app-child',
+  template: `
+    &lt;p&gt;Received: {{ message }}&lt;/p&gt;
+    &lt;button (click)="sendData()"&gt;Send to the Parent&lt;/button&gt;
+  `
+})
+export class ChildComponent {
+  @Input() message: string;
+  @Output() notify = new EventEmitter&lt;string&gt;();
+
+  sendData() {
+    this.notify.emit('Hello from the child!');
+  }
+}
+
+@Component({
+  selector: 'app-parent',
+  template: `
+    &lt;app-child
+      [message]="parentMessage"
+      (notify)="handleNotification($event)"&gt;
+    &lt;/app-child&gt;
+    &lt;p&gt;From child: {{ childMessage }}&lt;/p&gt;
+  `
+})
+export class ParentComponent {
+  parentMessage = 'Hello child!';
+  childMessage = '';
+
+  handleNotification(data: string) {
+    this.childMessage = data;
+  }
+}</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-7"><summary><span class="question-number">7</span><span class="panel-title">What is data binding in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Data binding connects the data in your component class with your component&#39;s template. It lets you see updates to the data model without writing any extra code to keep them up to date.</p><details class="supporting-notes"><summary>More detail</summary><p>Data binding connects the data in your component class with your component&#39;s template. It lets you see updates to the data model without writing any extra code to keep them up to date.</p>
+<p>Data binding in Angular Angular has three main types of data binding to control how data moves in your app:</p>
+<p class="answer-point"><strong>One-way data binding:</strong> Your component sends data to your template, which displays it on the screen. Values appear on the screen through interpolation using double curly braces {{ value }}. For setting element properties, you use property binding with square brackets [ property ].</p>
+<p class="answer-point"><strong>Event binding:</strong> Your template captures user actions and sends them to your component class. You capture events like clicks using parentheses ( event ).</p>
+<p class="answer-point"><strong>Two-way data binding:</strong> Data flows in both directions between your component class and its template. You use [(ngModel )] to keep them in sync, which is helpful for forms.</p>
+<p>An example of the different types of data binding:</p>
+<p>typescript</p>
+<p>// Your Angular component</p>
+<pre data-code-label="Angular example" class="code-block"><code>export class AppComponent {
+  username = &#39;Cess&#39;;
+  isDisabled = false;
+
+  handleClick() {
+    console.log(&#39;Button clicked!&#39;);
+  }
+}</code></pre>
+<p>&lt;!-- Your Angular template --&gt;</p>
+<p class="answer-point"><strong>&lt;!-- Interpolation:</strong> Display data --&gt;</p>
+<pre data-code-label="Angular example" class="code-block"><code>&lt;h1&gt;Hello, {{ username }}!&lt;/h1&gt;</code></pre>
+<p class="answer-point"><strong>&lt;!-- Property binding:</strong> Bind to element property --&gt;</p>
+<pre data-code-label="Angular example" class="code-block"><code>&lt;button [disabled]=&quot;isDisabled&quot;&gt;Click me&lt;/button&gt;</code></pre>
+<p class="answer-point"><strong>&lt;!-- Event binding:</strong> Manage user actions --&gt;</p>
+<pre data-code-label="Angular example" class="code-block"><code>&lt;button (click)=&quot;handleClick()&quot;&gt;Click me&lt;/button&gt;</code></pre>
+<p class="answer-point"><strong>&lt;!-- Two-way data binding:</strong> Sync form input --&gt;</p>
+<pre data-code-label="Angular example" class="code-block"><code>&lt;input [(ngModel)]=&quot;username&quot;&gt;</code></pre>
+<p>Data binding makes your Angular application interactive. You do not need to write extra code to update DOM elements whenever your data changes. Angular detects changes to your data and updates the view so users see the new values.</p></details></div></details>
+<details class="topic-panel" id="angular-question-8"><summary><span class="question-number">8</span><span class="panel-title">What is the difference between Angular expressions and JavaScript expressions?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Angular expressions are expressions you write in your component&#39;s template to display and bind data. You place Angular expressions inside double curly braces {{ }} to show data on the screen or within property bindings [] to set values for child components or HTML elements.</p><details class="supporting-notes"><summary>More detail</summary><p>Angular expressions are expressions you write in your component&#39;s template to display and bind data. You place Angular expressions inside double curly braces {{ }} to show data on the screen or within property bindings [] to set values for child components or HTML elements.</p>
+<p>Angular expressions have a simpler syntax than standard JavaScript, making them safer for templates. They&#39;re more forgiving with undefined values than regular JavaScript expressions, but runtime errors can still occur. However, they don&#39;t support complex logic such as loops, assignments, or global variables (window or document).</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Component({
+  template: `</code></pre>
+<p>&lt;!-- Angular expressions --&gt;</p>
+<pre data-code-label="Angular example" class="code-block"><code>    &lt;p&gt;{{ username }}&lt;/p&gt;
+    &lt;p&gt;{{ items.length }}&lt;/p&gt;
+    &lt;p&gt;{{ price | currency }}&lt;/p&gt;
+    &lt;div *ngIf=&quot;isLoggedIn&quot;&gt;Angular Interview questions&lt;/div&gt;</code></pre>
+<p>`</p>
+<pre data-code-label="Angular example" class="code-block"><code>})
+export class AppComponent {
+  username = &#39;Cess&#39;;
+  items = [1, 2, 3];
+  price = 100;
+  isLoggedIn = true;</code></pre>
+<p>// JavaScript expressions</p>
+<pre data-code-label="Angular example" class="code-block"><code>  processData() {
+    let x = 5;           // Valid JavaScript expressions
+    this.count++;        // Valid JavaScript expressions
+    return new Date();   // Valid JavaScript expressions
+  }
+}</code></pre>
+<p>JavaScript expressions, on the other hand, are standard JavaScript code that runs in your component classes, services, or TypeScript files. They support full JavaScript syntax without restrictions and have complete access to browser tools. JavaScript expressions are strict; a missing value can cause your app to stop working.</p></details></div></details>
+<details class="topic-panel" id="angular-question-9"><summary><span class="question-number">9</span><span class="panel-title">What are Angular directives?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Directives are special instructions you add to DOM elements in your Angular templates. They control these elements, including how they behave, how they look, and whether they appear at all.</p><details class="supporting-notes"><summary>More detail</summary><p>Directives are special instructions you add to DOM elements in your Angular templates. They control these elements, including how they behave, how they look, and whether they appear at all. With directives, you can manage your HTML without having to write your own code to change the DOM.</p>
+<p>Below is an example of how you use Angular directives in your templates:</p>
+<p>typescript</p>
+<p class="answer-point"><strong>&lt;!-- Structural directive:</strong> Shows or hides DOM elements based on condition --&gt;</p>
+<pre data-code-label="Angular example" class="code-block"><code>&lt;p *ngIf=&quot;isLoggedIn&quot;&gt;How are you Cess?&lt;/p&gt;</code></pre>
+<p class="answer-point"><strong>&lt;!-- Structural directive:</strong> Repeats element for each item --&gt;</p>
+<pre data-code-label="Angular example" class="code-block"><code>&lt;li *ngFor=&quot;let item of items&quot;&gt;{{ item }}&lt;/li&gt;</code></pre>
+<p class="answer-point"><strong>&lt;!-- Attribute directive:</strong> Adds or removes classes from DOM elements --&gt;</p>
+<pre data-code-label="Angular example" class="code-block"><code>&lt;div [ngClass]=&quot;{ &#39;active&#39;: isActive, &#39;disabled&#39;: isDisabled }&quot;&gt;Content&lt;/div&gt;</code></pre>
+<p class="answer-point"><strong>&lt;!-- Attribute directive:</strong> Changes the style --&gt;</p>
+<pre data-code-label="Angular example" class="code-block"><code>&lt;p [ngStyle]=&quot;{ &#39;color&#39;: textColor, &#39;font-size&#39;: fontSize }&quot;&gt;Styled text&lt;/p&gt;</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-10"><summary><span class="question-number">10</span><span class="panel-title">How many types of directives does Angular have, and what are they?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Types of Angular directives Structural directives add or remove DOM elements from your template.</p><details class="supporting-notes"><summary>More detail</summary><p>Types of Angular directives</p>
+<p class="answer-point"><strong>There are three types of Angular directives:</strong> components, structural directives, and attribute directives. Angular components have their own section in this guide, so I focus on the other types here:</p>
+<p class="answer-point"><strong>Structural directives:</strong> Structural directives add or remove DOM elements from your template. You use them to decide what shows up on the screen. They start with an asterisk * before their name. Some examples include *ngIf (show/hide), *ngFor (repeat), and *ngSwitch (choose one option).</p>
+<p class="answer-point"><strong>Attribute directives:</strong> They modify existing DOM elements without removing them. You use them to change how elements look (color, size, font) or behave (how they react to a mouse click). Examples include ngClass (manages classes), ngStyle (manages styles), and ngModel (binds form data).</p></details></div></details>
+<details class="topic-panel" id="angular-question-11"><summary><span class="question-number">11</span><span class="panel-title">How does a child component detect when input values change from the parent?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> A child can implement ngOnChanges(SimpleChanges) to react when an @Input value changes. A setter on the input property is another option.</p><details class="supporting-notes"><summary>More detail</summary><p>The following is how a child component detects when input values change from the parent:</p>
+<p>typescript</p>
+<p>// Parent Component</p>
+<pre data-code-label="Angular example" class="code-block"><code>export class ParentComponent {
+  count = 0;
+
+  increment() {
+    this.count++;
+  }
+}</code></pre>
+<p>// Parent Template</p>
+<pre data-code-label="Angular example" class="code-block"><code>&lt;app-child [counter]=&quot;count&quot;&gt;&lt;/app-child&gt;
+&lt;button (click)=&quot;increment()&quot;&gt;Increment&lt;/button&gt;</code></pre>
+<p>// Child Component</p>
+<pre data-code-label="Angular example" class="code-block"><code>export class ChildComponent implements OnChanges {
+  @Input() counter: number;
+
+  ngOnChanges(changes: SimpleChanges) {
+    console.log(&#39;Counter changed:&#39;, changes[&#39;counter&#39;].currentValue);
+  }
+}</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-12"><summary><span class="question-number">12</span><span class="panel-title">What are Angular pipes?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Pipes are functions that transform data for display in Angular templates. They take input values and return your desired output format without changing the original data.</p><details class="supporting-notes"><summary>More detail</summary><p>Pipes are functions that transform data for display in Angular templates. They take input values and return your desired output format without changing the original data. You can use them to format numbers, dates, strings, and more.</p>
+<p>Angular pipes Angular provides built-in pipes like date, uppercase, currency, and json. You can also create custom pipes for any logic that the built-in pipes don’t cover. The syntax for Angular pipes is very simple. You use the pipe operator (the vertical bar |) inside your interpolation braces:</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>{{ value | pipeName }}</code></pre>
+<p>or</p>
+<pre data-code-label="Angular example" class="code-block"><code>{{ value | pipeName:parameter }}</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-13"><summary><span class="question-number">13</span><span class="panel-title">What is the pipe transform interface?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> PipeTransform is an interface in Angular that you use to build custom pipes. It requires a transform() method that converts the input values to the format you need.</p><details class="supporting-notes"><summary>More detail</summary><p>PipeTransform is an interface in Angular that you use to build custom pipes. It requires a transform() method that converts the input values to the format you need.</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { Pipe, PipeTransform } from &#39;@angular/core&#39;;
+@Pipe({ name: &#39;multiply&#39; })
+export class MultiplyPipe implements PipeTransform {</code></pre>
+<p>// PipeTransform requires this method</p>
+<pre data-code-label="Angular example" class="code-block"><code>  transform(value: number, multiplier: number = 1): number {
+    return value * multiplier;
+  }
+}</code></pre>
+<p class="answer-point"><strong>// Example:</strong> {{ 5 | multiply:3 }} returns 15</p></details></div></details>
+<details class="topic-panel" id="angular-question-14"><summary><span class="question-number">14</span><span class="panel-title">What are the differences between reactive forms and template-driven forms?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Reactive forms define the form structure in your component class using TypeScript. You create FormGroup and FormControl objects that represent your form.</p><details class="supporting-notes"><summary>More detail</summary><p>Reactive forms define the form structure in your component class using TypeScript. You create FormGroup and FormControl objects that represent your form. Then, you set validation rules, handle value changes, and manage form state all in code. Reactive forms give you total control within your TypeScript file, which makes your forms very easy to test.</p>
+<p>The difference between reactive forms and template-driven forms On the other hand, template-driven forms define form structure and validation in your component&#39;s template using HTML directives. You use ngModel for two-way binding, and HTML attributes like required and email for validation rules. Angular creates form controls for you based on your HTML.</p></details></div></details>
+<details class="topic-panel" id="angular-question-15"><summary><span class="question-number">15</span><span class="panel-title">What are decorators in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Decorators are TypeScript functions that add metadata to classes and members in Angular. They start with the @ symbol before every class, property, or method.</p><details class="supporting-notes"><summary>More detail</summary><p>Decorators are TypeScript functions that add metadata to classes and members in Angular. They start with the @ symbol before every class, property, or method. Decorators give Angular extra information about a class and how to process your code.</p></details></div></details>
+<details class="topic-panel" id="angular-question-16"><summary><span class="question-number">16</span><span class="panel-title">How many types of compilation does Angular provide?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> It compiles your code in the browser when users load your app. On page load, the browser downloads three things: the Angular compiler, your Angular templates, and your TypeScript code.</p><details class="supporting-notes"><summary>More detail</summary><p>Angular has two types of compilation:</p>
+<p class="answer-point"><strong>Just-in-Time (JIT) compilation:</strong> It compiles your code in the browser when users load your app. On page load, the browser downloads three things: the Angular compiler, your Angular templates, and your TypeScript code. The browser compiles all of them at runtime to make your app work. You use JIT during development with ng serve because it builds fast and lets you see changes as soon as they happen. However, the app can take more time to load for users.</p>
+<p class="answer-point"><strong>Ahead-of-Time (AOT):</strong> Your app compiles on your machine (computer) before deployment. When you run ng build in production mode, Angular uses AOT compilation by default. Angular compiles your templates and TypeScript code during the build process. The compiler converts everything into optimized JavaScript code before the browser sees it.</p>
+<p>Since Angular 9, the Ivy compiler handles both JIT and AOT compilation. It increases speed and keeps the final bundle smaller.</p></details></div></details>
+<details class="topic-panel" id="angular-question-17"><summary><span class="question-number">17</span><span class="panel-title">What&#39;s the role of interceptors in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> The role of interceptors in Angular Interceptors are services that let you inspect and modify HTTP requests and responses in a single central location. They sit between your Angular application and the backend server.</p><details class="supporting-notes"><summary>More detail</summary><p>The role of interceptors in Angular Interceptors are services that let you inspect and modify HTTP requests and responses in a single central location. They sit between your Angular application and the backend server. It helps you handle common tasks in one place rather than repeating code everywhere. These tasks include adding authorization tokens to requests and error handling for network failures.</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { Injectable } from &#39;@angular/core&#39;;
+import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent } from &#39;@angular/common/http&#39;;
+import { Observable } from &#39;rxjs&#39;;
+@Injectable()
+export class AuthInterceptor implements HttpInterceptor {
+  intercept(req: HttpRequest&lt;any&gt;, next: HttpHandler): Observable&lt;HttpEvent&lt;any&gt;&gt; {</code></pre>
+<p>// Modify HTTP requests by adding auth token</p>
+<pre data-code-label="Angular example" class="code-block"><code>    const token = localStorage.getItem(&#39;token&#39;);
+    const authReq = req.clone({</code></pre>
+<p class="answer-point"><strong>headers:</strong> req.headers.set(&#39;Authorization&#39;, <code>Bearer ${token}</code>)</p>
+<pre data-code-label="Angular example" class="code-block"><code>    });</code></pre>
+<p>// Send changed request</p>
+<pre data-code-label="Angular example" class="code-block"><code>    return next.handle(authReq);
+  }
+}</code></pre>
+<p>// Register in module</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { HTTP_INTERCEPTORS } from &#39;@angular/common/http&#39;;
+@NgModule({
+  providers: [
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }</code></pre>
+<p>]</p>
+<pre data-code-label="Angular example" class="code-block"><code>})
+export class AppModule { }</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-18"><summary><span class="question-number">18</span><span class="panel-title">How do you create a new Angular project using the Angular CLI?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> If you don&#39;t have Angular CLI installed, run npm install -g @angular/cli to install it globally. Open your terminal and run ng new project-name (replace &quot;project-name&quot; with the name you want).</p><details class="supporting-notes"><summary>More detail</summary><p>The following are simple steps to create an Angular project using the Angular CLI:</p>
+<p>If you don&#39;t have Angular CLI installed, run npm install -g @angular/cli to install it globally.</p>
+<p>Open your terminal and run ng new project-name (replace &quot;project-name&quot; with the name you want).</p>
+<p>The Angular CLI will ask setup questions about routing and styling preferences.</p>
+<p>When finished, the Angular CLI creates a complete project structure ready to use.</p>
+<p>Go to your project folder with cd project-name and run ng serve to start the development server.</p></details></div></details>
+<details class="topic-panel" id="angular-question-19"><summary><span class="question-number">19</span><span class="panel-title">What does Angular Material mean?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Angular Material is Google&#39;s user interface component library for Angular applications. It provides pre-built components such as buttons, forms, dialogs, and navigation menus.</p><details class="supporting-notes"><summary>More detail</summary><p>Angular Material is Google&#39;s user interface component library for Angular applications. It provides pre-built components such as buttons, forms, dialogs, and navigation menus. You can use these components right away in your app instead of building them from scratch.</p>
+<p>Use this CLI command to open your terminal inside your Angular project folder:</p>
+<p>typescript</p>
+<p>ng add @angular/material Angular Material also has layout tools that help you create a responsive design. All components are accessible, mobile-friendly, and customizable with themes.</p></details></div></details>
+<details class="topic-panel" id="angular-question-20"><summary><span class="question-number">20</span><span class="panel-title">What is the difference between a constructor and ngOnInit?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> A constructor is a TypeScript feature for dependency injection. It runs before Angular finishes setting up your component.</p><details class="supporting-notes"><summary>More detail</summary><p>A constructor is a TypeScript feature for dependency injection. It runs before Angular finishes setting up your component. On the other hand, ngOnInit is an Angular lifecycle hook feature. It runs after the constructor, once Angular prepares the component&#39;s inputs and is ready for you to set up data and logic.</p></details></div></details>
+<details class="topic-panel" id="angular-question-21"><summary><span class="question-number">21</span><span class="panel-title">Which compilation mode should you use for Angular production deployments, and why?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> AOT is the default and recommended approach for production builds. It makes your app faster, creates smaller bundles, catches errors in your Angular templates early, and improves security.</p><details class="supporting-notes"><summary>More detail</summary><p>AOT is the default and recommended approach for production builds. It makes your app faster, creates smaller bundles, catches errors in your Angular templates early, and improves security. Use JIT for fast development and AOT for production performance.</p></details></div></details>
+<details class="topic-panel" id="angular-question-22"><summary><span class="question-number">22</span><span class="panel-title">What are the two ways to define a component&#39;s template in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> I can define a template inline with the template property or place it in a separate file and reference it with templateUrl.</p><details class="supporting-notes"><summary>More detail</summary><p>The component decorator&#39;s template config offers two ways to define a component&#39;s template:</p>
+<p>Use the template property to define HTML inline within the component file with backticks:</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Component({
+  selector: &#39;app-greeting&#39;,
+  template: `&lt;h1&gt;Hello, {{ name }}!&lt;/h1&gt;`
+})
+export class GreetingComponent {
+  name = &#39;Cess&#39;;
+}</code></pre>
+<p>Create a separate HTML file and link to it using the templateUrl property:</p>
+<p>typescript</p>
+<p>// greeting.component.ts</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Component({
+  selector: &#39;app-greeting&#39;,
+  templateUrl: &#39;./greeting.component.html&#39;
+})
+export class GreetingComponent {
+  name = &#39;Cess&#39;;
+}</code></pre>
+<p>// Separate HTML file &lt;!-- greeting.component.html --&gt;</p>
+<pre data-code-label="Angular example" class="code-block"><code>&lt;h1&gt;Hello, {{ name }}!&lt;/h1&gt;</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-23"><summary><span class="question-number">23</span><span class="panel-title">What is string interpolation in Angular, and how does it work?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Angular uses double curly braces {{ }} to represent string interpolation. The text between the braces is the name of the component property.</p><details class="supporting-notes"><summary>More detail</summary><p>Angular uses double curly braces {{ }} to represent string interpolation. The text between the braces is the name of the component property. Angular replaces that name with the string value of the corresponding component property.</p></details></div></details>
+<details class="topic-panel" id="angular-question-24"><summary><span class="question-number">24</span><span class="panel-title">What is HttpClient in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> HttpClient is an Angular built-in service for making HTTP requests and calling APIs. You use it to fetch, send, or interact with APIs using methods like get(), post(), put(), and delete().</p><details class="supporting-notes"><summary>More detail</summary><p>HttpClient is an Angular built-in service for making HTTP requests and calling APIs. You use it to fetch, send, or interact with APIs using methods like get(), post(), put(), and delete().</p>
+<p>Explain how the following code displays data in the browser: typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Component({
+  selector: &#39;app-user-profile&#39;,
+  template: `&lt;h1&gt;Welcome, {{ fullName }}!&lt;/h1&gt;`
+})
+export class UserProfileComponent {</code></pre>
+<p>fullName = &#39;Angular Developer&#39;; // String value</p>
+<pre data-code-label="Angular example" class="code-block"><code>}</code></pre>
+<p>Angular reads the fullName property from the component. It gets the string value (&#39;Angular Developer&#39;). Then it replaces {{ fullName }} with that value, displaying &quot;Welcome, Angular Developer&quot; in your browser.</p></details></div></details></section>
+<section class="chapter" id="intermediate"><div class="section-heading"><div><span class="section-kicker">Intermediate questions</span><h2>Intermediate</h2><p>Forms, dependency injection, lifecycle hooks, routing, RxJS, and common application patterns.</p></div></div><details class="topic-panel" id="angular-question-25"><summary><span class="question-number">25</span><span class="panel-title">How does dependency injection work in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Dependency injection (DI) is a design pattern in which objects receive their dependencies from external sources rather than creating them. It&#39;s how Angular supplies services and dependencies to your Angular components.</p><details class="supporting-notes"><summary>More detail</summary><p>Dependency injection (DI) is a design pattern in which objects receive their dependencies from external sources rather than creating them. It&#39;s how Angular supplies services and dependencies to your Angular components.</p>
+<p>Dependency injection in Angular works when you create a service and decorate it with the @Injectable decorator. Then, you set providedIn: &#39;root&#39; to make it available throughout your Angular applications. Angular creates one instance and shares it across your app.</p>
+<p>When your Angular component needs the service, you add it as a parameter in the constructor. Angular sees the dependency and injects the service instance into your component. The following code shows how dependency injection works:</p>
+<p>typescript</p>
+<p>// Create a service</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { Injectable } from &#39;@angular/core&#39;;
+@Injectable({</code></pre>
+<p class="answer-point"><strong>providedIn:</strong> &#39;root&#39; // Available throughout the app</p>
+<pre data-code-label="Angular example" class="code-block"><code>})
+export class UserService {
+  getUser() {
+    return { name: &#39;Cess&#39;, email: &#39;Cess@angularexample.com&#39; };
+  }
+}</code></pre>
+<p>// Inject the service into a component</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { Component, OnInit } from &#39;@angular/core&#39;;
+import { UserService } from &#39;./user.service&#39;;
+@Component({
+  selector: &#39;app-profile&#39;,
+  template: `&lt;h2&gt;{{ userName }}&lt;/h2&gt;`
+})
+export class ProfileComponent implements OnInit {
+  userName: string;</code></pre>
+<p>// Angular injects UserService for you</p>
+<pre data-code-label="Angular example" class="code-block"><code>  constructor(private userService: UserService) {}
+
+  ngOnInit() {
+    const user = this.userService.getUser();
+    this.userName = user.name;
+  }
+}</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-26"><summary><span class="question-number">26</span><span class="panel-title">What are Angular lifecycle hooks?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Lifecycle hooks are methods that help you run code at important moments in your component&#39;s lifecycle. Each Angular component goes through three stages: creation, updates, and destruction.</p><details class="supporting-notes"><summary>More detail</summary><p>Lifecycle hooks are methods that help you run code at important moments in your component&#39;s lifecycle. Each Angular component goes through three stages: creation, updates, and destruction. Lifecycle hooks let you run code to handle each stage.</p>
+<p>Here’s a code example using the two most common lifecycle hooks, OnInit and OnDestroy:</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { Component, OnInit, OnDestroy } from &#39;@angular/core&#39;;
+@Component({
+  selector: &#39;app-message&#39;,
+  template: `&lt;p&gt;{{ message }}&lt;/p&gt;`
+})
+export class MessageComponent implements OnInit, OnDestroy {
+  message: string;
+  ngOnInit() {</code></pre>
+<p class="answer-point"><strong>// Angular component created:</strong> The set up</p>
+<pre data-code-label="Angular example" class="code-block"><code>    this.message = &#39;Hello! Angular Component is ready.&#39;;
+    console.log(&#39;Component created&#39;);
+  }
+  ngOnDestroy() {</code></pre>
+<p>// Destroyed Angular component // This is where you call .unsubscribe() to prevent memory leaks</p>
+<pre data-code-label="Angular example" class="code-block"><code>    console.log(&#39;Component destroyed&#39;);
+  }
+}</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-27"><summary><span class="question-number">27</span><span class="panel-title">What are the key lifecycle hooks every Angular developer should know?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Runs after your Angular component loads. It&#39;s the most used hook by developers, and where most of your setup code goes.</p><details class="supporting-notes"><summary>More detail</summary><p>Angular lifecycle hooks The most important lifecycle hooks you&#39;ll use are:</p>
+<p class="answer-point"><strong>ngOnInit:</strong> Runs after your Angular component loads. It&#39;s the most used hook by developers, and where most of your setup code goes.</p>
+<p class="answer-point"><strong>ngOnChanges:</strong> This lifecycle hook runs whenever input data (called @Input properties) from a parent component changes.</p>
+<p class="answer-point"><strong>ngOnDestroy:</strong> This runs just before Angular removes your component from the DOM.</p>
+<p class="answer-point"><strong>ngAfterViewInit:</strong> This runs after Angular initializes your component&#39;s view. Use it to access child components or DOM elements via @ViewChild.</p>
+<p>In your project, you need to access projected content after Angular renders it. Which lifecycle hook should you use and why? Use ngAfterContentInit() because it&#39;s called once after Angular projects external content into the component&#39;s view. It makes sure the projected content is available before you try to access or change it.</p></details></div></details>
+<details class="topic-panel" id="angular-question-28"><summary><span class="question-number">28</span><span class="panel-title">How does routing work in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Routing allows users to move between different views without reloading the page. The Angular Router listens for changes in the browser URL and loads the right component for each URL.</p><details class="supporting-notes"><summary>More detail</summary><p>Routing allows users to move between different views without reloading the page. The Angular Router listens for changes in the browser URL and loads the right component for each URL.</p>
+<p>Angular routing Routing in Angular works when you define routes in a Routes array, mapping paths to components. Each tells Angular which component to display for a specific URL, such as showing HomeComponent when the URL is /home. Modern Angular (v14+) also supports configuring routes with standalone components using provideRouter().</p>
+<p>A code example of how you define routes:</p>
+<p>typescript</p>
+<p>// app-routing.module.ts</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { NgModule } from &#39;@angular/core&#39;;
+import { Routes, RouterModule } from &#39;@angular/router&#39;;
+import { HomeComponent } from &#39;./home/home.component&#39;;
+import { ProductsComponent } from &#39;./products/products.component&#39;;</code></pre>
+<p class="answer-point"><strong>// Define routes:</strong> map paths to components</p>
+<pre data-code-label="Angular example" class="code-block"><code>const routes: Routes = [
+  { path: &#39;home&#39;, component: HomeComponent },
+  { path: &#39;products&#39;, component: ProductsComponent },
+  { path: &#39;&#39;, redirectTo: &#39;/home&#39;, pathMatch: &#39;full&#39; }
+];</code></pre>
+<p>// Configure the Angular Router module with your routes</p>
+<pre data-code-label="Angular example" class="code-block"><code>@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }</code></pre>
+<p>After you define routes and configure the Angular Router module, you set up navigation in your template by adding navigation links using routerLink. You also place a &lt;router-outlet&gt; in your template where Angular displays the matched components.</p>
+<p>Code example of how you add navigation and the router outlet:</p>
+<p>typescript</p>
+<p>&lt;!-- app.component.html --&gt;</p>
+<pre data-code-label="Angular example" class="code-block"><code>&lt;nav&gt;
+  &lt;a routerLink=&quot;/home&quot;&gt;Home&lt;/a&gt;
+  &lt;a routerLink=&quot;/products&quot;&gt;Products&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+<p>&lt;!-- Matched Angular component displays here --&gt;</p>
+<pre data-code-label="Angular example" class="code-block"><code>&lt;router-outlet&gt;&lt;/router-outlet&gt;</code></pre>
+<p>When users click your link, the Angular Router updates the URL. It then finds the matching component and displays it in the router outlet without refreshing the page. Each route can show a different component based on the URL. This lets users move well between different sections of your application.</p></details></div></details>
+<details class="topic-panel" id="angular-question-29"><summary><span class="question-number">29</span><span class="panel-title">What is a bootstrapping module?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> The bootstrapping module is the root Angular module that launches your application. It&#39;s the first module that Angular loads when your app starts.</p><details class="supporting-notes"><summary>More detail</summary><p>The bootstrapping module is the root Angular module that launches your application. It&#39;s the first module that Angular loads when your app starts. This module tells Angular where to begin and which component (usually AppComponent) to show first on the screen.</p>
+<p>Most Angular applications use the AppModule for bootstrapping. When Angular starts this module, it generates the root component and adds it to your index.html file. Angular 14 and above let you skip modules in favor of standalone components. Use bootstrapApplication() to start your app, and you won&#39;t need a bootstrapping module.</p></details></div></details>
+<details class="topic-panel" id="angular-question-30"><summary><span class="question-number">30</span><span class="panel-title">What is the difference between ViewChild and ContentChild?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> ViewChild is a decorator that finds elements inside your component&#39;s template. You use it to reference and access these elements after the view loads.</p><details class="supporting-notes"><summary>More detail</summary><p>ViewChild is a decorator that finds elements inside your component&#39;s template. You use it to reference and access these elements after the view loads.</p>
+<p>On the other hand, ContentChild is a decorator that finds elements projected from outside the component. It finds elements that parent components insert between your component tags via ng-content.</p>
+<p>Code example of ViewChild and ContentChild:</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { Component, ViewChild, ContentChild, AfterViewInit, AfterContentInit } from &#39;@angular/core&#39;;</code></pre>
+<p>// Simple child</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Component({
+  selector: &#39;app-child&#39;,
+  template: `&lt;p&gt;Child Component&lt;/p&gt;`
+})
+export class ChildComponent {
+  data = &#39;Child data&#39;;
+}</code></pre>
+<p>// ViewChild example</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Component({
+  selector: &#39;app-parent&#39;,
+  template: `&lt;app-child&gt;&lt;/app-child&gt;`
+})
+export class ParentComponent implements AfterViewInit {
+  @ViewChild(ChildComponent) child: ChildComponent;
+
+  ngAfterViewInit() {</code></pre>
+<p>console.log(this.child.data); // Accesses child from own template</p>
+<pre data-code-label="Angular example" class="code-block"><code>  }
+}</code></pre>
+<p>// ContentChild example</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Component({
+  selector: &#39;app-container&#39;,
+  template: `&lt;div&gt;&lt;ng-content&gt;&lt;/ng-content&gt;&lt;/div&gt;`
+})
+export class ContainerComponent implements AfterContentInit {
+  @ContentChild(ChildComponent) projected: ChildComponent;
+
+  ngAfterContentInit() {</code></pre>
+<p>console.log(this.projected.data); // Accesses projected content</p>
+<pre data-code-label="Angular example" class="code-block"><code>  }
+}</code></pre>
+<p>// showing the difference</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Component({
+  template: `</code></pre>
+<p class="answer-point"><strong>&lt;!-- ViewChild:</strong> child in component&#39;s own template --&gt;</p>
+<pre data-code-label="Angular example" class="code-block"><code>    &lt;app-parent&gt;&lt;/app-parent&gt;</code></pre>
+<p class="answer-point"><strong>&lt;!-- ContentChild:</strong> child projected from parent --&gt;</p>
+<pre data-code-label="Angular example" class="code-block"><code>    &lt;app-container&gt;
+      &lt;app-child&gt;&lt;/app-child&gt;
+    &lt;/app-container&gt;</code></pre>
+<p>`</p>
+<pre data-code-label="Angular example" class="code-block"><code>})
+export class AppComponent {}</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-31"><summary><span class="question-number">31</span><span class="panel-title">What is the purpose of Angular services, and how are they used within components?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Angular services are reusable classes that handle the logic and data that your application needs. They centralize business logic, API calls, and state management across your application.</p><details class="supporting-notes"><summary>More detail</summary><p>Angular services are reusable classes that handle the logic and data that your application needs. They centralize business logic, API calls, and state management across your application. Services prevent code duplication across different components. You write the logic once in a service and inject it into multiple components that need it.</p>
+<p>To create a service, add the @Injectable({ providedIn: &#39;root&#39; }) decorator. Components inject the service through their constructor, and Angular provides the same instance to each component.</p>
+<p>A code example of how services work:</p>
+<p>typescript</p>
+<p>// Angular service</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Injectable({ providedIn: &#39;root&#39; })
+export class DataService {
+  private data: string[] = [];
+
+  addData(item: string) {
+    this.data.push(item);
+  }
+
+  getData(): string[] {
+    return this.data;
+  }
+}</code></pre>
+<p>// Using the Angular service in a component</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Component({
+  selector: &#39;app-display&#39;,
+  template: `&lt;div *ngFor=&quot;let item of items&quot;&gt;{{ item }}&lt;/div&gt;`
+})
+export class DisplayComponent implements OnInit {
+  items: string[] = [];
+
+  constructor(private dataService: DataService) {}
+
+  ngOnInit() {
+    this.items = this.dataService.getData();
+  }
+}</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-32"><summary><span class="question-number">32</span><span class="panel-title">What is eager and lazy loading?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> The difference between eager and lazy loading Eager loading is the default loading behavior of Angular applications. It loads all modules and components when your application starts.</p><details class="supporting-notes"><summary>More detail</summary><p>The difference between eager and lazy loading Eager loading is the default loading behavior of Angular applications. It loads all modules and components when your application starts. Angular loads and sets up everything all at once, even features users might never visit. This means the first bundle is large and takes more time to download. Users wait longer for the app to start, but after it loads, page changes are fast.</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>const routes: Routes = [</code></pre>
+<p class="answer-point"><strong>// Eager loading:</strong> load immediately</p>
+<pre data-code-label="Angular example" class="code-block"><code>  { path: &#39;home&#39;, component: HomeComponent },</code></pre>
+<p class="answer-point"><strong>// Lazy loading:</strong> load on demand</p>
+<pre data-code-label="Angular example" class="code-block"><code>  {
+    path: &#39;admin&#39;,
+    loadChildren: () =&gt; import(&#39;./admin/admin.module&#39;).then(m =&gt; m.AdminModule)
+  },
+  {
+    path: &#39;reports&#39;,
+    loadChildren: () =&gt; import(&#39;./reports/reports.module&#39;).then(m =&gt; m.ReportsModule)
+  }
+];</code></pre>
+<p>On the other hand, lazy loading loads modules and components only when users need them. Angular breaks your app into smaller sections and downloads each feature on demand. This means the file size is smaller, so it takes less time to download. Users may wait a bit when accessing a lazy-loaded feature, but the app loads much faster at first.</p></details></div></details>
+<details class="topic-panel" id="angular-question-33"><summary><span class="question-number">33</span><span class="panel-title">What is RxJS, and why is it used in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> RxJS stands for Reactive Extensions for JavaScript. It&#39;s a library for working with asynchronous data streams using Observables.</p><details class="supporting-notes"><summary>More detail</summary><p>RxJS stands for Reactive Extensions for JavaScript. It&#39;s a library for working with asynchronous data streams using Observables. Observables let you handle async data such as HTTP responses. They can emit zero, one, or multiple values over time, support cancellation when needed, and include built-in operators that help you transform data.</p>
+<p>RxJS operators let you handle complex logic by breaking it into small, readable steps. A code example of RxJS:</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { Component } from &#39;@angular/core&#39;;
+import { HttpClient } from &#39;@angular/common/http&#39;;
+@Component({
+  selector: &#39;app-users&#39;,
+  template: `
+    &lt;h3&gt;User List&lt;/h3&gt;
+    &lt;div *ngFor=&quot;let user of users$ | async&quot;&gt;
+      {{ user.name }}
+    &lt;/div&gt;</code></pre>
+<p>`</p>
+<pre data-code-label="Angular example" class="code-block"><code>})
+export class UsersComponent {
+        users$ = this.http.get&lt;any[]&gt;(&#39;https://jsonplaceholder.typicode.com/users&#39;);
+  constructor(private http: HttpClient) {}
+}</code></pre>
+<p>When you fetch data from an API using HttpClient, you get an Observable back. When users type in reactive forms, Angular gives you an Observable of their input changes. The Router sends Observables for navigation events such as NavigationStart and NavigationEnd. This consistent async pattern makes Angular applications more predictable and easier to manage.</p></details></div></details>
+<details class="topic-panel" id="angular-question-34"><summary><span class="question-number">34</span><span class="panel-title">What&#39;s the difference between an Observable and a Promise?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Both Promises and Observables handle asynchronous data in Angular applications. However, they differ in how they send values and how much control they give you over the data flow.</p><details class="supporting-notes"><summary>More detail</summary><p>Both Promises and Observables handle asynchronous data in Angular applications. However, they differ in how they send values and how much control they give you over the data flow.</p>
+<p>Feature</p>
+<p>Promise</p>
+<p>Observables</p>
+<p>Number of values</p>
+<p>Returns one value</p>
+<p>Can emit multiple values</p>
+<p>Execution</p>
+<p>Starts immediately after creation (eager)</p>
+<p>Starts only when you subscribe (lazy)</p>
+<p>Operators</p>
+<p>Limited (then, catch)</p>
+<p>Has operators (map, filter, debounce, etc.)</p>
+<p>Cancellation</p>
+<p>Cannot be cancelled once started</p>
+<p>Can be cancelled using unsubscribe()</p>
+<p>Promises handle single async values that resolve once. After it resolves (succeeds) or rejects (fails), it’s finished. When you create a Promise, it starts running right away, i.e., it&#39;s eager. You cannot cancel or stop a Promise once it starts running. Use a Promise for tasks that complete once, like fetching user profile data.</p>
+<p>On the other hand, an Observable can emit multiple values over a long period of time (a stream). When you create an Observable, it doesn&#39;t start running right away; it only starts when you .subscribe(), i.e., they&#39;re lazy. You can cancel an Observable once it starts running by unsubscribing (.unsubscribe()). Use an Observable for tasks that require cancellation, such as search suggestions that update as users type.</p></details></div></details>
+<details class="topic-panel" id="angular-question-35"><summary><span class="question-number">35</span><span class="panel-title">What are Angular elements?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Angular elements convert components into custom elements (web components). It lets you package Angular components as standard HTML elements that work in any JavaScript framework or plain HTML.</p><details class="supporting-notes"><summary>More detail</summary><p>Angular elements convert components into custom elements (web components). It lets you package Angular components as standard HTML elements that work in any JavaScript framework or plain HTML.</p>
+<p>Code example of an Angular element:</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { createCustomElement } from &#39;@angular/elements&#39;;
+import { Injector } from &#39;@angular/core&#39;;
+@NgModule({
+  declarations: [MyComponent]
+})
+export class AppModule {
+  constructor(private injector: Injector) {
+    const element = createCustomElement(MyComponent, { injector });
+    customElements.define(&#39;my-element&#39;, element);
+  }
+}</code></pre>
+<p>// Use anywhere: // &lt;my-element&gt; &lt;/my-element&gt;</p></details></div></details>
+<details class="topic-panel" id="angular-question-36"><summary><span class="question-number">36</span><span class="panel-title">What&#39;s the difference between pure and impure pipes in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Pure pipes run only when Angular detects a change in the primitive input value (String, Number, Boolean, Symbol) or in an object reference. By default, every pipe you create in Angular is a pure pipe.</p><details class="supporting-notes"><summary>More detail</summary><p>Pure pipes run only when Angular detects a change in the primitive input value (String, Number, Boolean, Symbol) or in an object reference. By default, every pipe you create in Angular is a pure pipe.</p>
+<p>The difference between pure and impure pipes On the other hand, impure pipes run every time Angular checks for updates, not just when input values change. They detect changes to objects and arrays, not just to references. You create an impure pipe by adding pure: false to the @Pipe decorator.</p></details></div></details>
+<details class="topic-panel" id="angular-question-37"><summary><span class="question-number">37</span><span class="panel-title">How does change detection work in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Change detection keeps your component&#39;s view in sync with your model data, ensuring the user interface updates when properties change. When an event occurs in your Angular application, such as a user clicking a button, Angular responds.</p><details class="supporting-notes"><summary>More detail</summary><p>Change detection keeps your component&#39;s view in sync with your model data, ensuring the user interface updates when properties change. When an event occurs in your Angular application, such as a user clicking a button, Angular responds. It starts a change-detection cycle to check for updates after the event.</p>
+<p>In this cycle, it checks every component property to determine whether any value has changed. It starts from the root component and checks each child component. If Angular finds changes, it updates the component&#39;s view in the browser.</p>
+<p>Code example of how change detection strategies work:</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { Component, ChangeDetectionStrategy } from &#39;@angular/core&#39;;</code></pre>
+<p>// Default change detection</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Component({
+  selector: &#39;app-user&#39;,
+  template: `
+    &lt;h2&gt;{{ userName }}&lt;/h2&gt;
+    &lt;button (click)=&quot;updateName()&quot;&gt;Change my name&lt;/button&gt;</code></pre>
+<p>`</p>
+<pre data-code-label="Angular example" class="code-block"><code>})
+export class UserComponent {
+  userName = &#39;Cess&#39;;
+
+  updateName() {</code></pre>
+<p>// Angular detects this change and updates your component&#39;s view</p>
+<pre data-code-label="Angular example" class="code-block"><code>    this.userName = &#39;Success&#39;;
+  }
+}</code></pre>
+<p>// OnPush change detection (optimized)</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Component({
+  selector: &#39;app-profile&#39;,
+  template: `&lt;p&gt;{{ userEmail }}&lt;/p&gt;`,</code></pre>
+<p class="answer-point"><strong>changeDetection:</strong> ChangeDetectionStrategy.OnPush</p>
+<pre data-code-label="Angular example" class="code-block"><code>})
+export class ProfileComponent {
+  @Input() userEmail: string;</code></pre>
+<p>// It checks this Angular component when userEmail input changes</p>
+<pre data-code-label="Angular example" class="code-block"><code>}</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-38"><summary><span class="question-number">38</span><span class="panel-title">What are the types of change detection strategies in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Angular checks all components every time the change detection cycle runs. It&#39;s the easiest strategy, but it can be slow in large Angular applications.</p><details class="supporting-notes"><summary>More detail</summary><p>You can update your app&#39;s user interface using two different change detection strategies:</p>
+<p class="answer-point"><strong>Default strategy:</strong> Angular checks all components every time the change detection cycle runs. It&#39;s the easiest strategy, but it can be slow in large Angular applications. It works well for small apps or simple components where data changes often and the logic is easy to follow.</p>
+<p class="answer-point"><strong>OnPush strategy:</strong> Angular checks a component only when its input properties change. It also updates it if something happens inside the component, such as a click event. This speeds up your application by skipping unnecessary checks. It works well for large apps or complex components where data changes less often, and you need better performance.</p>
+<p>In your project, you noticed that the user interface updates on its own after clicking a button. How does Angular know when to update the view? Angular uses zone.js to monitor async operations and DOM events such as button clicks. When these operations finish, zone.js tells Angular to perform change detection. Angular then checks your component properties and updates the view.</p></details></div></details>
+<details class="topic-panel" id="angular-question-39"><summary><span class="question-number">39</span><span class="panel-title">How does the Angular change detection mechanism work by default compared to the OnPush strategy? In what situations would you manually trigger change detection?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> The Angular change detection mechanism checks all components whenever any change occurs by default. But with the OnPush strategy, Angular only checks when Input properties change or events run.</p><details class="supporting-notes"><summary>More detail</summary><p>The Angular change detection mechanism checks all components whenever any change occurs by default. But with the OnPush strategy, Angular only checks when Input properties change or events run.</p>
+<p>This approach improves performance, but because Angular skips some checks, it might not catch all property updates. In these situations, you&#39;ll use ChangeDetectorRef to manually trigger change detection. Use detectChanges() to detect changes immediately or markForCheck to mark the component for checking in the next detection cycle</p></details></div></details>
+<details class="topic-panel" id="angular-question-40"><summary><span class="question-number">40</span><span class="panel-title">What type of DOM does Angular use?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Angular uses the Real DOM (also known as the Browser DOM), not a Virtual DOM like React. When your data changes, Angular detects it using the change detection system and then updates the DOM.</p><details class="supporting-notes"><summary>More detail</summary><p>Angular uses the Real DOM (also known as the Browser DOM), not a Virtual DOM like React. When your data changes, Angular detects it using the change detection system and then updates the DOM. It modifies the actual DOM elements in the browser rather than creating a virtual copy first.</p>
+<p>However, when it comes to component styling, Angular offers different ViewEncapsulation modes:</p>
+<p class="answer-point"><strong>ViewEncapsulation.Emulated:</strong> The default option.</p>
+<p class="answer-point"><strong>ViewEncapsulation.ShadowDom:</strong> Uses the browser&#39;s Shadow DOM feature.</p>
+<p class="answer-point"><strong>ViewEncapsulation.None:</strong> No style isolation (styles can affect other components).</p></details></div></details>
+<details class="topic-panel" id="angular-question-41"><summary><span class="question-number">41</span><span class="panel-title">What is the difference between ViewEncapsulation.ShadowDom and ViewEncapsulation.Emulated in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> When building Angular applications, you can choose different ViewEncapsulation options for component styles. ViewEncapsulation.ShadowDom creates a separate DOM tree, so styles do not affect other components.</p><details class="supporting-notes"><summary>More detail</summary><p>When building Angular applications, you can choose different ViewEncapsulation options for component styles. ViewEncapsulation.ShadowDom creates a separate DOM tree, so styles do not affect other components.</p>
+<p>The default option, ViewEncapsulation.Emulated, copies this behavior without requiring full browser support. It adds special attributes to DOM elements inside a component to identify them. Then it updates the CSS selectors so the styles stay within that component.</p></details></div></details>
+<details class="topic-panel" id="angular-question-42"><summary><span class="question-number">42</span><span class="panel-title">What is the Elvis operator?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> The Elvis operator is also called the safe navigation operator. You write the Elvis operator with a question mark followed by a dot (?.).</p><details class="supporting-notes"><summary>More detail</summary><p>The Elvis operator is also called the safe navigation operator. You write the Elvis operator with a question mark followed by a dot (?.). It prevents errors when an object is null or undefined (i.e., the value doesn&#39;t exist).</p>
+<p>You use it in Angular templates to access properties like person?.age. Angular checks whether a “person” has a value; if it&#39;s null or undefined, it returns undefined instead of throwing an error.</p></details></div></details>
+<details class="topic-panel" id="angular-question-43"><summary><span class="question-number">43</span><span class="panel-title">How do you handle errors in Angular HTTP requests?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> You can handle HTTP errors using RxJS operators in your service or component. Use the catchError operator in the pipe to handle errors from HTTP requests.</p><details class="supporting-notes"><summary>More detail</summary><p>You can handle HTTP errors using RxJS operators in your service or component. Use the catchError operator in the pipe to handle errors from HTTP requests.</p>
+<p>Convert server errors into messages users can understand. Retry failed requests, provide default data, or redirect users as needed. Implement an HTTP interceptor to centralize error handling across your entire application.</p></details></div></details>
+<details class="topic-panel" id="angular-question-44"><summary><span class="question-number">44</span><span class="panel-title">What is ahead-of-time (AOT) compilation in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Ahead-of-time (AOT) compilation compiles your Angular application during the build process, before deployment. AOT compiles Angular components and templates into optimized JavaScript.</p><details class="supporting-notes"><summary>More detail</summary><p>Ahead-of-time (AOT) compilation compiles your Angular application during the build process, before deployment. AOT compiles Angular components and templates into optimized JavaScript. It removes the need for a heavy compiler in your production bundle, saving memory and reducing load times.</p>
+<p>Some of the benefits of using ahead-of-time compilation are:</p>
+<p>Apps load faster because the browser doesn&#39;t compile templates.</p>
+<p>Production bundles are smaller without the Angular compiler.</p>
+<p>Pre-compiled templates prevent attackers from injecting malicious code into your app at runtime.</p>
+<p>You catch template errors during the build, not in production.</p>
+<p>When you run ng build, Angular uses AOT as the default compilation mode. Angular transforms your code and templates on your development machine or build server. Users download finished, executable code that runs immediately without browser compilation.</p></details></div></details>
+<details class="topic-panel" id="angular-question-45"><summary><span class="question-number">45</span><span class="panel-title">How do you implement two-way data binding between parent and child components?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> For component two-way binding, I expose an @Input value and an @Output named valueChange, then bind with [(value)] in the parent. This follows Angular&#39;s input/output convention.</p><details class="supporting-notes"><summary>More detail</summary><p>You implement two-way data binding by using both @Input() and @Output() decorators together:</p>
+<p>typescript</p>
+<p>// Child Component</p>
+<pre data-code-label="Angular example" class="code-block"><code>export class ChildComponent {
+  @Input() value: string;
+  @Output() valueChange = new EventEmitter&lt;string&gt;();
+
+  updateValue(newValue: string) {
+    this.value = newValue;
+    this.valueChange.emit(newValue);
+  }
+}</code></pre>
+<p>// Parent Component</p>
+<pre data-code-label="Angular example" class="code-block"><code>export class ParentComponent {
+  parentValue = &#39;Initial value&#39;;</code></pre>
+<p class="answer-point"><strong>// In template:</strong> &lt;app-child [(value)]=&quot;parentValue&quot;&gt;&lt;/app-child&gt;</p>
+<pre data-code-label="Angular example" class="code-block"><code>}</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-46"><summary><span class="question-number">46</span><span class="panel-title">What is the difference between switchMap, mergeMap, and concatMap?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> switchMap drops old requests when a new one starts, keeping only the most recent request. Use it when you only care about the most recent result, such as autocomplete searches.</p><details class="supporting-notes"><summary>More detail</summary><p>switchMap drops old requests when a new one starts, keeping only the most recent request. Use it when you only care about the most recent result, such as autocomplete searches.</p>
+<p>mergeMap handles multiple requests at once without waiting or canceling the previous requests. Use it when each operation should finish on its own, like in batch processing.</p>
+<p>concatMap, on the other hand, runs requests one after another, waiting for each to complete before starting the next. Use it when tasks must follow a set order, such as sending messages or processing payments one at a time.</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { Component } from &#39;@angular/core&#39;;
+import { switchMap, mergeMap, concatMap } from &#39;rxjs/operators&#39;;
+import { fromEvent, of } from &#39;rxjs&#39;;
+@Component({
+  selector: &#39;app-operators&#39;,
+  template: `&lt;input #searchBox&gt;`
+})
+export class OperatorsComponent {</code></pre>
+<p>// switchMap - cancels previous, only latest matters</p>
+<pre data-code-label="Angular example" class="code-block"><code>  searchWithSwitch() {</code></pre>
+<p>fromEvent(this.searchBox.nativeElement, &#39;input&#39;).pipe( switchMap(() =&gt; this.http.get(&#39;/api/search&#39;))</p>
+<pre data-code-label="Angular example" class="code-block"><code>    ).subscribe(results =&gt; console.log(results));</code></pre>
+<p>// Types &quot;abc&quot; fast → only &quot;c&quot; search completes, &quot;a&quot; and &quot;b&quot; cancelled</p>
+<pre data-code-label="Angular example" class="code-block"><code>  }</code></pre>
+<p>// mergeMap - all run in parallel, no cancellation</p>
+<pre data-code-label="Angular example" class="code-block"><code>  saveMultipleWithMerge() {
+    const items = [1, 2, 3];</code></pre>
+<p>of(...items).pipe( mergeMap(item =&gt; this.http.post(&#39;/api/save&#39;, item))</p>
+<pre data-code-label="Angular example" class="code-block"><code>    ).subscribe(result =&gt; console.log(result));</code></pre>
+<p>// All 3 POST requests run at same time</p>
+<pre data-code-label="Angular example" class="code-block"><code>  }</code></pre>
+<p>// concatMap - waits for each to finish, maintains order</p>
+<pre data-code-label="Angular example" class="code-block"><code>  processQueueWithConcat() {
+    const tasks = [1, 2, 3];</code></pre>
+<p>of(...tasks).pipe( concatMap(task =&gt; this.http.post(&#39;/api/process&#39;, task))</p>
+<pre data-code-label="Angular example" class="code-block"><code>    ).subscribe(result =&gt; console.log(result));</code></pre>
+<p>// Task 2 waits for task 1, task 3 waits for task 2</p>
+<pre data-code-label="Angular example" class="code-block"><code>  }
+}</code></pre>
+<p>Explain dynamic components in Angular Dynamic components load only when your app needs them, not ahead of time. Angular loads them based on conditions such as user actions. You decide which component to show while the app runs, not when you write the code.</p>
+<p>Dynamic components help you build interfaces that adapt to the user&#39;s needs, such as pop-ups and modals. You inject ViewContainerRef as a placeholder in your template, then call createComponent() to insert a component into that placeholder when needed.</p>
+<pre data-code-label="Angular example" class="code-block"><code> import { Component } from &#39;@angular/core&#39;; import { switchMap, mergeMap, concatMap } from &#39;rxjs/operators&#39;; import { fromEvent, of } from &#39;rxjs&#39;;  @Component({   selector: &#39;app-operators&#39;,   template: `&lt;input #searchBox&gt;` }) export class OperatorsComponent {      // switchMap - cancels previous, only latest matters   searchWithSwitch() {     fromEvent(this.searchBox.nativeElement, &#39;input&#39;).pipe(       switchMap(() =&gt; this.http.get(&#39;/api/search&#39;))     ).subscribe(results =&gt; console.log(results));     // Types &quot;abc&quot; fast → only &quot;c&quot; search completes, &quot;a&quot; and &quot;b&quot; cancelled   }      // mergeMap - all run in parallel, no cancellation   saveMultipleWithMerge() {     const items = [1, 2, 3];     of(...items).pipe(       mergeMap(item =&gt; this.http.post(&#39;/api/save&#39;, item))     ).subscribe(result =&gt; console.log(result));     // All 3 POST requests run at same time   }      // concatMap - waits for each to finish, maintains order   processQueueWithConcat() {     const tasks = [1, 2, 3];     of(...tasks).pipe(       concatMap(task =&gt; this.http.post(&#39;/api/process&#39;, task))     ).subscribe(result =&gt; console.log(result));     // Task 2 waits for task 1, task 3 waits for task 2   } }</code></pre></details></div></details></section>
+<section class="chapter" id="advanced"><div class="section-heading"><div><span class="section-kicker">Advanced questions</span><h2>Advanced</h2><p>Change detection, performance, security, state, rendering, micro-frontends, and modern Angular features.</p></div></div><details class="topic-panel" id="angular-question-47"><summary><span class="question-number">47</span><span class="panel-title">What is the difference between Angular and React?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Angular is a complete framework for building web applications. It includes all the necessary tools, such as routing, forms, and an HTTP client.</p><details class="supporting-notes"><summary>More detail</summary><p>Angular is a complete framework for building web applications. It includes all the necessary tools, such as routing, forms, and an HTTP client. For state management, you can use external libraries like NgRx or services with RxJS. Google maintains Angular, and it uses TypeScript by default. Angular follows an opinionated structure, i.e., it tells you how to structure your app.</p>
+<p>On the other hand, React is a JavaScript library focused on building user interfaces. Facebook built it, and it uses JavaScript (TypeScript optional). React is flexible and unopinionated, i.e., you can structure your app however you like.</p></details></div></details>
+<details class="topic-panel" id="angular-question-48"><summary><span class="question-number">48</span><span class="panel-title">How do you optimize Angular application performance?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Break your application into feature modules, e.g., the Admin module. Then configure your routes, e.g., /admin using loadChildren, to load them only when needed.</p><details class="supporting-notes"><summary>More detail</summary><p>How to optimize Angular application You can optimize your Angular application by following these main steps:</p>
+<p class="answer-point"><strong>Use lazy loading:</strong> Break your application into feature modules, e.g., the Admin module. Then configure your routes, e.g., /admin using loadChildren, to load them only when needed.</p>
+<p class="answer-point"><strong>OnPush change detection:</strong> Configure your Angular component with ChangeDetectionStrategy.OnPush. Angular only checks the component when input references change, events occur within the component, or the async pipe receives new values. This method saves time in apps with multiple components that don&#39;t change often.</p>
+<p class="answer-point"><strong>TrackBy for lists:</strong> Add trackBy functions when using ngFor in your component&#39;s template. It finds the items that changed and skips rebuilding the entire list.</p>
+<p class="answer-point"><strong>Build optimization:</strong> Build with ng build to enable AOT compilation. It removes development code and unused dependencies from your bundle.</p>
+<p>Code example of how to optimize an Angular application:</p>
+<p>typescript</p>
+<p>// Lazy loading in routes</p>
+<pre data-code-label="Angular example" class="code-block"><code>const routes: Routes = [
+  {
+    path: &#39;admin&#39;,
+    loadChildren: () =&gt; import(&#39;./admin/admin.module&#39;).then(m =&gt; m.AdminModule)
+  }
+];</code></pre>
+<p>// OnPush change detection</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Component({
+  selector: &#39;app-user-list&#39;,</code></pre>
+<p class="answer-point"><strong>changeDetection:</strong> ChangeDetectionStrategy.OnPush,</p>
+<pre data-code-label="Angular example" class="code-block"><code>  template: `&lt;div *ngFor=&quot;let user of users; trackBy: trackByUserId&quot;&gt;{{ user.name }}&lt;/div&gt;`
+})
+export class UserListComponent {
+  @Input() users: User[];
+
+  trackByUserId(index: number, user: User): number {
+    return user.id; // Track by unique ID
+  }
+}</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-49"><summary><span class="question-number">49</span><span class="panel-title">What is the difference between the Angular component and the custom element?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Difference between Angular component and custom elements Angular components are framework-dependent parts of Angular applications. They use Angular&#39;s change detection, dependency injection, and lifecycle system.</p><details class="supporting-notes"><summary>More detail</summary><p>Difference between Angular component and custom elements Angular components are framework-dependent parts of Angular applications. They use Angular&#39;s change detection, dependency injection, and lifecycle system. Components accept component input properties through the @Input() decorator, allowing parent components to pass data down.</p>
+<p>typescript</p>
+<p>// Angular component</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Component({
+  selector: &#39;app-counter&#39;,
+  template: `
+    &lt;button (click)=&quot;increment()&quot;&gt;Count: {{ count }}&lt;/button&gt;</code></pre>
+<p>`</p>
+<pre data-code-label="Angular example" class="code-block"><code>})
+export class CounterComponent {
+  @Input() count = 0;
+  @Output() countChange = new EventEmitter&lt;number&gt;();
+
+  increment() {
+    this.count++;
+    this.countChange.emit(this.count);
+  }
+}</code></pre>
+<p>// Convert to custom element</p>
+<pre data-code-label="Angular example" class="code-block"><code>@NgModule({
+  declarations: [CounterComponent],
+  imports: [BrowserModule]
+})
+export class AppModule {
+  constructor(injector: Injector) {
+    const counter = createCustomElement(CounterComponent, { injector });
+    customElements.define(&#39;app-counter&#39;, counter);
+  }
+}</code></pre>
+<p>// Use anywhere: On the other hand, custom elements are framework-independent web components that conform to web standards. They work with any JavaScript framework or in a vanilla JavaScript environment. Angular can convert a component into a custom element using Angular elements. It creates a standalone component with an associated custom element tag that you can use anywhere.</p></details></div></details>
+<details class="topic-panel" id="angular-question-50"><summary><span class="question-number">50</span><span class="panel-title">How do you handle memory leaks in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Memory leaks occur when your Angular components hold onto resources after they&#39;re destroyed. Your app will continue sending updates to a component that no longer exists.</p><details class="supporting-notes"><summary>More detail</summary><p>Memory leaks occur when your Angular components hold onto resources after they&#39;re destroyed. Your app will continue sending updates to a component that no longer exists. It will lead to unnecessary memory usage and slow down your app.</p>
+<p>Follow these best practices to avoid memory leaks:</p>
+<p>Unsubscribe from Observables in ngOnDestroy to prevent memory leaks. You can also use the async pipe in Angular templates instead of manual subscriptions.</p>
+<p>Use the takeUntilDestroyed operator for components with many subscriptions.</p>
+<p>To stop timers when Angular destroys a component, use clearInterval() and clearTimeout() in ngOnDestroy.</p>
+<p>Don&#39;t store component instances inside long-lived services.</p>
+<p>Remove event listeners in ngOnDestroy using removeEventListener to prevent memory leaks from old event handlers.</p>
+<p>Code example on how to handle memory leaks in Angular:</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { Component } from &#39;@angular/core&#39;;
+import { takeUntilDestroyed } from &#39;@angular/core/rxjs-interop&#39;;
+@Component({
+  selector: &#39;app-profile&#39;,
+  template: `&lt;div&gt;{{ userName }}&lt;/div&gt;`
+})
+export class ProfileComponent {
+  userName: string;
+  constructor(private userService: UserService) {</code></pre>
+<p>// Angular handles the cleanup</p>
+<pre data-code-label="Angular example" class="code-block"><code>    this.userService.getUser()
+      .pipe(takeUntilDestroyed())
+      .subscribe(user =&gt; {
+        this.userName = user.name;
+      });
+  }
+}</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-51"><summary><span class="question-number">51</span><span class="panel-title">How do you manage state in large Angular applications?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> State management controls how data flows between multiple components. It&#39;s the data the application needs to remember, such as form data.</p><details class="supporting-notes"><summary>More detail</summary><p>State management controls how data flows between multiple components. It&#39;s the data the application needs to remember, such as form data. When the state isn’t managed well, the app becomes harder to debug, and components can get out of sync.</p>
+<p>Follow these best practices to manage state in large Angular applications:</p>
+<p>Create a service to hold state and share it across different components.</p>
+<p>Use BehaviorSubject or ReplaySubject in your services to make state reactive and stay in sync without manual updates.</p>
+<p>Always create new objects when updating state instead of changing existing ones.</p>
+<p>When your app grows large with many components sharing state, use NgRx (a state management library).</p>
+<p>Use @Input and @Output for parent-child components, shared services for sibling or distant components.</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { Injectable } from &#39;@angular/core&#39;;
+import { BehaviorSubject } from &#39;rxjs&#39;;
+@Injectable({ providedIn: &#39;root&#39; })
+export class StateService {
+  private state = new BehaviorSubject&lt;AppState&gt;({ items: [], loading: false });
+  state$ = this.state.asObservable();
+
+  updateState(newState: Partial&lt;AppState&gt;) {
+    this.state.next({ ...this.state.value, ...newState });
+  }
+}</code></pre>
+<p>// Angular component using the service</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Component({
+  template: `&lt;div&gt;{{ (state$ | async)?.items.length }} items&lt;/div&gt;`
+})
+export class ListComponent {
+  state$ = this.stateService.state$;
+  constructor(private stateService: StateService) {}
+}</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-52"><summary><span class="question-number">52</span><span class="panel-title">What is the purpose of NgModule in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> NgModule organizes your application by grouping related Angular components, services, and directives into modules. It defines the compilation context, controls which components can use each other, manages dependency injection scope, and determines what’s visible to other modules through exports.</p><details class="supporting-notes"><summary>More detail</summary><p>NgModule organizes your application by grouping related Angular components, services, and directives into modules. It defines the compilation context, controls which components can use each other, manages dependency injection scope, and determines what’s visible to other modules through exports.</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { NgModule } from &#39;@angular/core&#39;;
+import { BrowserModule } from &#39;@angular/platform-browser&#39;;
+import { AppComponent } from &#39;./app.component&#39;;
+@NgModule({
+  declarations: [AppComponent],  // Components in your module
+  imports: [BrowserModule],       // modules you need
+  providers: [],                  // Services
+  bootstrap: [AppComponent]       // Starting component
+})
+export class AppModule { }</code></pre>
+<p>Developers still use NgModule, but Angular makes it optional. Modern Angular (v14+) now supports standalone components that don&#39;t need a NgModule. Standalone components provide a much simpler setup for all new Angular components.</p></details></div></details>
+<details class="topic-panel" id="angular-question-53"><summary><span class="question-number">53</span><span class="panel-title">What is differential loading in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Differential loading is a feature in Angular that creates two app versions during the build process. One is for modern browsers with the newer JavaScript (ES2015+) features like arrow functions.</p><details class="supporting-notes"><summary>More detail</summary><p>Differential loading is a feature in Angular that creates two app versions during the build process. One is for modern browsers with the newer JavaScript (ES2015+) features like arrow functions. The other uses ES5, an older JavaScript syntax that works in older browsers. This optimizes performance for newer browsers while maintaining compatibility with older ones.</p></details></div></details>
+<details class="topic-panel" id="angular-question-54"><summary><span class="question-number">54</span><span class="panel-title">What are Angular Signals?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Angular Signals are a new reactive primitive for state management. They store data and notify Angular when values change, allowing the user interface to update.</p><details class="supporting-notes"><summary>More detail</summary><p>Angular Signals are a new reactive primitive for state management. They store data and notify Angular when values change, allowing the user interface to update.</p>
+<p>You create signals with the signal() function and update them with set() or update(). For derived values, use computed(), and for side effects, use effect().</p>
+<p>typescript</p>
+<pre data-code-label="Angular example" class="code-block"><code>import { Component, signal, computed, effect } from &#39;@angular/core&#39;;
+@Component({
+  selector: &#39;app-counter&#39;,
+  template: `
+    &lt;p&gt;Count: {{ count() }}&lt;/p&gt;
+    &lt;p&gt;Double: {{ doubleCount() }}&lt;/p&gt;
+    &lt;button (click)=&quot;increment()&quot;&gt;Increment&lt;/button&gt;</code></pre>
+<p>`</p>
+<pre data-code-label="Angular example" class="code-block"><code>})
+export class CounterComponent {</code></pre>
+<p>// Create signal</p>
+<pre data-code-label="Angular example" class="code-block"><code>  count = signal(0);</code></pre>
+<p>// Computed signal (derived value)</p>
+<pre data-code-label="Angular example" class="code-block"><code>  doubleCount = computed(() =&gt; this.count() * 2);
+
+  constructor() {</code></pre>
+<p>// Effect runs when signal changes</p>
+<pre data-code-label="Angular example" class="code-block"><code>    effect(() =&gt; {
+      console.log(&#39;Count changed to:&#39;, this.count());
+    });
+  }</code></pre>
+<p>// Update signal</p>
+<pre data-code-label="Angular example" class="code-block"><code>  increment() {
+    this.count.update(value =&gt; value + 1);
+    // or: this.count.set(this.count() + 1);
+  }
+}</code></pre>
+<p>// Example with object mutation</p>
+<pre data-code-label="Angular example" class="code-block"><code>@Component({
+  selector: &#39;app-user&#39;,
+  template: `
+    &lt;p&gt;{{ user().name }} - {{ user().age }}&lt;/p&gt;
+    &lt;button (click)=&quot;updateAge()&quot;&gt;Birthday&lt;/button&gt;</code></pre>
+<p>`</p>
+<pre data-code-label="Angular example" class="code-block"><code>})
+export class UserComponent {
+  user = signal({ name: &#39;Cess&#39;, age: 25 });
+
+  updateAge() {</code></pre>
+<p>// Use update for transformation</p>
+<pre data-code-label="Angular example" class="code-block"><code>    this.user.update(current =&gt; ({ ...current, age: current.age + 1 }));</code></pre>
+<p>// Or use mutate for direct mutation</p>
+<pre data-code-label="Angular example" class="code-block"><code>    this.user.mutate(current =&gt; current.age++);
+  }
+}</code></pre></details></div></details>
+<details class="topic-panel" id="angular-question-55"><summary><span class="question-number">55</span><span class="panel-title">How do you debug Angular applications effectively?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Use the Angular DevTools browser extension to view component hierarchy and state. Set breakpoints in the browser DevTools (e.g., Chrome) to pause execution and examine variables.</p><details class="supporting-notes"><summary>More detail</summary><p>The following are methods to debug Angular applications:</p>
+<p>Use the Angular DevTools browser extension to view component hierarchy and state.</p>
+<p>Set breakpoints in the browser DevTools (e.g., Chrome) to pause execution and examine variables.</p>
+<p>Add console.log() statements to track data flow and component behavior.</p>
+<p>Use RxJS debugging tools, such as the tap() operator, to log Observable data.</p>
+<p>Check the browser console for error messages and stack traces.</p></details></div></details>
+<details class="topic-panel" id="angular-question-56"><summary><span class="question-number">56</span><span class="panel-title">How do you implement Progressive Web App (PWA) features in Angular?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Run ng add @angular/pwa to install PWA support, which adds a service worker, manifest file, and icons. Modify ngsw-config.json to specify caching rules for assets and data.</p><details class="supporting-notes"><summary>More detail</summary><p>The following are steps to implement Progressive Web App (PWA) features in Angular:</p>
+<p>Run ng add @angular/pwa to install PWA support, which adds a service worker, manifest file, and icons.</p>
+<p>Modify ngsw-config.json to specify caching rules for assets and data.</p>
+<p>Update manifest.webmanifest with your app details like name, theme color, and icons.</p>
+<p>Build your app with ng build for production.</p>
+<p>Serve your app over HTTPS to enable service worker registration.</p></details></div></details>
+<details class="topic-panel" id="angular-question-57"><summary><span class="question-number">57</span><span class="panel-title">What is Angular Ivy?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Angular Ivy is the newest rendering engine and compiler for Angular. It replaced the previous compiler (View Engine) in Angular 9 and became the default compiler.</p><details class="supporting-notes"><summary>More detail</summary><p>Angular Ivy is the newest rendering engine and compiler for Angular. It replaced the previous compiler (View Engine) in Angular 9 and became the default compiler.</p>
+<p>Ivy compiles your Angular components into smaller, faster JavaScript code. It enables features like better tree-shaking to remove unused code from your files. If you don&#39;t use a certain Angular feature, such as a pipe or directive, the Ivy compiler removes it from the final bundle.</p></details></div></details>
+<details class="topic-panel" id="angular-question-58"><summary><span class="question-number">58</span><span class="panel-title">What are Angular schematics?</span><span class="reveal-label">Show answer</span></summary><div class="panel-body"><p class="interview-answer"><strong>Interview answer:</strong> Schematics are templates and rules that generate code in Angular projects. They automate tasks such as creating components, adding libraries, and updating project configurations.</p><details class="supporting-notes"><summary>More detail</summary><p>Schematics are templates and rules that generate code in Angular projects. They automate tasks such as creating components, adding libraries, and updating project configurations. Angular CLI uses schematics when you run commands like ng add or ng generate. They help you write code that follows Angular conventions and keeps the project well-structured.</p></details></div></details></section><footer class="page-footer"><a href="index.html">Interview Prep</a><span>Angular Interview Questions</span></footer></main></div></div><script src="practice-layer.js" defer></script></body></html>
