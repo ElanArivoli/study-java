@@ -1684,186 +1684,188 @@ export class RateTickerComponent implements OnInit {
 </div>
 
 
-        <!-- CLUSTER 4 -->
-        <div class="section-heading" id="cluster-components">
-          <span class="section-kicker">Priority 04 · Component Architecture &amp; DOM</span>
-          <h2>Lifecycle Hooks, Queries, Directives &amp; Pipes</h2>
-          <p>Component communication, content projection, custom structural/attribute directives, and pure transformations.</p>
-        </div>
 
-        <div class="question-group">
-          <div class="group-header">
-            <span class="group-badge">Cluster 4 · Components &amp; Templates · 5 Questions</span>
-            <span class="group-note">Focus on execution order and pure vs impure performance trade-offs.</span>
-          </div>
+<!-- CLUSTER 4 -->
+<div class="section-heading" id="cluster-components">
+<span class="section-kicker">Priority 04 · Component Architecture &amp; DOM</span>
+<h2>Lifecycle Hooks, Queries, Directives &amp; Pipes</h2>
+<p>Component communication, content projection, custom structural/attribute directives, and pure transformations.</p>
+</div>
 
-          <article class="question parent-question" id="q4">
-            <div class="q-head">
-              <span class="question-number">Q4</span>
-              <div class="q-title-wrap">
-                <h3 class="q-title">In what order do Angular lifecycle hooks execute, and what belongs in <code>constructor</code> vs <code>ngOnInit</code> vs <code>ngAfterViewInit</code>?</h3>
-              </div>
-            </div>
-            <details class="practice-answer" open>
-              <summary>Reveal answer</summary>
-              <div class="answer-callout source-answer">
-                <p class="interview-answer"><strong>Interview answer:</strong> The TypeScript <code>constructor</code> runs first during class instantiation and should only wire dependency injection or initialize simple fields, because <code>@Input()</code> bindings are not populated yet. <code>ngOnInit</code> runs once after the first <code>ngOnChanges</code> when inputs are ready, making it the right place to trigger initial data fetches, while <code>ngAfterViewInit</code> runs once child views and <code>@ViewChild</code> DOM references are rendered.</p>
-                <ul class="key-takeaways">
-                  <li><strong>Full sequence:</strong> <code>constructor</code> → <code>ngOnChanges</code> → <code>ngOnInit</code> → <code>ngDoCheck</code> → <code>ngAfterContentInit</code> → <code>ngAfterContentChecked</code> → <code>ngAfterViewInit</code> → <code>ngAfterViewChecked</code> → <code>ngOnDestroy</code>.</li>
-                  <li><strong>Signal inputs note:</strong> With signal-based <code>input()</code>, reactive derivations using <code>computed()</code> often replace manual <code>ngOnChanges</code> boilerplate.</li>
-                </ul>
-                <details class="supporting-notes">
-                  <summary>More detail</summary>
-                  <ol class="memory-points">
-                    <li><strong><code>ngOnChanges(changes: SimpleChanges)</code>:</strong> Fires only when parent-bound <code>@Input()</code> references change—it does not fire when a component mutates its own property internally.</li>
-                    <li><strong><code>ngAfterContentInit</code> vs <code>ngAfterViewInit</code>:</strong> <code>AfterContentInit</code> signals that external markup projected via <code>&lt;ng-content&gt;</code> is ready; <code>AfterViewInit</code> signals that the component’s own template and child components are initialized.</li>
-                  </ol>
-                </details>
-              </div>
-            </details>
-          </article>
+<div class="question-group">
+<div class="group-header">
+<span class="group-badge">Cluster 4 · Components &amp; Templates · 5 Questions</span>
+<span class="group-note">Focus on execution order and pure vs impure performance trade-offs.</span>
+</div>
 
-          <div class="child-questions">
-            <article class="question child-question" id="q4-2">
-              <div class="q-head">
-                <span class="question-number">Q4.2</span>
-                <div class="q-title-wrap">
-                  <h3 class="q-title">What is the difference between <code>@ViewChild</code> and <code>@ContentChild</code> (and their signal equivalents <code>viewChild()</code> / <code>contentChild()</code>)?</h3>
-                </div>
-              </div>
-              <details class="practice-answer">
-                <summary>Reveal answer</summary>
-                <div class="answer-callout source-answer">
-                  <p class="interview-answer"><strong>Interview answer:</strong> <code>@ViewChild</code> queries an element, directive, or child component declared directly inside the component’s own template, becoming available in <code>ngAfterViewInit</code>. <code>@ContentChild</code> queries elements projected from a parent component into <code>&lt;ng-content&gt;</code> slots, becoming available earlier in <code>ngAfterContentInit</code>.</p>
-                  <ul class="key-takeaways">
-                    <li><strong>Signal queries:</strong> Modern <code>viewChild()</code> and <code>contentChild()</code> return Signals, removing the need to wait for lifecycle hooks before reading them reactively.</li>
-                  </ul>
-                  <details class="supporting-notes">
-                    <summary>More detail</summary>
-                    <pre data-code-label="Code snippet — Content Projection vs View Query" class="code-block"><code>// Parent usage:
+<article class="question parent-question" id="q4">
+<div class="q-head">
+<span class="question-number">Q4</span>
+<div class="q-title-wrap">
+<h3 class="q-title">In what order do Angular lifecycle hooks execute, and what belongs in <code>constructor</code> vs <code>ngOnInit</code> vs <code>ngAfterViewInit</code>?</h3>
+</div>
+</div>
+<details class="practice-answer" open>
+<summary>Reveal answer</summary>
+<div class="answer-callout source-answer">
+<p class="interview-answer"><strong>Interview answer:</strong> The <strong>constructor</strong> runs first when Angular creates the component instance, so I use it for dependency injection and simple initialization. <strong>ngOnInit</strong> runs after the initial input changes, so I use it for initial data loading. <strong>ngAfterViewInit</strong> runs after the component's view and child views are initialized, making it suitable for accessing <code>@ViewChild</code> references.</p>
+<ul class="key-takeaways">
+  <li><strong>Execution order:</strong> <code>constructor</code> → <code>ngOnChanges</code> → <code>ngOnInit</code> → <code>ngDoCheck</code> → <code>ngAfterContentInit</code> → <code>ngAfterContentChecked</code> → <code>ngAfterViewInit</code> → <code>ngAfterViewChecked</code> → <code>ngOnDestroy</code>.</li>
+  <li><strong>Signal inputs:</strong> With signal-based <code>input()</code>, I can use <code>computed()</code> for reactive derivations instead of writing manual <code>ngOnChanges</code> logic.</li>
+</ul>
+<details class="supporting-notes" open>
+  <summary>More detail</summary>
+  <ol class="memory-points">
+    <li><strong><code>ngOnChanges(changes: SimpleChanges)</code>:</strong> Runs when parent-bound input values change. It does not run when the component internally changes its own property.</li>
+    <li><strong><code>ngAfterContentInit</code> vs <code>ngAfterViewInit</code>:</strong> <code>ngAfterContentInit</code> runs after projected content through <code>&lt;ng-content&gt;</code> is initialized. <code>ngAfterViewInit</code> runs after the component's own template and child views are initialized.</li>
+  </ol>
+</details>
+</div>
+</details>
+</article>
+
+<div class="child-questions">
+<article class="question child-question" id="q4-2">
+<div class="q-head">
+<span class="question-number">Q4.2</span>
+<div class="q-title-wrap">
+  <h3 class="q-title">What is the difference between <code>@ViewChild</code> and <code>@ContentChild</code> (and their signal equivalents <code>viewChild()</code> / <code>contentChild()</code>)?</h3>
+</div>
+</div>
+<details class="practice-answer" open>
+<summary>Reveal answer</summary>
+<div class="answer-callout source-answer">
+  <p class="interview-answer"><strong>Interview answer:</strong> <strong>@ViewChild</strong> accesses elements or child components declared in the component's own template. <strong>@ContentChild</strong> accesses content projected from the parent through <code>&lt;ng-content&gt;</code>. Traditionally, I access them in <code>ngAfterViewInit</code> and <code>ngAfterContentInit</code>, respectively.</p>
+  <ul class="key-takeaways">
+    <li><strong>Signal queries:</strong> <code>viewChild()</code> and <code>contentChild()</code> return Signals. They provide reactive access to query results without relying on manual lifecycle-hook assignments.</li>
+  </ul>
+  <details class="supporting-notes" open>
+    <summary>More detail</summary>
+    <pre data-code-label="Code snippet — Content Projection vs View Query" class="code-block"><code>// Parent usage:
 // &lt;app-card&gt;
 //   &lt;app-card-header&gt;Account Summary&lt;/app-card-header&gt; &lt;!-- ContentChild --&gt;
 // &lt;/app-card&gt;
 
 @Component({
-  selector: 'app-card',
-  template: `
-    &lt;div class="card"&gt;
-      &lt;ng-content select="app-card-header" /&gt;
-      &lt;button #expandBtn&gt;Details&lt;/button&gt; &lt;!-- ViewChild --&gt;
-    &lt;/div&gt;
-  `
+selector: 'app-card',
+template: `
+&lt;div class="card"&gt;
+&lt;ng-content select="app-card-header" /&gt;
+&lt;button #expandBtn&gt;Details&lt;/button&gt; &lt;!-- ViewChild --&gt;
+&lt;/div&gt;
+`
 })
 export class CardComponent {
-  <mark>header = contentChild(CardHeaderComponent);</mark>
-  <mark>expandButton = viewChild&lt;ElementRef&lt;HTMLButtonElement&gt;&gt;('expandBtn');</mark>
+<mark>header = contentChild(CardHeaderComponent);</mark>
+<mark>expandButton = viewChild&lt;ElementRef&lt;HTMLButtonElement&gt;&gt;('expandBtn');</mark>
 }</code></pre>
-                  </details>
-                </div>
-              </details>
-            </article>
+  </details>
+</div>
+</details>
+</article>
 
-            <article class="question child-question" id="q4-3">
-              <div class="q-head">
-                <span class="question-number">Q4.3</span>
-                <div class="q-title-wrap">
-                  <h3 class="q-title">How do Component, Attribute Directive, and Structural Directive differ in Angular?</h3>
-                </div>
-              </div>
-              <details class="practice-answer">
-                <summary>Reveal answer</summary>
-                <div class="answer-callout source-answer">
-                  <p class="interview-answer"><strong>Interview answer:</strong> A Component is a directive with its own HTML template and encapsulated styles. An Attribute Directive alters the appearance or behavior of an existing host element without changing DOM structure, whereas a Structural Directive reshapes the DOM layout by adding, removing, or repeating elements via <code>TemplateRef</code> and <code>ViewContainerRef</code>.</p>
-                  <ul class="key-takeaways">
-                    <li><strong>Enterprise directive example:</strong> A custom <code>*appHasPermission="'WIRE_APPROVE'"</code> structural directive that omits restricted banking actions from the DOM rather than merely hiding them with CSS.</li>
-                    <li><strong>Directive Composition API:</strong> <code>hostDirectives</code> lets you compose reusable behaviors (like tooltips or role checks) directly onto components without inheritance.</li>
-                  </ul>
-                  <details class="supporting-notes">
-                    <summary>More detail</summary>
-                    <div class="table-wrap">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Component</th>
-                            <th>Attribute Directive</th>
-                            <th>Structural Directive</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td>Has its own view template and styles</td>
-                            <td>No template; modifies existing host element</td>
-                            <td>No template; stamps/destroys <code>&lt;ng-template&gt;</code> views</td>
-                          </tr>
-                          <tr>
-                            <td><code>&lt;app-account-card&gt;</code></td>
-                            <td><code>[ngClass]</code>, <code>appCurrencyMask</code></td>
-                            <td><code>*ngIf</code>, <code>*appHasPermission</code></td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                  </details>
-                </div>
-              </details>
-            </article>
+<article class="question child-question" id="q4-3">
+<div class="q-head">
+<span class="question-number">Q4.3</span>
+<div class="q-title-wrap">
+  <h3 class="q-title">How do Component, Attribute Directive, and Structural Directive differ in Angular?</h3>
+</div>
+</div>
+<details class="practice-answer" open>
+<summary>Reveal answer</summary>
+<div class="answer-callout source-answer">
+  <p class="interview-answer"><strong>Interview answer:</strong> A <strong>Component</strong> is a directive with its own template and styles. An <strong>Attribute Directive</strong> changes an existing element's appearance or behaviour without changing the DOM structure. A <strong>Structural Directive</strong> adds, removes, or repeats elements in the DOM.</p>
+  <ul class="key-takeaways">
+    <li><strong>Banking example:</strong> I can create a custom <code>*appHasPermission="'WIRE_APPROVE'"</code> structural directive to prevent users without approval permission from seeing restricted banking actions.</li>
+    <li><strong>Directive Composition API:</strong> <code>hostDirectives</code> allows reusable behaviours, such as tooltips or role checks, to be composed into components without inheritance.</li>
+  </ul>
+  <details class="supporting-notes" open>
+    <summary>More detail</summary>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Attribute Directive</th>
+            <th>Structural Directive</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Has its own template and styles</td>
+            <td>No separate template; modifies the host element</td>
+            <td>Creates or destroys embedded views from a template</td>
+          </tr>
+          <tr>
+            <td><code>&lt;app-account-card&gt;</code></td>
+            <td><code>[ngClass]</code>, <code>appCurrencyMask</code></td>
+            <td><code>*ngIf</code>, <code>*appHasPermission</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</div>
+</details>
+</article>
 
-            <article class="question child-question" id="q4-4">
-              <div class="q-head">
-                <span class="question-number">Q4.4</span>
-                <div class="q-title-wrap">
-                  <h3 class="q-title">Why are Pure Pipes preferred over calling component methods inside Angular templates?</h3>
-                </div>
-              </div>
-              <details class="practice-answer">
-                <summary>Reveal answer</summary>
-                <div class="answer-callout source-answer">
-                  <p class="interview-answer"><strong>Interview answer:</strong> A method called inside a template expression like <code>{{ formatAccount(acc) }}</code> re-executes on every single change detection cycle, even when its inputs haven’t changed. A Pure Pipe (the default <code>pure: true</code>) caches its result and only re-runs when a primitive input value or object reference changes.</p>
-                  <ul class="key-takeaways">
-                    <li><strong>Impure pipes (<code>pure: false</code>):</strong> Run on every change detection cycle (like the built-in <code>async</code> pipe) and should be avoided for expensive sorting or filtering over large arrays.</li>
-                  </ul>
-                  <details class="supporting-notes">
-                    <summary>More detail</summary>
-                    <pre data-code-label="Code snippet — Pure Account Masking Pipe" class="code-block"><code>@Pipe({
-  name: 'maskAccount',
-  standalone: true,
-  pure: true // Default: memoized per input reference/value
+<article class="question child-question" id="q4-4">
+<div class="q-head">
+<span class="question-number">Q4.4</span>
+<div class="q-title-wrap">
+  <h3 class="q-title">Why are Pure Pipes preferred over calling component methods inside Angular templates?</h3>
+</div>
+</div>
+<details class="practice-answer" open>
+<summary>Reveal answer</summary>
+<div class="answer-callout source-answer">
+  <p class="interview-answer"><strong>Interview answer:</strong> A method called directly from an Angular template can execute on every change-detection cycle, even when its input hasn't changed. A <strong>Pure Pipe</strong> executes only when its primitive input value or object reference changes, avoiding unnecessary calculations.</p>
+  <ul class="key-takeaways">
+    <li><strong>Impure Pipes:</strong> With <code>pure: false</code>, the pipe runs during every change-detection cycle. I avoid them for expensive operations like sorting or filtering large arrays.</li>
+  </ul>
+  <details class="supporting-notes" open>
+    <summary>More detail</summary>
+    <pre data-code-label="Code snippet — Pure Account Masking Pipe" class="code-block"><code>@Pipe({
+name: 'maskAccount',
+standalone: true,
+pure: true // Default: memoized per input reference/value
 })
 export class MaskAccountPipe implements PipeTransform {
-  transform(accountNumber: string): string {
-    return accountNumber ? `•••• ${accountNumber.slice(-4)}` : '';
-  }
+transform(accountNumber: string): string {
+return accountNumber ? `•••• ${accountNumber.slice(-4)}` : '';
+}
 }</code></pre>
-                  </details>
-                </div>
-              </details>
-            </article>
+  </details>
+</div>
+</details>
+</article>
 
-            <article class="question child-question" id="q4-5">
-              <div class="q-head">
-                <span class="question-number">Q4.5</span>
-                <div class="q-title-wrap">
-                  <h3 class="q-title">How does <code>ViewEncapsulation</code> work in Angular (<code>Emulated</code> vs <code>ShadowDom</code> vs <code>None</code>)?</h3>
-                </div>
-              </div>
-              <details class="practice-answer">
-                <summary>Reveal answer</summary>
-                <div class="answer-callout source-answer">
-                  <p class="interview-answer"><strong>Interview answer:</strong> By default, Angular uses <code>ViewEncapsulation.Emulated</code>, which rewrites component CSS selectors and stamps unique attributes like <code>_ngcontent-abc</code> onto DOM elements so styles stay scoped without needing native Shadow DOM. <code>ShadowDom</code> uses the browser’s native Shadow DOM boundary, while <code>None</code> injects styles globally into <code>&lt;head&gt;</code>.</p>
-                  <ul class="key-takeaways">
-                    <li><strong>Trade-off:</strong> <code>Emulated</code> allows global design-system typography and utility classes to cascade in while preventing component styles from leaking out.</li>
-                  </ul>
-                  <details class="supporting-notes">
-                    <summary>More detail</summary>
-                    <ol class="memory-points">
-                      <li><strong>Avoid <code>::ng-deep</code>:</strong> It is deprecated because it breaks encapsulation; prefer CSS custom properties (<code>--card-border-color</code>) exposed on <code>:host</code> to theme child components cleanly.</li>
-                    </ol>
-                  </details>
-                </div>
-              </details>
-            </article>
-          </div>
-        </div>
+<article class="question child-question" id="q4-5">
+<div class="q-head">
+<span class="question-number">Q4.5</span>
+<div class="q-title-wrap">
+  <h3 class="q-title">How does <code>ViewEncapsulation</code> work in Angular (<code>Emulated</code> vs <code>ShadowDom</code> vs <code>None</code>)?</h3>
+</div>
+</div>
+<details class="practice-answer" open>
+<summary>Reveal answer</summary>
+<div class="answer-callout source-answer">
+  <p class="interview-answer"><strong>Interview answer:</strong> Angular provides three view encapsulation modes. <strong>Emulated</strong> is the default and scopes component styles using generated attributes. <strong>ShadowDom</strong> uses the browser's native Shadow DOM to isolate styles. <strong>None</strong> disables encapsulation, so component styles become global.</p>
+  <ul class="key-takeaways">
+    <li><strong>Practical choice:</strong> I generally use <code>Emulated</code> because component styles remain scoped while global design-system styles and utility classes can still cascade into the component.</li>
+  </ul>
+  <details class="supporting-notes" open>
+    <summary>More detail</summary>
+    <ol class="memory-points">
+      <li><strong>Avoid <code>::ng-deep</code>:</strong> It is deprecated. I prefer CSS custom properties, such as <code>--card-border-color</code>, exposed through <code>:host</code> for clean component theming.</li>
+    </ol>
+  </details>
+</div>
+</details>
+</article>
+</div>
+</div>
+
 
         <!-- CLUSTER 5 -->
         <div class="section-heading" id="cluster-forms-http">
