@@ -1,0 +1,2301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <title>Angular Interview Questions — Video Interview Guide</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231f;
+      --muted: #66736d;
+      --paper: #f6f5f1;
+      --surface: #fffefa;
+      --line: #e6e7df;
+      --green: #286b52;
+      --green-dark: #1b4e3c;
+      --green-soft: #e8f1eb;
+      --lime: #c9e57b;
+      --amber-bg: #fdf6e7;
+      --amber-ink: #7a4f08;
+      --amber-line: #edd4a1;
+      --shadow: 0 16px 40px rgba(31, 47, 38, .06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    ::selection {
+      background: var(--lime);
+      color: var(--green-dark);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: var(--green);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .topbar {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 5vw, 72px);
+      background: rgba(255, 254, 250, .92);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 750;
+      letter-spacing: -.03em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--green);
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .top-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: clamp(28px, 5vw, 64px);
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 42px clamp(20px, 5vw, 72px) 90px;
+    }
+
+    .sidebar {
+      align-self: start;
+      position: sticky;
+      top: 28px;
+      padding: 9px 0;
+    }
+
+    .side-label {
+      margin: 0 0 10px 12px;
+      color: #8a948e;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .course-name {
+      margin: 0 0 18px 12px;
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+    }
+
+    .nav-list {
+      display: grid;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-list a {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 10px;
+      color: #53615a;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-list a:hover {
+      background: #eceee8;
+      color: var(--ink);
+    }
+
+    .nav-list a[aria-current="page"] {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-weight: 750;
+    }
+
+    .nav-icon {
+      display: inline-grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border-radius: 7px;
+      background: rgba(36, 90, 67, .08);
+      font-size: 11px;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .sidebar-rule {
+      height: 1px;
+      margin: 20px 12px;
+      background: var(--line);
+    }
+
+    .side-foot {
+      margin: 0 12px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    main {
+      min-width: 0;
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-items: center;
+      margin: 0 0 20px;
+      color: #8a948e;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .breadcrumbs a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 52px);
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--green-dark) 0%, #143b2d 100%);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .hero:after {
+      position: absolute;
+      right: -70px;
+      top: -130px;
+      width: 350px;
+      height: 350px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 36px rgba(255, 255, 255, .035), 0 0 0 72px rgba(255, 255, 255, .025);
+      content: "";
+    }
+
+    .eyebrow {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow:before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime);
+      content: "";
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 740px;
+      margin: 0;
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.08;
+      letter-spacing: -.05em;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 17px 0 0;
+      color: rgba(255, 255, 255, .82);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 26px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 999px;
+      color: rgba(255, 255, 255, .94);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .version-note {
+      margin: 20px 0;
+      padding: 13px 16px;
+      border-left: 3px solid var(--green);
+      border-radius: 0 9px 9px 0;
+      background: #f2f6f1;
+      color: #46574e;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .start-here {
+      margin: 26px 0 12px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: 0 6px 20px rgba(31, 47, 38, .03);
+    }
+
+    .start-here-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .start-here h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -.03em;
+    }
+
+    .start-here p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .cluster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .cluster-card {
+      padding: 14px 16px;
+      border: 1px solid #ebede6;
+      border-radius: 12px;
+      background: #fafaf6;
+    }
+
+    .cluster-card h3 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green-dark);
+      letter-spacing: -.01em;
+    }
+
+    .cluster-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cluster-links a {
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .cluster-links a:hover {
+      background: var(--green-soft);
+      border-color: #b9cfbf;
+      color: var(--green-dark);
+    }
+
+    .section-heading {
+      margin: 42px 0 16px;
+      padding-top: 4px;
+    }
+
+    .section-kicker {
+      color: #87938b;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      margin: 4px 0 0;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -.04em;
+    }
+
+    .section-heading p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Question Groups (Parent-Child Similarity Clusters) */
+    .question-group {
+      margin: 22px 0 28px;
+      padding: 18px;
+      border: 1px solid #dfe4da;
+      border-radius: 18px;
+      background: #faf9f5;
+    }
+
+    .group-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .group-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .group-note {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .question {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      padding: 18px 20px;
+      box-shadow: 0 5px 18px rgba(31, 47, 38, .025);
+      scroll-margin-top: 24px;
+    }
+
+    .parent-question {
+      border-color: #cbd8ce;
+      box-shadow: 0 8px 24px rgba(31, 47, 38, .045);
+    }
+
+    .child-questions {
+      margin: 14px 0 0 18px;
+      padding-left: 16px;
+      border-left: 2px solid #cfe0d4;
+      display: grid;
+      gap: 12px;
+    }
+
+    .child-question {
+      background: #fffefb;
+    }
+
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .question-number {
+      display: grid;
+      flex: 0 0 auto;
+      min-width: 34px;
+      height: 30px;
+      padding: 0 8px;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .child-question .question-number {
+      background: #f0f2ec;
+      color: #4b5a52;
+      font-size: 11px;
+    }
+
+    .q-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .q-title {
+      margin: 2px 0 0;
+      font-size: 16px;
+      font-weight: 740;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .child-question .q-title {
+      font-size: 15px;
+    }
+
+    .legacy-badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border: 1px solid var(--amber-line);
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      font-size: 11px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    details.practice-answer {
+      margin-top: 12px;
+    }
+
+    details.practice-answer > summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid #d5dfd8;
+      border-radius: 8px;
+      background: #f5f8f5;
+      color: var(--green-dark);
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    details.practice-answer > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.practice-answer > summary:after {
+      content: " +";
+      font-weight: 900;
+    }
+
+    details.practice-answer[open] > summary:after {
+      content: " −";
+    }
+
+    .answer-callout.source-answer {
+      margin-top: 12px;
+      padding: 15px 17px;
+      border: 1px solid #e4ebe5;
+      border-radius: 12px;
+      background: #fbfcf9;
+      color: #36453d;
+      font-size: 14px;
+    }
+
+    .interview-answer {
+      margin: 0 0 12px;
+      padding: 11px 14px;
+      border-left: 3px solid var(--green);
+      border-radius: 0 8px 8px 0;
+      background: var(--green-soft);
+      color: var(--ink);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .interview-answer strong {
+      color: var(--green-dark);
+    }
+
+    .key-takeaways {
+      margin: 10px 0 12px;
+      padding-left: 20px;
+    }
+
+    .key-takeaways li {
+      margin: 4px 0;
+    }
+
+    details.supporting-notes {
+      margin-top: 10px;
+      border-top: 1px dashed #dce3dc;
+      padding-top: 10px;
+    }
+
+    details.supporting-notes > summary {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    details.supporting-notes > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.supporting-notes > summary:after {
+      content: " ▸";
+    }
+
+    details.supporting-notes[open] > summary:after {
+      content: " ▾";
+    }
+
+    .memory-points {
+      margin: 10px 0 12px;
+      padding-left: 20px;
+    }
+
+    .memory-points li {
+      margin: 5px 0;
+    }
+
+    .code-block {
+      overflow-x: auto;
+      margin: 12px 0 14px;
+      padding: 14px 16px;
+      border: 1px solid #273a31;
+      border-radius: 11px;
+      background: #17231f;
+      color: #e7f2e9;
+      font: 12px/1.65 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      tab-size: 2;
+    }
+
+    pre[data-code-label]::before {
+      display: block;
+      margin: 0 0 8px;
+      color: #9cae9f;
+      font: 800 9px/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      content: attr(data-code-label);
+    }
+
+    .code-block mark {
+      background: rgba(201, 229, 123, .22);
+      color: #e4f7a6;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    code:not(pre code) {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #eef2ea;
+      color: #214935;
+      font: .9em ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      font-size: 13px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 10px 13px;
+      border-bottom: 1px solid #eceee8;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f4f6f1;
+      color: #36493e;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 42px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: #87928b;
+      font-size: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-top: 22px;
+      }
+      .sidebar {
+        position: static;
+        padding: 0;
+      }
+      .side-label, .course-name, .sidebar-rule, .side-foot {
+        display: none;
+      }
+      .nav-list {
+        display: flex;
+        gap: 7px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .nav-list a {
+        white-space: nowrap;
+      }
+      .top-note {
+        display: none;
+      }
+      .cluster-grid {
+        grid-template-columns: 1fr;
+      }
+      .child-questions {
+        margin-left: 8px;
+        padding-left: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><a class="brand" href="index.html">
+      <span class="brand-mark">IP</span><span>Interview Prep</span></a>
+      <span class="top-note">Senior Angular · Video Interview Track</span>
+    </header>
+
+    <div class="layout" id="top">
+      <aside class="sidebar">
+        <p class="side-label">Interview Track</p>
+        <p class="course-name">Angular Architecture &amp; Runtime</p>
+        <p class="side-label">Priority Clusters</p>
+        <nav aria-label="Interview study sections">
+          <ul class="nav-list">
+            <li><a href="#start-here" aria-current="page"><span class="nav-icon">00</span>Start Here</a></li>
+            <li><a href="#cluster-architecture"><span class="nav-icon">01</span>Architecture &amp; DI</a></li>
+            <li><a href="#cluster-reactivity"><span class="nav-icon">02</span>Change Detection &amp; Signals</a></li>
+            <li><a href="#cluster-rxjs"><span class="nav-icon">03</span>RxJS &amp; Async Streams</a></li>
+            <li><a href="#cluster-components"><span class="nav-icon">04</span>Components &amp; Lifecycle</a></li>
+            <li><a href="#cluster-forms-http"><span class="nav-icon">05</span>Forms, HTTP &amp; Security</a></li>
+            <li><a href="#cluster-routing-perf"><span class="nav-icon">06</span>Routing, Build &amp; Scale</a></li>
+          </ul>
+        </nav>
+        <div class="sidebar-rule"></div>
+        <p class="side-foot">Ordered by interview frequency. Practice speaking the highlighted <strong>Interview answer</strong> aloud before opening <strong>More detail</strong>.</p>
+      </aside>
+
+      <main>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="#top">Interview Prep</a><span>/</span><span>Angular (Priority Clustered)</span>
+        </nav>
+
+        <header class="hero">
+          <div class="eyebrow">Frontend &amp; Full-Stack · Video Interview Prep</div>
+          <h1>Angular Interview Questions</h1>
+          <p class="hero-copy">High-priority Angular concepts grouped by conceptual similarity and ordered by interview impact—framed around production banking and enterprise web applications.</p>
+          <div class="hero-meta">
+            <span class="pill">42 questions</span>
+            <span class="pill">6 similarity clusters</span>
+            <span class="pill">Spoken video-ready answers</span>
+            <span class="pill">Banking &amp; enterprise examples</span>
+          </div>
+        </header>
+
+        <div class="version-note">
+          <strong>Version note:</strong> Modern Angular (v17–v21+) defaults to standalone components, Signals, built-in control flow (<code>@if</code>, <code>@for</code>), and zoneless/OnPush reactivity. Where legacy <code>NgModule</code> or RxJS-only patterns still appear in enterprise banking codebases, both approaches are noted so you can answer confidently for either stack.
+        </div>
+
+        <section class="start-here" id="start-here">
+          <div class="start-here-head">
+            <div>
+              <h2>Start here — High-frequency video interview clusters</h2>
+              <p>Review the top 10–15 minute warm-up path before jumping into deep follow-ups.</p>
+            </div>
+          </div>
+          <div class="cluster-grid">
+            <div class="cluster-card">
+              <h3>1. Core Architecture &amp; Dependency Injection</h3>
+              <div class="cluster-links">
+                <a href="#q1">Q1. Standalone vs NgModule</a>
+                <a href="#q1-2">Q1.2 DI Hierarchy &amp; Modifiers</a>
+                <a href="#q1-4">Q1.4 Services &amp; Singletons</a>
+              </div>
+            </div>
+            <div class="cluster-card">
+              <h3>2. Change Detection, OnPush &amp; Signals</h3>
+              <div class="cluster-links">
+                <a href="#q2">Q2. Default vs OnPush</a>
+                <a href="#q2-2">Q2.2 Signals vs RxJS</a>
+                <a href="#q2-4">Q2.4 Zoneless Angular</a>
+              </div>
+            </div>
+            <div class="cluster-card">
+              <h3>3. RxJS Flattening &amp; Memory Safety</h3>
+              <div class="cluster-links">
+                <a href="#q3">Q3. switchMap vs mergeMap vs concatMap</a>
+                <a href="#q3-2">Q3.2 Subject Variants</a>
+                <a href="#q3-4">Q3.4 Preventing Memory Leaks</a>
+              </div>
+            </div>
+            <div class="cluster-card">
+              <h3>4. HTTP Interceptors, Forms &amp; Performance</h3>
+              <div class="cluster-links">
+                <a href="#q5">Q5. Reactive vs Template Forms</a>
+                <a href="#q5-2">Q5.2 Functional Interceptors</a>
+                <a href="#q6">Q6. Lazy Loading &amp; Bundle Scale</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLUSTER 1 -->
+        <div class="section-heading" id="cluster-architecture">
+          <span class="section-kicker">Priority 01 · Core Runtime &amp; Wiring</span>
+          <h2>Architecture, Standalone Components &amp; Dependency Injection</h2>
+          <p>How Angular boots, scopes dependencies, and structures large multi-team applications.</p>
+        </div>
+
+        <div class="question-group">
+          <div class="group-header">
+            <span class="group-badge">Cluster 1 · Architecture &amp; DI · 5 Questions</span>
+            <span class="group-note">Start with Q1, then drill into DI resolution and service scoping.</span>
+          </div>
+
+          <article class="question parent-question" id="q1">
+  <div class="q-head">
+    <span class="question-number">Q1</span>
+    <div class="q-title-wrap">
+      <h3 class="q-title">How does a modern Angular application bootstrap, and how do Standalone Components improve on NgModules?</h3>
+    </div>
+  </div>
+  <details class="practice-answer" open>
+    <summary>Reveal answer</summary>
+    <div class="answer-callout source-answer">
+      <p class="interview-answer">A modern Angular application starts with a root <strong>Standalone Component</strong> using <code>bootstrapApplication()</code>, without requiring a root <code>AppModule</code>. Standalone components make dependencies explicit, simplify lazy loading, and reduce module-related boilerplate.</p>
+      <ul class="key-takeaways">
+        <li><strong>Explicit dependencies:</strong> Each component imports only the components, directives, and pipes it needs. This makes dependencies easier to manage.</li>
+        <li><strong>Lazy loading:</strong> We can load individual components using <code>loadComponent</code> or feature routes using <code>loadChildren</code>, without creating feature modules.</li>
+        <li><strong>Enterprise migration:</strong> Standalone components can coexist with existing <code>NgModule</code>-based libraries, so we can migrate applications incrementally.</li>
+      </ul>
+      <details class="supporting-notes" open>
+        <summary>More detail</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Standalone Components</th>
+                <th>NgModule Architecture</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Uses <code>bootstrapApplication()</code></td>
+                <td>Uses <code>bootstrapModule(AppModule)</code></td>
+              </tr>
+              <tr>
+                <td>Dependencies declared in component-level <code>imports</code></td>
+                <td>Dependencies declared through <code>@NgModule</code></td>
+              </tr>
+              <tr>
+                <td>Supports individual component lazy loading with <code>loadComponent</code></td>
+                <td>Traditionally uses feature modules for lazy loading</td>
+              </tr>
+              <tr>
+                <td>Supports more granular dependency management and tree-shaking</td>
+                <td>Dependencies are organized through module boundaries</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <pre data-code-label="Code snippet — Modern Bootstrap (main.ts)" class="code-block"><code class="language-java">import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { AppComponent } from './app/app.component';
+import { routes } from './app/app.routes';
+import { authInterceptor } from './app/core/auth.interceptor';
+
+<mark>bootstrapApplication(AppComponent, {</mark>
+  providers: [
+    provideRouter(routes),
+    provideHttpClient(withInterceptors([authInterceptor]))
+  ]
+<mark>});</mark></code></pre>
+      </details>
+    </div>
+  </details>
+</article>
+
+          <div class="child-questions">
+            <article class="question child-question" id="q1-2">
+    <div class="q-head">
+      <span class="question-number">Q1.2</span>
+      <div class="q-title-wrap">
+        <h3 class="q-title">How does Angular’s hierarchical Dependency Injection (DI) resolve a token, and when do you use <code>@Optional()</code>, <code>@Self()</code>, <code>@SkipSelf()</code>, and <code>@Host()</code>?</h3>
+      </div>
+    </div>
+    <details class="practice-answer" open>
+      <summary>Reveal answer</summary>
+      <div class="answer-callout source-answer">
+        <p class="interview-answer">Angular uses <strong>hierarchical Dependency Injection</strong> to resolve dependencies. It first checks the current element injector, then moves up the component hierarchy, and finally checks the EnvironmentInjector hierarchy. If no provider is found, Angular throws a <code>NullInjectorError</code>, unless we use <code>@Optional()</code>.</p>
+        <ul class="key-takeaways">
+          <li><strong>@Optional():</strong> Returns <code>null</code> when the dependency isn't available. I use this for optional services like analytics or audit logging.</li>
+          <li><strong>@Self() and @SkipSelf():</strong> <code>@Self()</code> searches only the current injector. <code>@SkipSelf()</code> skips the current injector and starts searching from the parent.</li>
+          <li><strong>@Host():</strong> Limits dependency lookup to the host component boundary. It's useful when building custom form controls or directives.</li>
+        </ul>
+        <details class="supporting-notes" open>
+          <summary>More detail</summary>
+          <pre data-code-label="Code snippet — @Optional()" class="code-block">
+  <code class="language-java">
+import { Component, inject } from '@angular/core';
+import { AuditLoggerService } from './audit-logger.service';
+
+@Component({
+  selector: 'app-wire-transfer',
+  template: `...`
+})
+export class WireTransferComponent {
+
+  <span class="code-comment">// Returns null if the service is not provided</span>
+  <mark>private readonly audit = inject(AuditLoggerService, {
+    optional: true
+  });</mark>
+}
+  </code>
+</pre>
+<pre data-code-label="Code snippet — @Self()" class="code-block">
+  <code class="language-java">
+import { Component, inject } from '@angular/core';
+import { TransactionService } from './transaction.service';
+
+@Component({
+  selector: 'app-transaction',
+  template: `...`,
+  providers: [TransactionService]
+})
+export class TransactionComponent {
+
+  <span class="code-comment">// Searches only in the current component's injector</span>
+  <mark>private readonly transactionService = inject(TransactionService, {
+    self: true
+  });</mark>
+}
+  </code>
+</pre>
+<pre data-code-label="Code snippet — @SkipSelf()" class="code-block">
+  <code class="language-java">
+import { Component, inject } from '@angular/core';
+import { TransactionService } from './transaction.service';
+
+@Component({
+  selector: 'app-transaction-summary',
+  template: `...`,
+  providers: [TransactionService]
+})
+export class TransactionSummaryComponent {
+
+  <span class="code-comment">// Skips the current injector and searches from the parent</span>
+  <mark>private readonly transactionService = inject(TransactionService, {
+    skipSelf: true
+  });</mark>
+}
+  </code>
+</pre>
+<pre data-code-label="Code snippet — @Host()" class="code-block">
+  <code class="language-java">
+import { Directive, inject } from '@angular/core';
+import { FormGroupDirective } from '@angular/forms';
+
+@Directive({
+  selector: '[appBankingForm]'
+})
+export class BankingFormDirective {
+
+  <span class="code-comment">// Stops searching at the host component boundary</span>
+  <mark>private readonly form = inject(FormGroupDirective, {
+    host: true
+  });</mark>
+}
+  </code>
+</pre>
+        </details>
+      </div>
+    </details>
+  </article>
+
+            <article class="question child-question" id="q1-3">
+              <div class="q-head">
+                <span class="question-number">Q1.3</span>
+                <div class="q-title-wrap">
+                  <h3 class="q-title">What is the difference between <code>providedIn: 'root'</code>, component-level <code>providers</code>, and <code>viewProviders</code>?</h3>
+                </div>
+              </div>
+              <details class="practice-answer">
+                <summary>Reveal answer</summary>
+                <div class="answer-callout source-answer">
+                  <p class="interview-answer"><strong>Interview answer:</strong> <code>providedIn: 'root'</code> registers a tree-shakeable application-wide singleton in the root EnvironmentInjector. Component-level <code>providers</code> create a fresh instance per component instance that is visible to both template children and projected content, whereas <code>viewProviders</code> hides the service from projected <code>&lt;ng-content&gt;</code> children.</p>
+                  <ul class="key-takeaways">
+                    <li>Use <code>providedIn: 'root'</code> for stateless API clients, auth state, and shared caches so unused services are dropped during build.</li>
+                    <li>Use component-level <code>providers</code> for stateful UI workflows—such as a multi-step loan wizard—where each open tab or modal needs isolated state.</li>
+                  </ul>
+                  <details class="supporting-notes">
+                    <summary>More detail</summary>
+                    <ol class="memory-points">
+                      <li><strong>Tree-shaking advantage:</strong> Services listed directly in a module’s <code>providers: []</code> array are always bundled even if never injected; <code>providedIn: 'root'</code> lets the compiler strip unused services.</li>
+                      <li><strong>Projected content boundary:</strong> If a parent wraps <code>&lt;ng-content&gt;</code> and wants internal helper state invisible to projected child components, register it in <code>viewProviders</code>.</li>
+                    </ol>
+                  </details>
+                </div>
+              </details>
+            </article>
+
+            <article class="question child-question" id="q1-4">
+              <div class="q-head">
+                <span class="question-number">Q1.4</span>
+                <div class="q-title-wrap">
+                  <h3 class="q-title">When do you use <code>InjectionToken</code>, <code>useFactory</code>, and <code>multi: true</code> in Angular DI?</h3>
+                </div>
+              </div>
+              <details class="practice-answer">
+                <summary>Reveal answer</summary>
+                <div class="answer-callout source-answer">
+                  <p class="interview-answer"><strong>Interview answer:</strong> TypeScript interfaces disappear at runtime, so Angular cannot use them as DI keys; instead, you create an <code>InjectionToken</code> for non-class dependencies like environment configs or feature flags. <code>useFactory</code> computes a dependency dynamically at runtime, and <code>multi: true</code> lets multiple providers contribute to an array under a single token.</p>
+                  <ul class="key-takeaways">
+                    <li><strong>Production use case:</strong> Injecting banking API base URLs, tenant IDs, or custom HTTP interceptors (<code>HTTP_INTERCEPTORS</code>).</li>
+                  </ul>
+                  <details class="supporting-notes">
+                    <summary>More detail</summary>
+                    <pre data-code-label="Code snippet — InjectionToken &amp; useFactory" class="code-block"><code>import { InjectionToken } from '@angular/core';
+
+export interface BankingEnvConfig {
+  apiBaseUrl: string;
+  sessionTimeoutMs: number;
+}
+
+<mark>export const BANKING_CONFIG = new InjectionToken&lt;BankingEnvConfig&gt;('BANKING_CONFIG');</mark>
+
+// In providers array:
+{
+  provide: BANKING_CONFIG,
+  <mark>useFactory: () =&gt; ({</mark>
+    apiBaseUrl: window.location.hostname.includes('prod') ? 'https://api.bank.com' : 'https://uat-api.bank.com',
+    sessionTimeoutMs: 300_000
+  })
+}</code></pre>
+                  </details>
+                </div>
+              </details>
+            </article>
+
+            <article class="question child-question" id="q1-5">
+              <div class="q-head">
+                <span class="question-number">Q1.5</span>
+                <div class="q-title-wrap">
+                  <h3 class="q-title">How does Angular’s Ivy compiler differ from the legacy View Engine, and why does AOT compilation matter in production? <span class="legacy-badge">View Engine: Legacy (pre-v9)</span></h3>
+                </div>
+              </div>
+              <details class="practice-answer">
+                <summary>Reveal answer</summary>
+                <div class="answer-callout source-answer">
+                  <p class="interview-answer"><strong>Interview answer:</strong> Ivy compiles every component into self-contained, incremental DOM instructions rather than external factory files, which unlocks fine-grained tree-shaking and faster rebuilds. Pairing Ivy with Ahead-of-Time (AOT) compilation compiles templates during the CI build so the browser downloads executable JavaScript without shipping the Angular template compiler.</p>
+                  <ul class="key-takeaways">
+                    <li><strong>Security &amp; speed:</strong> AOT catches template type errors at build time and eliminates runtime template evaluation, reducing XSS surface area in financial apps.</li>
+                    <li><strong>Locality principle:</strong> Ivy recompiles only the component you changed because metadata lives directly on the class.</li>
+                  </ul>
+                  <details class="supporting-notes">
+                    <summary>More detail</summary>
+                    <div class="table-wrap">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Ahead-of-Time (AOT)</th>
+                            <th>Just-in-Time (JIT)</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Compiles HTML templates during <code>ng build</code></td>
+                            <td>Compiles templates inside the user's browser at runtime</td>
+                          </tr>
+                          <tr>
+                            <td>Smaller payload (excludes <code>@angular/compiler</code>)</td>
+                            <td>Larger payload because the compiler ships to the browser</td>
+                          </tr>
+                          <tr>
+                            <td>Catches template binding/type bugs before deployment</td>
+                            <td>Template errors surface only when a user opens that view</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </details>
+                </div>
+              </details>
+            </article>
+
+<article class="question child-question" id="js-var-let-const">
+  <div class="q-head">
+    <span class="question-number">Q1.6</span>
+    <div class="q-title-wrap">
+      <h3 class="q-title">What is the difference between var, let, and const in JavaScript? Explain their scope, hoisting, redeclaration, and reassignment rules. When would you use each one?</h3>
+    </div>
+  </div>
+  <details class="practice-answer" open>
+    <summary>Reveal answer</summary>
+    <div class="answer-callout source-answer">
+      <p class="interview-answer"><strong>Interview answer:</strong> JavaScript provides three ways to declare variables: <strong>var, let, and const</strong>. The main differences are their scope, hoisting behaviour, and whether we can redeclare or reassign them. In modern JavaScript, I prefer <strong>const by default</strong>, use <strong>let</strong> when reassignment is required, and avoid <strong>var</strong> because of its function-scoping behaviour.</p>
+      <ul class="key-takeaways">
+        <li><strong>var:</strong> Function-scoped, can be redeclared and reassigned. It is hoisted and initialized with <code>undefined</code>.</li>
+        <li><strong>let:</strong> Block-scoped, can be reassigned but cannot be redeclared in the same scope. It is hoisted but remains in the Temporal Dead Zone (TDZ) until initialization.</li>
+        <li><strong>const:</strong> Block-scoped, cannot be redeclared or reassigned. It must be initialized during declaration. For objects and arrays, their contents can still be modified.</li>
+      </ul>
+      <details class="supporting-notes" open>
+        <summary>More detail</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>var</th>
+                <th>let</th>
+                <th>const</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Function scope</td>
+                <td>Block scope</td>
+                <td>Block scope</td>
+              </tr>
+              <tr>
+                <td>Can redeclare</td>
+                <td>Cannot redeclare in same scope</td>
+                <td>Cannot redeclare in same scope</td>
+              </tr>
+              <tr>
+                <td>Can reassign</td>
+                <td>Can reassign</td>
+                <td>Cannot reassign</td>
+              </tr>
+              <tr>
+                <td>Hoisted and initialized with <code>undefined</code></td>
+                <td>Hoisted, but in TDZ before initialization</td>
+                <td>Hoisted, but in TDZ before initialization</td>
+              </tr>
+              <tr>
+                <td>Initialization optional</td>
+                <td>Initialization optional</td>
+                <td>Initialization mandatory</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p><strong>Important senior-level interview point:</strong> <code>const</code> does not make an object immutable. It prevents reassignment of the variable reference, not modification of the object's properties.</p>
+
+        <pre data-code-label="Code snippet — var, let and const" class="code-block"><code class="language-javascript"><span class="code-comment">// var: Function-scoped and can be redeclared</span>
+<mark>var accountBalance = 1000;
+var accountBalance = 2000;</mark>
+
+<span class="code-comment">// let: Block-scoped and can be reassigned</span>
+<mark>let transactionAmount = 500;
+transactionAmount = 1000;</mark>
+
+<span class="code-comment">// const: Cannot be reassigned</span>
+<mark>const accountNumber = 12345;</mark>
+
+<span class="code-comment">// const object properties can still be modified</span>
+const account = { balance: 1000 };
+<mark>account.balance = 2000;</mark>
+
+// This would throw a TypeError:
+// account = { balance: 3000 };
+</code></pre>
+
+        <p><strong>Memory leak clarification:</strong> None of these three keywords directly causes a memory leak. A memory leak occurs when an application unintentionally retains references to objects that are no longer needed, preventing garbage collection.</p>
+
+        <pre data-code-label="Example — Unintentionally retained reference" class="code-block"><code class="language-javascript"><span class="code-comment">// A global reference keeps this array reachable</span>
+var cachedData = new Array(1000000);
+
+// If no longer needed, release the reference:
+<mark>cachedData = null;</mark>
+</code></pre>
+
+        <p><strong>Which one should we use?</strong></p>
+        <ul>
+          <li><strong>const:</strong> Recommended by default when reassignment is not required.</li>
+          <li><strong>let:</strong> Use when the variable needs to be reassigned.</li>
+          <li><strong>var:</strong> Avoid in modern JavaScript because function scoping and hoisting can lead to unexpected behaviour.</li>
+        </ul>
+
+        <p><strong>Additional point:</strong> If we need to prevent object modifications, we can use <code>Object.freeze()</code>. It provides shallow immutability; nested objects need separate handling.</p>
+      </details>
+    </div>
+  </details>
+</article>
+
+          </div>
+        </div>
+
+        <!-- CLUSTER 2 -->
+        <div class="section-heading" id="cluster-reactivity">
+          <span class="section-kicker">Priority 02 · Rendering &amp; Reactivity</span>
+          <h2>Change Detection, OnPush, Signals &amp; Zoneless Architecture</h2>
+          <p>The #1 senior Angular interview topic: how Angular knows what changed and avoids wasted DOM checks.</p>
+        </div>
+
+        <div class="question-group">
+          <div class="group-header">
+            <span class="group-badge">Cluster 2 · Reactivity &amp; Rendering · 5 Questions</span>
+            <span class="group-note">Master Default vs OnPush first, then explain how Signals enable zoneless Angular.</span>
+          </div>
+
+          <article class="question parent-question" id="q2">
+            <div class="q-head">
+              <span class="question-number">Q2</span>
+              <div class="q-title-wrap">
+                <h3 class="q-title">How does Angular Change Detection work by default compared to <code>ChangeDetectionStrategy.OnPush</code>?</h3>
+              </div>
+            </div>
+            <details class="practice-answer" open>
+              <summary>Reveal answer</summary>
+              <div class="answer-callout source-answer">
+                <p class="interview-answer"><strong>Interview answer:</strong> Under the Default strategy, Zone.js patches async browser APIs and triggers a top-down check across the entire component tree whenever any event, timer, or HTTP call finishes. With <code>OnPush</code>, Angular skips a component subtree unless an <code>@Input()</code> reference changes, an event fires inside that component, an <code>async</code> pipe emits, or a Signal read in the template updates.</p>
+                <ul class="key-takeaways">
+                  <li><strong>Immutability requirement:</strong> Mutating an array in place (<code>this.transactions.push(tx)</code>) will not trigger <code>OnPush</code>; you must pass a new reference (<code>[...this.transactions, tx]</code>).</li>
+                  <li><strong>Scale impact:</strong> On a live trading or account-ledger screen with hundreds of rows, <code>OnPush</code> cuts per-event CPU work by orders of magnitude.</li>
+                </ul>
+                <details class="supporting-notes">
+                  <summary>More detail</summary>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Default Strategy</th>
+                          <th>OnPush Strategy</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Checks every component from root to leaves on every Zone.js tick</td>
+                          <td>Checks subtree only when dirty triggers fire</td>
+                        </tr>
+                        <tr>
+                          <td>Works with mutable object/array mutations</td>
+                          <td>Requires immutable reference updates, <code>async</code> pipe, or Signals</td>
+                        </tr>
+                        <tr>
+                          <td>Degrades on large dashboards with frequent timers or WebSockets</td>
+                          <td>Predictable, high-throughput rendering for enterprise UIs</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <pre data-code-label="Code snippet — OnPush Ledger Row Component" class="code-block"><code>@Component({
+  selector: 'app-transaction-row',
+  standalone: true,
+  <mark>changeDetection: ChangeDetectionStrategy.OnPush,</mark>
+  template: `&lt;div&gt;{{ transaction.merchant }} — {{ transaction.amount | currency }}&lt;/div&gt;`
+})
+export class TransactionRowComponent {
+  @Input({ required: true }) transaction!: Transaction;
+}</code></pre>
+                </details>
+              </div>
+            </details>
+          </article>
+
+          <div class="child-questions">
+            <article class="question child-question" id="q2-2">
+              <div class="q-head">
+                <span class="question-number">Q2.2</span>
+                <div class="q-title-wrap">
+                  <h3 class="q-title">What are Angular Signals (<code>signal</code>, <code>computed</code>, <code>effect</code>), and how do they compare to RxJS Observables?</h3>
+                </div>
+              </div>
+              <details class="practice-answer">
+                <summary>Reveal answer</summary>
+                <div class="answer-callout source-answer">
+                  <p class="interview-answer"><strong>Interview answer:</strong> Signals are synchronous reactive primitives that always hold a current value and automatically track which templates or computed values read them. While RxJS excels at asynchronous event streams, race conditions, and time-based operators like <code>debounceTime</code>, Signals simplify synchronous UI state and enable fine-grained view updates without Zone.js.</p>
+                  <ul class="key-takeaways">
+                    <li><code>signal()</code> stores writable state updated via <code>.set()</code> or <code>.update()</code>.</li>
+                    <li><code>computed()</code> derives memoized, lazy state that recalculates only when its upstream signals change.</li>
+                    <li><code>effect()</code> runs side effects (such as syncing state to <code>localStorage</code> or logging) when tracked signals change—avoid mutating state inside effects.</li>
+                  </ul>
+                  <details class="supporting-notes">
+                    <summary>More detail</summary>
+                    <div class="table-wrap">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Angular Signals</th>
+                            <th>RxJS Observables</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Synchronous; always has an immediate value via <code>count()</code></td>
+                            <td>Asynchronous/synchronous stream of values over time</td>
+                          </tr>
+                          <tr>
+                            <td>Automatic dependency tracking; no manual subscription cleanup</td>
+                            <td>Requires <code>async</code> pipe or <code>takeUntilDestroyed()</code> to avoid leaks</td>
+                          </tr>
+                          <tr>
+                            <td>Ideal for component state, derived totals, and template bindings</td>
+                            <td>Ideal for HTTP requests, WebSockets, debounced search, and multi-stream orchestration</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <pre data-code-label="Code snippet — Signal + Computed Balance Summary" class="code-block"><code>export class PortfolioSummaryComponent {
+  cashBalance = signal(25_000);
+  investedAmount = signal(75_000);
+
+  <mark>totalNetWorth = computed(() =&gt; this.cashBalance() + this.investedAmount());</mark>
+
+  deposit(amount: number) {
+    <mark>this.cashBalance.update(current =&gt; current + amount);</mark>
+  }
+}</code></pre>
+                  </details>
+                </div>
+              </details>
+            </article>
+
+            <article class="question child-question" id="q2-3">
+              <div class="q-head">
+                <span class="question-number">Q2.3</span>
+                <div class="q-title-wrap">
+                  <h3 class="q-title">When would you manually invoke <code>ChangeDetectorRef</code> methods (<code>markForCheck()</code> vs <code>detectChanges()</code> vs <code>detach()</code>)?</h3>
+                </div>
+              </div>
+              <details class="practice-answer">
+                <summary>Reveal answer</summary>
+                <div class="answer-callout source-answer">
+                  <p class="interview-answer"><strong>Interview answer:</strong> You reach for <code>ChangeDetectorRef</code> when integrating third-party non-Angular callbacks or WebSocket streams inside an <code>OnPush</code> component that isn’t using Signals or the <code>async</code> pipe. <code>markForCheck()</code> flags the component path as dirty for the next scheduled cycle, whereas <code>detectChanges()</code> runs change detection immediately and synchronously on that component and its children.</p>
+                  <ul class="key-takeaways">
+                    <li><code>markForCheck()</code> is safe and batches with Angular’s normal render cycle.</li>
+                    <li><code>detectChanges()</code> is used when you need synchronous DOM measurement right after updating state, or inside a detached subtree.</li>
+                    <li><code>detach()</code> removes a high-frequency widget (like a ticking FX rate ticker) from global checks so you control updates explicitly.</li>
+                  </ul>
+                  <details class="supporting-notes">
+                    <summary>More detail</summary>
+                    <ol class="memory-points">
+                      <li><strong>Avoid calling <code>detectChanges()</code> inside lifecycle hooks</strong> like <code>ngOnChanges</code> if it alters parent bindings, as it can trigger <code>ExpressionChangedAfterItHasBeenCheckedError</code> in dev mode.</li>
+                      <li><strong>Modern alternative:</strong> Converting external callbacks with <code>toSignal()</code> eliminates most manual <code>markForCheck()</code> calls.</li>
+                    </ol>
+                  </details>
+                </div>
+              </details>
+            </article>
+
+            <article class="question child-question" id="q2-4">
+              <div class="q-head">
+                <span class="question-number">Q2.4</span>
+                <div class="q-title-wrap">
+                  <h3 class="q-title">What is Zoneless Angular (<code>provideExperimentalZonelessChangeDetection</code> / <code>provideZonelessChangeDetection</code>), and what benefits does removing Zone.js provide?</h3>
+                </div>
+              </div>
+              <details class="practice-answer">
+                <summary>Reveal answer</summary>
+                <div class="answer-callout source-answer">
+                  <p class="interview-answer"><strong>Interview answer:</strong> Zoneless Angular removes <code>zone.js</code> monkey-patching so Angular only schedules rendering when explicitly notified by Signals, <code>async</code> pipes, event listeners, or <code>markForCheck()</code>. Removing Zone.js shrinks the initial bundle, improves Core Web Vitals, produces cleaner stack traces, and avoids unnecessary global checks triggered by unrelated timers or analytics scripts.</p>
+                  <ul class="key-takeaways">
+                    <li><strong>Native async/await support:</strong> Zone.js previously had to downlevel native <code>async/await</code> to Promises to intercept them; zoneless apps run native ES async code directly.</li>
+                    <li><strong>Readiness rule:</strong> Any app already compatible with <code>OnPush</code> + Signals or <code>async</code> pipes can migrate to zoneless cleanly.</li>
+                  </ul>
+                  <details class="supporting-notes">
+                    <summary>More detail</summary>
+                    <pre data-code-label="Code snippet — Enabling Zoneless Change Detection" class="code-block"><code>bootstrapApplication(AppComponent, {
+  providers: [
+    <mark>provideZonelessChangeDetection(),</mark>
+    provideRouter(routes)
+  ]
+});</code></pre>
+                  </details>
+                </div>
+              </details>
+            </article>
+
+            <article class="question child-question" id="q2-5">
+              <div class="q-head">
+                <span class="question-number">Q2.5</span>
+                <div class="q-title-wrap">
+                  <h3 class="q-title">How does Angular’s built-in control flow (<code>@if</code>, <code>@for</code>, <code>@switch</code>) and <code>@defer</code> improve over structural directives (<code>*ngIf</code>, <code>*ngFor</code>)? <span class="legacy-badge">*ngIf / *ngFor: Legacy syntax</span></h3>
+                </div>
+              </div>
+              <details class="practice-answer">
+                <summary>Reveal answer</summary>
+                <div class="answer-callout source-answer">
+                  <p class="interview-answer"><strong>Interview answer:</strong> Built-in control flow uses ergonomic block syntax without needing to import <code>CommonModule</code>, enforces a mandatory <code>track</code> expression in <code>@for</code> to prevent accidental full-DOM re-renders, and runs significantly faster at runtime. Meanwhile, <code>@defer</code> lets you declaratively lazy-load heavy subtrees—like charts or PDF viewers—on viewport entry or idle time.</p>
+                  <ul class="key-takeaways">
+                    <li><code>@for</code> requires <code>track item.id</code>, eliminating the most common <code>*ngFor</code> performance bug where developers forgot <code>trackBy</code>.</li>
+                    <li><code>@defer (on viewport)</code> splits heavy components into separate chunks automatically with built-in <code>@placeholder</code> and <code>@loading</code> blocks.</li>
+                  </ul>
+                  <details class="supporting-notes">
+                    <summary>More detail</summary>
+                    <pre data-code-label="Code snippet — Built-in @for and @defer" class="code-block"><code>@for (account of accounts(); track account.id) {
+  &lt;app-account-card [account]="account" /&gt;
+} @empty {
+  &lt;p&gt;No active accounts found.&lt;/p&gt;
+}
+
+<mark>@defer (on viewport) {</mark>
+  &lt;app-spending-analytics-chart [data]="monthlySpend()" /&gt;
+<mark>} @placeholder {</mark>
+  &lt;div class="chart-skeleton"&gt;Scroll to load analytics...&lt;/div&gt;
+}</code></pre>
+                  </details>
+                </div>
+              </details>
+            </article>
+          </div>
+        </div>
+
+
+<!-- CLUSTER 3 -->
+<div class="section-heading" id="cluster-rxjs">
+  <span class="section-kicker">Priority 03 · Reactive Streams &amp; Concurrency</span>
+  <h2>RxJS Flattening Operators, Subjects &amp; Subscription Lifecycle</h2>
+  <p>Handling race conditions, parallel API calls, shared state streams, and leak-free cleanup.</p>
+</div>
+
+<div class="question-group">
+  <div class="group-header">
+    <span class="group-badge">Cluster 3 · RxJS &amp; Async Control · 5 Questions</span>
+    <span class="group-note">Know the exact banking/UI scenario for each higher-order mapping operator.</span>
+  </div>
+
+  <article class="question parent-question" id="q3">
+    <div class="q-head">
+      <span class="question-number">Q3</span>
+      <div class="q-title-wrap">
+        <h3 class="q-title">What is the difference between <code>switchMap</code>, <code>mergeMap</code>, <code>concatMap</code>, and <code>exhaustMap</code>?</h3>
+      </div>
+    </div>
+    <details class="practice-answer" open>
+      <summary>Reveal answer</summary>
+      <div class="answer-callout source-answer">
+        <p class="interview-answer"><strong>Interview answer:</strong> All four operators map a value to an inner Observable, but they handle concurrent requests differently. <strong><code>switchMap</code> cancels the previous subscription, <code>mergeMap</code> runs requests in parallel, <code>concatMap</code> queues them sequentially, and <code>exhaustMap</code> ignores new triggers while a request is running.</strong></p>
+        <ul class="key-takeaways">
+          <li><strong><code>switchMap</code>:</strong> Use it for beneficiary search or filters where only the latest result matters.</li>
+          <li><strong><code>mergeMap</code>:</strong> Use it for independent API calls that can run in parallel, such as fetching statements for multiple accounts.</li>
+          <li><strong><code>concatMap</code>:</strong> Use it when operations must execute in order, such as sequential approval steps.</li>
+          <li><strong><code>exhaustMap</code>:</strong> Use it for login or payment submission to ignore duplicate clicks while the current request is running.</li>
+        </ul>
+        <details class="supporting-notes" open>
+          <summary>More detail</summary>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><code>switchMap</code></th>
+                  <th><code>mergeMap</code></th>
+                  <th><code>concatMap</code></th>
+                  <th><code>exhaustMap</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cancels previous inner subscription</td>
+                  <td>Runs inner Observables concurrently</td>
+                  <td>Queues inner Observables in order</td>
+                  <td>Ignores new emissions while busy</td>
+                </tr>
+                <tr>
+                  <td>Beneficiary search</td>
+                  <td>Parallel account statements</td>
+                  <td>Sequential approval operations</td>
+                  <td>Prevent duplicate payment submissions</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Important distinction:</strong> <code>switchMap</code> unsubscribes from the previous inner Observable. With Angular <code>HttpClient</code>, this normally aborts the in-progress request, but it does not guarantee that a server-side operation already received has been rolled back.</p>
+          <pre data-code-label="Code snippet — Preventing Duplicate Payment with exhaustMap" class="code-block"><code class="language-typescript">submitPaymentClick$.pipe(
+  <mark>exhaustMap(payload =&gt; this.paymentApi.executeTransfer(payload))</mark>
+).subscribe(receipt =&gt; this.showConfirmation(receipt));</code></pre>
+        </details>
+      </div>
+    </details>
+  </article>
+
+  <div class="child-questions">
+    <article class="question child-question" id="q3-2">
+      <div class="q-head">
+        <span class="question-number">Q3.2</span>
+        <div class="q-title-wrap">
+          <h3 class="q-title">How do <code>Subject</code>, <code>BehaviorSubject</code>, <code>ReplaySubject</code>, and <code>AsyncSubject</code> differ?</h3>
+        </div>
+      </div>
+      <details class="practice-answer" open>
+        <summary>Reveal answer</summary>
+        <div class="answer-callout source-answer">
+          <p class="interview-answer"><strong>Interview answer:</strong> All four are multicast Observables, but they differ in what they remember and send to late subscribers. A <code>Subject</code> has no initial value or replay, a <code>BehaviorSubject</code> keeps the latest value, a <code>ReplaySubject</code> replays a configured number of previous values, and an <code>AsyncSubject</code> emits only the final value when the stream completes.</p>
+          <ul class="key-takeaways">
+            <li><strong><code>BehaviorSubject</code>:</strong> Commonly used for shared Angular service state, such as the current logged-in user or account selection. New subscribers immediately receive the latest value.</li>
+            <li><strong>Encapsulation:</strong> Keep the subject private and expose <code>asObservable()</code> so components can subscribe but cannot call <code>.next()</code> directly.</li>
+          </ul>
+          <details class="supporting-notes" open>
+            <summary>More detail</summary>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th><code>Subject</code></th>
+                    <th><code>BehaviorSubject</code></th>
+                    <th><code>ReplaySubject</code></th>
+                    <th><code>AsyncSubject</code></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>No initial value</td>
+                    <td>Requires an initial value</td>
+                    <td>No initial value required</td>
+                    <td>No initial value required</td>
+                  </tr>
+                  <tr>
+                    <td>Future emissions only</td>
+                    <td>Latest value immediately</td>
+                    <td>Last configured number of values</td>
+                    <td>Final value after completion</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <pre data-code-label="Code snippet — Encapsulating BehaviorSubject" class="code-block"><code class="language-typescript">private readonly accountSubject = new BehaviorSubject&lt;string | null&gt;(null);
+
+<mark>readonly account$ = this.accountSubject.asObservable();</mark>
+
+updateAccount(accountId: string): void {
+  this.accountSubject.next(accountId);
+}</code></pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <article class="question child-question" id="q3-3">
+      <div class="q-head">
+        <span class="question-number">Q3.3</span>
+        <div class="q-title-wrap">
+          <h3 class="q-title">What is the difference between Cold and Hot Observables, and how do <code>shareReplay</code> or <code>toSignal</code> prevent duplicate HTTP calls?</h3>
+        </div>
+      </div>
+      <details class="practice-answer" open>
+        <summary>Reveal answer</summary>
+        <div class="answer-callout source-answer">
+          <p class="interview-answer"><strong>Interview answer:</strong> A <strong>Cold Observable</strong> creates a separate execution for each subscriber. Angular <code>HttpClient</code> requests are cold, so multiple subscriptions can trigger multiple HTTP calls. A <strong>Hot Observable</strong> shares an ongoing producer among subscribers. I use <code>shareReplay()</code> to share and replay a response instead of making duplicate requests.</p>
+          <ul class="key-takeaways">
+            <li><strong><code>shareReplay</code>:</strong> Shares one source subscription and replays cached values to later subscribers. <code>refCount: true</code> disconnects the source when the subscriber count reaches zero, provided the source has not already completed.</li>
+            <li><strong><code>toSignal</code>:</strong> Converts an Observable into an Angular Signal and manages its subscription lifecycle automatically. It does not automatically share the Observable across separate <code>toSignal()</code> calls.</li>
+          </ul>
+          <details class="supporting-notes" open>
+            <summary>More detail</summary>
+            <p><strong>Example:</strong> If two components subscribe independently to the same customer profile HTTP Observable, two requests can be triggered. Using a shared <code>shareReplay()</code> pipeline allows them to reuse the same response.</p>
+            <pre data-code-label="Code snippet — Sharing HTTP Response with shareReplay" class="code-block"><code class="language-typescript">readonly customerProfile$ = this.http
+  .get&lt;Customer&gt;('/api/v1/customer/me')
+  .pipe(
+    <mark>shareReplay({ bufferSize: 1, refCount: true })</mark>
+  );</code></pre>
+            <p><strong>Important interview distinction:</strong> <code>refCount: true</code> manages the source subscription; it does not guarantee that a completed HTTP response is removed from the <code>shareReplay</code> cache. For user-specific data, explicitly invalidate or recreate the cached Observable when the user logs out or changes accounts.</p>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <article class="question child-question" id="q3-4">
+      <div class="q-head">
+        <span class="question-number">Q3.4</span>
+        <div class="q-title-wrap">
+          <h3 class="q-title">How do you prevent memory leaks from subscriptions in Angular components?</h3>
+        </div>
+      </div>
+      <details class="practice-answer" open>
+        <summary>Reveal answer</summary>
+        <div class="answer-callout source-answer">
+          <p class="interview-answer"><strong>Interview answer:</strong> I prefer the <code>async</code> pipe or <code>toSignal()</code> because Angular manages their subscriptions automatically. When I need an imperative subscription, I use <code>takeUntilDestroyed()</code> to clean it up when the component or service is destroyed.</p>
+          <ul class="key-takeaways">
+            <li><strong>Finite Observables:</strong> HTTP requests from <code>HttpClient</code> normally complete after the response, so they generally don't need manual unsubscription.</li>
+            <li><strong>Long-lived Observables:</strong> Streams such as <code>Router.events</code>, <code>valueChanges</code>, WebSockets, and <code>interval()</code> need lifecycle cleanup when subscribed to manually.</li>
+            <li><strong>Operator placement:</strong> Place <code>takeUntilDestroyed()</code> after higher-order operators so the entire subscription chain, including active inner subscriptions, is cleaned up.</li>
+          </ul>
+          <details class="supporting-notes" open>
+            <summary>More detail</summary>
+            <p><strong>Banking example:</strong> A component displaying live foreign exchange rates may subscribe to a periodic refresh stream. When the user navigates away, the subscription should stop so the component is no longer retained or updated.</p>
+            <pre data-code-label="Code snippet — Automatic Cleanup with takeUntilDestroyed" class="code-block"><code class="language-typescript">import { Component, DestroyRef, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { interval } from 'rxjs';
+
+@Component({ selector: 'app-rate-ticker', template: '...' })
+export class RateTickerComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+
+  ngOnInit(): void {
+    interval(5000).pipe(
+      <mark>takeUntilDestroyed(this.destroyRef)</mark>
+    ).subscribe(() =&gt; this.refreshFxRates());
+  }
+
+  private refreshFxRates(): void {}
+}</code></pre>
+          </details>
+        </div>
+      </details>
+    </article>
+
+    <article class="question child-question" id="q3-5">
+      <div class="q-head">
+        <span class="question-number">Q3.5</span>
+        <div class="q-title-wrap">
+          <h3 class="q-title">How do you combine multiple API calls in RxJS using <code>forkJoin</code> vs <code>combineLatest</code>?</h3>
+        </div>
+      </div>
+      <details class="practice-answer" open>
+        <summary>Reveal answer</summary>
+        <div class="answer-callout source-answer">
+          <p class="interview-answer"><strong>Interview answer:</strong> I use <code>forkJoin</code> when I need to execute multiple independent API calls in parallel and wait for all of them to complete. I use <code>combineLatest</code> when I need to react whenever any input Observable emits a new value, after every input has emitted at least once.</p>
+          <ul class="key-takeaways">
+            <li><strong><code>forkJoin</code>:</strong> Emits once with the final value from each source after all sources complete. It's ideal for loading a banking dashboard with account details, recent transactions, and transfer limits.</li>
+            <li><strong><code>combineLatest</code>:</strong> Emits whenever any source changes after all sources have emitted once. It's useful for reactive dashboards with account selection and date filters.</li>
+            <li><strong>Important:</strong> Don't pass a long-lived stream such as <code>valueChanges</code> or a <code>BehaviorSubject</code> directly to <code>forkJoin</code>, because it waits for every source to complete.</li>
+          </ul>
+          <details class="supporting-notes" open>
+            <summary>More detail</summary>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th><code>forkJoin</code></th>
+                    <th><code>combineLatest</code></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Waits for all sources to complete</td>
+                    <td>Waits for every source to emit once</td>
+                  </tr>
+                  <tr>
+                    <td>Emits once with final values</td>
+                    <td>Emits whenever any source changes</td>
+                  </tr>
+                  <tr>
+                    <td>Best for parallel HTTP calls</td>
+                    <td>Best for reactive UI streams</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <pre data-code-label="Code snippet — Parallel Dashboard Load with forkJoin" class="code-block"><code class="language-typescript">loadAccountOverview(accountId: string) {
+  <mark>return forkJoin({</mark>
+    details: this.accountApi.getDetails(accountId),
+    recentTx: this.accountApi.getTransactions(accountId, { limit: 10 }),
+    limits: this.accountApi.getTransferLimits(accountId)
+  <mark>});</mark>
+}</code></pre>
+            <p><strong>Important interview distinction:</strong> <code>forkJoin</code> emits only after every source completes successfully. If one source errors, the combined Observable errors unless that error is handled within the individual source.</p>
+          </details>
+        </div>
+      </details>
+    </article>
+    <article class="question child-question" id="q3-6">
+  <div class="q-head"> <span class="question-number">Q3.6</span>
+    <div class="q-title-wrap">
+      <h3 class="q-title">What is the difference between Observable and Promise in Angular?</h3>
+    </div>
+  </div>
+  <details class="practice-answer" open>
+    <summary>Reveal answer</summary>
+    <div class="answer-callout source-answer">
+      <p class="interview-answer"><strong>Interview answer:</strong> A <strong>Promise</strong> handles a single asynchronous result, whereas an <strong>Observable</strong> can emit multiple values over time. In Angular, I prefer Observables for HTTP calls and reactive data handling because they support operators, cancellation through unsubscription, and multiple emissions.</p>
+      <ul class="key-takeaways">
+        <li><strong>Promise:</strong> Executes once and returns a single resolved or rejected result. It cannot be cancelled directly.</li>
+        <li><strong>Observable:</strong> Can emit multiple values and supports operators like <code>map</code>, <code>filter</code>, and <code>switchMap</code>. We can unsubscribe to stop receiving emissions.</li>
+        <li><strong>Angular:</strong> <code>HttpClient</code> returns Observables. We can convert an Observable into a Promise using <code>firstValueFrom()</code>.</li>
+      </ul>
+      <details class="supporting-notes" open>
+        <summary>More detail</summary>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><code>Promise</code></th>
+                <th><code>Observable</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Single result</td>
+                <td>Zero, one, or multiple emissions</td>
+              </tr>
+              <tr>
+                <td>Eager execution</td>
+                <td>Lazy execution by default</td>
+              </tr>
+              <tr>
+                <td>Cannot be cancelled directly</td>
+                <td>Can unsubscribe</td>
+              </tr>
+              <tr>
+                <td><code>then()</code>, <code>catch()</code></td>
+                <td><code>subscribe()</code>, RxJS operators</td>
+              </tr>
+              <tr>
+                <td>Native JavaScript</td>
+                <td>RxJS library</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </details>
+</article>
+  </div>
+</div>
+
+
+
+<!-- CLUSTER 4 -->
+<div class="section-heading" id="cluster-components">
+<span class="section-kicker">Priority 04 · Component Architecture &amp; DOM</span>
+<h2>Lifecycle Hooks, Queries, Directives &amp; Pipes</h2>
+<p>Component communication, content projection, custom structural/attribute directives, and pure transformations.</p>
+</div>
+
+<div class="question-group">
+<div class="group-header">
+<span class="group-badge">Cluster 4 · Components &amp; Templates · 5 Questions</span>
+<span class="group-note">Focus on execution order and pure vs impure performance trade-offs.</span>
+</div>
+
+<article class="question parent-question" id="q4">
+<div class="q-head">
+<span class="question-number">Q4</span>
+<div class="q-title-wrap">
+<h3 class="q-title">In what order do Angular lifecycle hooks execute, and what belongs in <code>constructor</code> vs <code>ngOnInit</code> vs <code>ngAfterViewInit</code>?</h3>
+</div>
+</div>
+<details class="practice-answer" open>
+<summary>Reveal answer</summary>
+<div class="answer-callout source-answer">
+<p class="interview-answer"><strong>Interview answer:</strong> The <strong>constructor</strong> runs first when Angular creates the component instance, so I use it for dependency injection and simple initialization. <strong>ngOnInit</strong> runs after the initial input changes, so I use it for initial data loading. <strong>ngAfterViewInit</strong> runs after the component's view and child views are initialized, making it suitable for accessing <code>@ViewChild</code> references.</p>
+<ul class="key-takeaways">
+  <li><strong>Execution order:</strong> <code>constructor</code> → <code>ngOnChanges</code> → <code>ngOnInit</code> → <code>ngDoCheck</code> → <code>ngAfterContentInit</code> → <code>ngAfterContentChecked</code> → <code>ngAfterViewInit</code> → <code>ngAfterViewChecked</code> → <code>ngOnDestroy</code>.</li>
+  <li><strong>Signal inputs:</strong> With signal-based <code>input()</code>, I can use <code>computed()</code> for reactive derivations instead of writing manual <code>ngOnChanges</code> logic.</li>
+</ul>
+<details class="supporting-notes" open>
+  <summary>More detail</summary>
+  <ol class="memory-points">
+    <li><strong><code>ngOnChanges(changes: SimpleChanges)</code>:</strong> Runs when parent-bound input values change. It does not run when the component internally changes its own property.</li>
+    <li><strong><code>ngAfterContentInit</code> vs <code>ngAfterViewInit</code>:</strong> <code>ngAfterContentInit</code> runs after projected content through <code>&lt;ng-content&gt;</code> is initialized. <code>ngAfterViewInit</code> runs after the component's own template and child views are initialized.</li>
+  </ol>
+</details>
+</div>
+</details>
+</article>
+
+<div class="child-questions">
+<article class="question child-question" id="q4-2">
+<div class="q-head">
+<span class="question-number">Q4.2</span>
+<div class="q-title-wrap">
+  <h3 class="q-title">What is the difference between <code>@ViewChild</code> and <code>@ContentChild</code> (and their signal equivalents <code>viewChild()</code> / <code>contentChild()</code>)?</h3>
+</div>
+</div>
+<details class="practice-answer" open>
+<summary>Reveal answer</summary>
+<div class="answer-callout source-answer">
+  <p class="interview-answer"><strong>Interview answer:</strong> <strong>@ViewChild</strong> accesses elements or child components declared in the component's own template. <strong>@ContentChild</strong> accesses content projected from the parent through <code>&lt;ng-content&gt;</code>. Traditionally, I access them in <code>ngAfterViewInit</code> and <code>ngAfterContentInit</code>, respectively.</p>
+  <ul class="key-takeaways">
+    <li><strong>Signal queries:</strong> <code>viewChild()</code> and <code>contentChild()</code> return Signals. They provide reactive access to query results without relying on manual lifecycle-hook assignments.</li>
+  </ul>
+  <details class="supporting-notes" open>
+    <summary>More detail</summary>
+    <pre data-code-label="Code snippet — Content Projection vs View Query" class="code-block"><code>// Parent usage:
+// &lt;app-card&gt;
+//   &lt;app-card-header&gt;Account Summary&lt;/app-card-header&gt; &lt;!-- ContentChild --&gt;
+// &lt;/app-card&gt;
+
+@Component({
+selector: 'app-card',
+template: `
+&lt;div class="card"&gt;
+&lt;ng-content select="app-card-header" /&gt;
+&lt;button #expandBtn&gt;Details&lt;/button&gt; &lt;!-- ViewChild --&gt;
+&lt;/div&gt;
+`
+})
+export class CardComponent {
+<mark>header = contentChild(CardHeaderComponent);</mark>
+<mark>expandButton = viewChild&lt;ElementRef&lt;HTMLButtonElement&gt;&gt;('expandBtn');</mark>
+}</code></pre>
+  </details>
+</div>
+</details>
+</article>
+
+<article class="question child-question" id="q4-3">
+<div class="q-head">
+<span class="question-number">Q4.3</span>
+<div class="q-title-wrap">
+  <h3 class="q-title">How do Component, Attribute Directive, and Structural Directive differ in Angular?</h3>
+</div>
+</div>
+<details class="practice-answer" open>
+<summary>Reveal answer</summary>
+<div class="answer-callout source-answer">
+  <p class="interview-answer"><strong>Interview answer:</strong> A <strong>Component</strong> is a directive with its own template and styles. An <strong>Attribute Directive</strong> changes an existing element's appearance or behaviour without changing the DOM structure. A <strong>Structural Directive</strong> adds, removes, or repeats elements in the DOM.</p>
+  <ul class="key-takeaways">
+    <li><strong>Banking example:</strong> I can create a custom <code>*appHasPermission="'WIRE_APPROVE'"</code> structural directive to prevent users without approval permission from seeing restricted banking actions.</li>
+    <li><strong>Directive Composition API:</strong> <code>hostDirectives</code> allows reusable behaviours, such as tooltips or role checks, to be composed into components without inheritance.</li>
+  </ul>
+  <details class="supporting-notes" open>
+    <summary>More detail</summary>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Attribute Directive</th>
+            <th>Structural Directive</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Has its own template and styles</td>
+            <td>No separate template; modifies the host element</td>
+            <td>Creates or destroys embedded views from a template</td>
+          </tr>
+          <tr>
+            <td><code>&lt;app-account-card&gt;</code></td>
+            <td><code>[ngClass]</code>, <code>appCurrencyMask</code></td>
+            <td><code>*ngIf</code>, <code>*appHasPermission</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</div>
+</details>
+</article>
+
+<article class="question child-question" id="q4-4">
+<div class="q-head">
+<span class="question-number">Q4.4</span>
+<div class="q-title-wrap">
+  <h3 class="q-title">Why are Pure Pipes preferred over calling component methods inside Angular templates?</h3>
+</div>
+</div>
+<details class="practice-answer" open>
+<summary>Reveal answer</summary>
+<div class="answer-callout source-answer">
+  <p class="interview-answer"><strong>Interview answer:</strong> A method called directly from an Angular template can execute on every change-detection cycle, even when its input hasn't changed. A <strong>Pure Pipe</strong> executes only when its primitive input value or object reference changes, avoiding unnecessary calculations.</p>
+  <ul class="key-takeaways">
+    <li><strong>Impure Pipes:</strong> With <code>pure: false</code>, the pipe runs during every change-detection cycle. I avoid them for expensive operations like sorting or filtering large arrays.</li>
+  </ul>
+  <details class="supporting-notes" open>
+    <summary>More detail</summary>
+    <pre data-code-label="Code snippet — Pure Account Masking Pipe" class="code-block"><code>@Pipe({
+name: 'maskAccount',
+standalone: true,
+pure: true // Default: memoized per input reference/value
+})
+export class MaskAccountPipe implements PipeTransform {
+transform(accountNumber: string): string {
+return accountNumber ? `•••• ${accountNumber.slice(-4)}` : '';
+}
+}</code></pre>
+  </details>
+</div>
+</details>
+</article>
+
+<article class="question child-question" id="q4-5">
+<div class="q-head">
+<span class="question-number">Q4.5</span>
+<div class="q-title-wrap">
+  <h3 class="q-title">How does <code>ViewEncapsulation</code> work in Angular (<code>Emulated</code> vs <code>ShadowDom</code> vs <code>None</code>)?</h3>
+</div>
+</div>
+<details class="practice-answer" open>
+<summary>Reveal answer</summary>
+<div class="answer-callout source-answer">
+  <p class="interview-answer"><strong>Interview answer:</strong> Angular provides three view encapsulation modes. <strong>Emulated</strong> is the default and scopes component styles using generated attributes. <strong>ShadowDom</strong> uses the browser's native Shadow DOM to isolate styles. <strong>None</strong> disables encapsulation, so component styles become global.</p>
+  <ul class="key-takeaways">
+    <li><strong>Practical choice:</strong> I generally use <code>Emulated</code> because component styles remain scoped while global design-system styles and utility classes can still cascade into the component.</li>
+  </ul>
+  <details class="supporting-notes" open>
+    <summary>More detail</summary>
+    <ol class="memory-points">
+      <li><strong>Avoid <code>::ng-deep</code>:</strong> It is deprecated. I prefer CSS custom properties, such as <code>--card-border-color</code>, exposed through <code>:host</code> for clean component theming.</li>
+    </ol>
+  </details>
+</div>
+</details>
+</article>
+</div>
+</div>
+
+
+        <!-- CLUSTER 5 -->
+        <div class="section-heading" id="cluster-forms-http">
+          <span class="section-kicker">Priority 05 · Data Entry, Networking &amp; Security</span>
+          <h2>Reactive Forms, HTTP Interceptors &amp; Frontend Security</h2>
+          <p>Building complex validated workflows, centralized auth/retry pipelines, and XSS/CSRF defenses.</p>
+        </div>
+
+        <div class="question-group">
+          <div class="group-header">
+            <span class="group-badge">Cluster 5 · Forms, HTTP &amp; Security · 4 Questions</span>
+            <span class="group-note">Emphasize typed reactive forms, functional interceptors, and built-in sanitization.</span>
+          </div>
+
+          <article class="question parent-question" id="q5">
+            <div class="q-head">
+              <span class="question-number">Q5</span>
+              <div class="q-title-wrap">
+                <h3 class="q-title">When do you choose Reactive Forms over Template-Driven Forms, and how do Typed Forms and <code>ControlValueAccessor</code> fit into complex workflows?</h3>
+              </div>
+            </div>
+            <details class="practice-answer" open>
+              <summary>Reveal answer</summary>
+              <div class="answer-callout source-answer">
+                <p class="interview-answer"><strong>Interview answer:</strong> Reactive Forms define the form model synchronously in TypeScript using strongly typed <code>FormGroup</code>, <code>FormControl</code>, and <code>FormArray</code> instances, making them deterministic, composable, and easy to unit-test without rendering DOM. Template-driven forms rely on asynchronous directives like <code>ngModel</code> and suit simple single-field inputs, whereas enterprise banking forms rely on Reactive Forms.</p>
+                <ul class="key-takeaways">
+                  <li><strong>Typed forms:</strong> Since Angular 14, <code>FormControl&lt;number&gt;({ nonNullable: true })</code> guarantees type safety on <code>.value</code> and resets cleanly to initial defaults instead of <code>null</code>.</li>
+                  <li><strong><code>ControlValueAccessor</code> (CVA):</strong> The bridge interface that lets custom UI widgets (like an IBAN input or currency picker) plug natively into Angular’s <code>formControlName</code> and validation lifecycle.</li>
+                </ul>
+                <details class="supporting-notes">
+                  <summary>More detail</summary>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Reactive Forms</th>
+                          <th>Template-Driven Forms</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Explicit, synchronous model in TypeScript (<code>FormGroup</code>)</td>
+                          <td>Implicit, asynchronous model created from template directives</td>
+                        </tr>
+                        <tr>
+                          <td>Strong static typing and dynamic <code>FormArray</code> rows</td>
+                          <td>Minimal TypeScript boilerplate for simple forms</td>
+                        </tr>
+                        <tr>
+                          <td>Testable directly via TypeScript class unit tests</td>
+                          <td>Requires <code>TestBed</code> and async tick handling to test</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <pre data-code-label="Code snippet — Strongly Typed Transfer Form" class="code-block"><code>readonly transferForm = new FormGroup({
+  fromAccount: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+  amount: new FormControl(0, { nonNullable: true, validators: [Validators.required, Validators.min(1)] })
+});</code></pre>
+                </details>
+              </div>
+            </details>
+          </article>
+
+          <div class="child-questions">
+
+<article class="question child-question" id="q5-2">
+  <div class="q-head">
+    <span class="question-number">Q5.2</span>
+    <div class="q-title-wrap">
+      <h3 class="q-title">How do Functional HTTP Interceptors work in modern Angular, and how do you handle token refresh without race conditions?</h3>
+    </div>
+  </div>
+  <details class="practice-answer" open>
+    <summary>Reveal answer</summary>
+    <div class="answer-callout source-answer">
+      <p class="interview-answer"><strong>Interview answer:</strong> Functional HTTP interceptors use <code>HttpInterceptorFn</code> to intercept outgoing requests and incoming responses centrally. I use them to attach authentication tokens, correlation IDs, and handle common errors. For token refresh, I coordinate concurrent 401 responses so that <strong>only one refresh request runs</strong>, while other failed requests wait for the new token and retry.</p>
+      <ul class="key-takeaways">
+        <li><strong>Request immutability:</strong> HTTP requests are immutable, so I use <code>req.clone()</code> to add or update headers without modifying the original request.</li>
+        <li><strong>Interceptor order:</strong> Outgoing requests follow the registration order. Incoming responses travel through the interceptors in reverse order.</li>
+        <li><strong>Preventing race conditions:</strong> I use a shared refresh state with a <code>BehaviorSubject</code> or a shared observable using <code>shareReplay</code>. One request refreshes the token; other requests wait and retry with the updated token.</li>
+      </ul>
+      <details class="supporting-notes" open>
+        <summary>More detail</summary>
+        <ol class="memory-points">
+          <li><strong>Registration:</strong> I register functional interceptors using <code>provideHttpClient(withInterceptors([...]))</code>. For example, an authentication interceptor can add the Bearer token, and a separate error interceptor can handle common HTTP errors.</li>
+          <li><strong>Example:</strong> If three banking API requests receive 401 responses because the access token has expired, I trigger one refresh API call. The other two requests wait for the refreshed token. Once the refresh succeeds, all three requests are retried with the new token.</li>
+          <li><strong>Failure handling:</strong> If token refresh fails, I clear the authentication state and redirect the user to the login page. I also exclude the refresh endpoint itself from the refresh retry logic to prevent an infinite loop.</li>
+        </ol>
+
+        <div class="important-note">
+          <p><strong>Important interview distinction:</strong> The interceptor code below demonstrates token attachment, not the complete race-condition-safe refresh implementation. Refresh coordination belongs in a shared authentication service or a dedicated refresh mechanism.</p>
+        </div>
+
+        <pre data-code-label="Code snippet — Functional Auth Interceptor" class="code-block"><code class="language-typescript">export const authInterceptor: HttpInterceptorFn = (req, next) =&gt; {
+  const authService = inject(AuthService);
+  const token = authService.getAccessToken();
+
+  <mark>const clonedReq = req.clone({</mark>
+    setHeaders: {
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      'X-Correlation-ID': crypto.randomUUID()
+    }
+  <mark>});</mark>
+
+  return next(clonedReq);
+};</code></pre>
+      </details>
+    </div>
+  </details>
+</article>
+
+
+
+<article class="question child-question" id="q5-3">
+  <div class="q-head">
+    <span class="question-number">Q5.3</span>
+    <div class="q-title-wrap">
+      <h3 class="q-title">How does Angular protect against XSS and CSRF attacks out of the box, and when is <code>DomSanitizer</code> dangerous?</h3>
+    </div>
+  </div>
+  <details class="practice-answer" open>
+    <summary>Reveal answer</summary>
+    <div class="answer-callout source-answer">
+
+     <p class="interview-answer"><strong>Interview answer:</strong> Angular protects against <strong>Cross-Site Scripting (XSS)</strong> by treating template-bound values as untrusted and sanitizing them according to the DOM security context. For <strong>Cross-Site Request Forgery (CSRF)</strong>, Angular's <code>HttpClient</code> supports the XSRF token pattern by reading the <code>XSRF-TOKEN</code> cookie and sending it in the <code>X-XSRF-TOKEN</code> header for eligible same-origin mutating requests.</p>
+      <ul class="key-takeaways">
+        <li><strong>XSS protection:</strong> Angular automatically sanitizes untrusted values in HTML, style, and URL contexts. Avoid inserting user-controlled content through direct DOM APIs.</li>
+        <li><strong>CSRF protection:</strong> The backend must issue and validate the XSRF token. Angular's automatic header handling does not provide complete CSRF protection by itself.</li>
+        <li><strong><code>DomSanitizer</code> caution:</strong> Methods like <code>bypassSecurityTrustHtml()</code> tell Angular to trust the supplied value. Never use them with raw user input.</li>
+      </ul>
+      <details class="supporting-notes" open>
+        <summary>More detail</summary>
+        <ol class="memory-points">
+          <li><strong>Banking example:</strong> If a transaction description contains a malicious HTML script, Angular's normal template binding sanitizes it instead of executing it. Using <code>bypassSecurityTrustHtml()</code> on that input can remove this protection.</li>
+          <li><strong>Token storage:</strong> Avoid storing sensitive session tokens in <code>localStorage</code>, because JavaScript running through an XSS vulnerability can access them. Prefer appropriately configured <code>HttpOnly</code>, <code>Secure</code>, and <code>SameSite</code> cookies where the authentication architecture supports them.</li>
+          <li><strong>Additional protection:</strong> Use a strict Content Security Policy (CSP), never build Angular templates from user-controlled strings, and enforce authorization and CSRF validation on the server.</li>
+        </ol>
+      </details>
+    </div>
+  </details>
+</article>
+
+
+            <article class="question child-question" id="q5-4">
+              <div class="q-head">
+                <span class="question-number">Q5.4</span>
+                <div class="q-title-wrap">
+                  <h3 class="q-title">How do you architect State Management in a large multi-team Angular application (Signal Store / NgRx vs Service + RxJS)?</h3>
+                </div>
+              </div>
+              <details class="practice-answer">
+                <summary>Reveal answer</summary>
+                <div class="answer-callout source-answer">
+                  <p class="interview-answer"><strong>Interview answer:</strong> Start with scoped Signal or <code>BehaviorSubject</code> facade services for feature-level state so you don’t introduce unnecessary indirection. Graduate to NgRx Store or NgRx SignalStore when multiple unrelated features share complex cross-cutting state, require deterministic action logs for debugging, or coordinate intricate optimistic updates and side-effect workflows.</p>
+                  <ul class="key-takeaways">
+                    <li><strong>Facade pattern:</strong> Hiding whether state comes from a Signal service or NgRx behind a domain facade lets teams refactor internals without touching components.</li>
+                    <li><strong>State separation:</strong> Keep server cache state, global session state, URL router state, and local component UI state clearly separated.</li>
+                  </ul>
+                  <details class="supporting-notes">
+                    <summary>More detail</summary>
+                    <div class="table-wrap">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Service + Signals / RxJS</th>
+                            <th>NgRx Store / SignalStore</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Low boilerplate; fast to build for single-feature state</td>
+                            <td>Strict unidirectional flow, Redux DevTools time-travel, and structured Effects</td>
+                          </tr>
+                          <tr>
+                            <td>Best for isolated wizards, form drafts, and small-to-medium modules</td>
+                            <td>Best for shared multi-widget workspaces, auditability, and large distributed teams</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </details>
+                </div>
+              </details>
+            </article>
+          </div>
+        </div>
+
+        <!-- CLUSTER 6 -->
+        <div class="section-heading" id="cluster-routing-perf">
+          <span class="section-kicker">Priority 06 · Navigation, Delivery &amp; Scale</span>
+          <h2>Routing Guards, Lazy Loading, SSR/Hydration &amp; Micro-Frontends</h2>
+          <p>Controlling route access, shrinking initial payloads, and scaling enterprise deployments.</p>
+        </div>
+
+        <div class="question-group">
+          <div class="group-header">
+            <span class="group-badge">Cluster 6 · Routing &amp; Enterprise Scale · 4 Questions</span>
+            <span class="group-note">Highlight functional guards, route-level providers, and preloading strategies.</span>
+          </div>
+
+
+<article class="question parent-question" id="q6">
+  <div class="q-head">
+    <span class="question-number">Q6</span>
+    <div class="q-title-wrap">
+      <h3 class="q-title">How do Functional Route Guards (CanActivateFn, CanMatchFn, CanDeactivateFn) work, and why is CanMatch superior for role-based lazy loading?</h3>
+    </div>
+  </div>
+  <details class="practice-answer" open>
+    <summary>Reveal answer</summary>
+    <div class="answer-callout source-answer">
+      <p class="interview-answer"><strong>Interview answer:</strong> Angular functional route guards are functions that control whether a user can access a route, match a route, or leave a page. I use <strong>CanActivateFn</strong> for access checks, <strong>CanMatchFn</strong> for conditional route matching and lazy-loaded features, and <strong>CanDeactivateFn</strong> to protect unsaved changes.</p>
+      <ul class="key-takeaways">
+        <li><strong>CanActivateFn:</strong> Checks whether the user can activate a route. The route's lazy-loaded code may already have been downloaded.</li>
+        <li><strong>CanMatchFn:</strong> Checks whether a route can be selected. If it returns <code>false</code>, Angular tries another matching route. It is useful for role-based lazy loading.</li>
+        <li><strong>CanDeactivateFn:</strong> Checks whether the user can leave a route, for example, when a banking transfer form contains unsaved changes.</li>
+      </ul>
+      <details class="supporting-notes" open>
+        <summary>More detail</summary>
+        <p><strong>Why CanMatch for role-based lazy loading?</strong></p>
+        <p>With <code>CanMatch</code>, Angular checks the user's role before selecting the route and loading its lazy-loaded code. This can avoid downloading feature bundles that the user is not authorized to access. However, route guards are client-side controls, so the backend must still enforce authorization.</p>
+
+        <div class="hierarchy-block">
+          <div class="hierarchy-level">
+            <strong>User navigates to /treasury</strong>
+          </div>
+          <div class="hierarchy-connector">↓</div>
+          <div class="hierarchy-level">
+            <strong>CanMatchFn checks the user's role</strong>
+          </div>
+          <div class="hierarchy-connector">↓</div>
+          <ul>
+            <li><strong>Authorized:</strong> Route matches and Angular loads the lazy-loaded treasury feature.</li>
+            <li><strong>Not authorized:</strong> Route is skipped; Angular tries another matching route or reports no matching route.</li>
+          </ul>
+        </div>
+
+        <p><strong>Example — Role-based CanMatch guard</strong></p>
+        <pre data-code-label="Angular — CanMatchFn" class="code-block"><code class="language-typescript"><span class="code-comment">// Check whether the user has the required role</span>
+export const hasRoleGuard = (requiredRole: string): CanMatchFn =&gt; {
+  return () =&gt; {
+    const auth = inject(AuthService);
+    const router = inject(Router);
+
+    <mark>return auth.hasRole(requiredRole)
+      ? true
+      : router.createUrlTree(['/unauthorized']);</mark>
+  };
+};
+
+// Route configuration
+{
+  path: 'treasury',
+  <mark>canMatch: [hasRoleGuard('TREASURY_OFFICER')],</mark>
+  loadChildren: () =&gt;
+    import('./treasury/treasury.routes')
+      .then(m =&gt; m.TREASURY_ROUTES)
+}</code></pre>
+        <p><strong>Practical example:</strong> In a banking application, only users with the <code>TREASURY_OFFICER</code> role should access the treasury portal. I use <code>CanMatch</code> to conditionally match the treasury route before loading its feature code. The backend independently validates the user's permissions for every protected API.</p>
+      </details>
+    </div>
+  </details>
+</article>
+
+
+          <div class="child-questions">
+
+<article class="question child-question" id="q6-2">
+  <div class="q-head">
+    <span class="question-number">Q6.2</span>
+    <div class="q-title-wrap">
+      <h3 class="q-title">What are the most effective strategies to optimize initial load and runtime performance in a large Angular app?</h3>
+    </div>
+  </div>
+  <details class="practice-answer" open>
+    <summary>Reveal answer</summary>
+    <div class="answer-callout source-answer">
+      <p class="interview-answer"><strong>Interview answer:</strong> I optimize Angular performance in two areas: <strong>initial loading</strong> and <strong>runtime rendering</strong>. For initial loading, I use lazy loading, defer non-critical components, and reduce bundle size. At runtime, I optimize change detection, list rendering, and expensive computations.</p>
+      <ul class="key-takeaways">
+        <li><strong>Initial load:</strong> Use route-level lazy loading, <code>@defer</code> for non-critical components, <code>NgOptimizedImage</code> for images, and bundle analysis to identify large dependencies.</li>
+        <li><strong>Runtime performance:</strong> Use <code>OnPush</code>, Signals, <code>track</code> in <code>@for</code>, pure pipes, and CDK virtual scrolling for large lists.</li>
+        <li><strong>Build optimization:</strong> Configure bundle budgets in <code>angular.json</code> and enforce them in CI to catch unexpected bundle-size increases.</li>
+      </ul>
+      <details class="supporting-notes" open>
+        <summary>More detail</summary>
+        <ol class="memory-points">
+          <li><strong>Lazy loading and preloading:</strong> Lazy loading keeps feature bundles out of the initial download. After login, I can use <code>PreloadAllModules</code> or a custom preloading strategy to load important routes in the background.</li>
+          <li><strong>Virtual scrolling:</strong> For a banking transaction history with 10,000 records, CDK virtual scrolling renders only the visible rows instead of creating thousands of DOM elements at once.</li>
+          <li><strong>Web Workers:</strong> I move CPU-intensive tasks, such as large CSV parsing, to a Web Worker so they don't block the browser's main UI thread.</li>
+        </ol>
+      </details>
+    </div>
+  </details>
+</article>
+
+
+            <article class="question child-question" id="q6-3">
+              <div class="q-head">
+                <span class="question-number">Q6.3</span>
+                <div class="q-title-wrap">
+                  <h3 class="q-title">How do Server-Side Rendering (SSR) and Non-Destructive Hydration work in Angular?</h3>
+                </div>
+              </div>
+              <details class="practice-answer">
+                <summary>Reveal answer</summary>
+                <div class="answer-callout source-answer">
+                  <p class="interview-answer"><strong>Interview answer:</strong> Angular SSR renders the initial HTML on the server so users see meaningful content immediately and search crawlers get full markup. With Non-Destructive Hydration, the client-side Angular runtime reuses the existing server-rendered DOM nodes and attaches event listeners directly rather than destroying and recreating the DOM, eliminating screen flicker and improving LCP/INP metrics.</p>
+                  <ul class="key-takeaways">
+                    <li><strong>SSR pitfall:</strong> Never access browser-only globals like <code>window</code>, <code>document</code>, or <code>localStorage</code> directly during component construction; guard them with <code>afterNextRender()</code> or <code>isPlatformBrowser(platformId)</code>.</li>
+                    <li><strong>TransferState:</strong> Angular automatically caches HTTP GET responses fetched on the server and replays them on the client during hydration so the browser doesn’t repeat the same API calls.</li>
+                  </ul>
+                  <details class="supporting-notes">
+                    <summary>More detail</summary>
+                    <pre data-code-label="Code snippet — Browser-Only Code with afterNextRender" class="code-block"><code>export class AnalyticsBannerComponent {
+  constructor() {
+    <mark>afterNextRender(() =&gt; {</mark>
+      // Safe: runs exclusively in the browser after hydration completes
+      window.performance.mark('banner-hydrated');
+    <mark>});</mark>
+  }
+}</code></pre>
+                  </details>
+                </div>
+              </details>
+            </article>
+
+            <article class="question child-question" id="q6-4">
+              <div class="q-head">
+                <span class="question-number">Q6.4</span>
+                <div class="q-title-wrap">
+                  <h3 class="q-title">How do you scale Angular across multiple independent teams (Nx Monorepo vs Module Federation / Native Federation)?</h3>
+                </div>
+              </div>
+              <details class="practice-answer">
+                <summary>Reveal answer</summary>
+                <div class="answer-callout source-answer">
+                  <p class="interview-answer"><strong>Interview answer:</strong> For most enterprise organizations, an Nx monorepo with strict library boundary rules and affected-only CI builds delivers the best developer velocity, shared design-system consistency, and single-version Angular upgrades. Reach for Micro-Frontends (Native Federation or Module Federation) only when independent deployment cadences or legacy framework coexistence genuinely outweigh the operational complexity of runtime dependency sharing.</p>
+                  <ul class="key-takeaways">
+                    <li><strong>Monorepo discipline:</strong> Enforce ESLint module boundary tags (<code>scope:payments</code>, <code>type:ui</code>, <code>type:data-access</code>) so feature teams cannot create circular imports.</li>
+                    <li><strong>Micro-frontend risk:</strong> Mismatched singleton versions of <code>@angular/core</code> or RxJS across remotes can break DI trees if federation shared-library rules aren’t tightly governed.</li>
+                  </ul>
+                  <details class="supporting-notes">
+                    <summary>More detail</summary>
+                    <div class="table-wrap">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Nx Monorepo (Single Build)</th>
+                            <th>Native / Module Federation (Micro-Frontends)</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>One unified Angular version and atomic cross-app refactoring</td>
+                            <td>Independent release pipelines per domain team</td>
+                          </tr>
+                          <tr>
+                            <td>Fast affected-only builds and shared component libraries</td>
+                            <td>Higher runtime complexity; strict singleton version governance needed</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </details>
+                </div>
+              </details>
+            </article>
+          </div>
+        </div>
+
+        <footer class="page-footer">
+          <a href="#top">Back to top</a>
+          <span>Angular Video Interview Prep · Priority Clustered Edition</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

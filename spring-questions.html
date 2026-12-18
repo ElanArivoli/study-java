@@ -1219,47 +1219,57 @@
           </details>
 
           <!-- Q16. How does Spring Security authentication and authorization work? -->
-          <details class="question-card" open>
-            <summary>
-              <span class="question-number">16</span>
-              <span class="question-title">How does Spring Security handle authentication and authorization?</span>
-              <span class="reveal-label">Reveal answer</span>
-            </summary>
-            <div class="answer-content">
-              <p><strong>Interview answer:</strong> <strong>Authentication</strong> verifies who the user is, while <strong>authorization</strong> determines what that user is allowed to access. Spring Security applies these checks through its security filter chain and authorization rules.</p>
-              <ul>
-                <li><strong>Authentication:</strong> Validates credentials or tokens and establishes the authenticated principal.</li>
-                <li><strong>Authorization:</strong> Checks roles, authorities, and access rules.</li>
-                <li><strong>SecurityContext:</strong> Holds the current authentication information for the request context.</li>
-              </ul>
-              <details class="supporting-notes" open>
-                <summary>More detail</summary>
-                <ol class="memory-points">
-                  <li><strong>Example:</strong>
-                    <pre class="answer-code"><code class="language-java">@Configuration
-          @EnableWebSecurity
-          public class SecurityConfig {
 
-              @Bean
-              public SecurityFilterChain securityFilterChain(
-                      HttpSecurity http) throws Exception {
+<details class="question-card" open>
+  <summary>
+    <span class="question-number">16</span>
+    <span class="question-title">How does Spring Security handle authentication and authorization?</span>
+    <span class="reveal-label">Reveal answer</span>
+  </summary>
+  <div class="answer-content">
+    <details class="practice-answer" open>
+      <summary>Interview Answer</summary>
+      <p>
+        <strong>Spring Security handles authentication and authorization through its Security Filter Chain.</strong>
+        Authentication verifies who the user is, while authorization determines what resources the user can access.
+      </p>
+      <ul>
+        <li><strong>Authentication:</strong> Validates user credentials or JWT and establishes the authenticated user.</li>
+        <li><strong>Authorization:</strong> Checks roles and authorities before allowing access to secured endpoints.</li>
+        <li><strong>SecurityContext:</strong> Stores the current user's authentication information for the request.</li>
+      </ul>
+    </details>
 
-                  return http
-                      .authorizeHttpRequests(auth -> auth
-                          <mark>.requestMatchers("/api/admin/**")
-                          .hasRole("ADMIN")</mark>
-                          .anyRequest().authenticated()
-                      )
-                      .build();
-              }
-          }</code></pre>
-                  </li>
-                  <li><strong>Banking example:</strong> An authenticated customer may view their own account, while an administrator may access administrative endpoints.</li>
-                  <li><strong>Remember:</strong> Authentication does not automatically grant access to every endpoint. Authorization must be configured separately.</li>
-                </ol>
-              </details>
-            </div>
-          </details>
+    <details class="supporting-notes" open>
+      <summary>More detail</summary>
+      <ol class="memory-points">
+        <li>
+          <strong>Example:</strong> Only users with the ADMIN role can access admin APIs.
+          <pre class="answer-code"><code class="language-java">@Configuration
+<mark> @EnableWebSecurity</mark>
+public class SecurityConfig {
+
+    @Bean
+    public <mark> SecurityFilterChain</mark>  securityFilterChain(
+            HttpSecurity http) throws Exception {
+
+        return http
+            .authorizeHttpRequests(auth -> auth
+                <mark>.requestMatchers("/api/admin/**")
+                .hasRole("ADMIN")</mark>
+                .anyRequest().authenticated()
+            )
+            .build();
+    }
+}</code></pre>
+        </li>
+        <li><strong>Banking example:</strong> An authenticated customer can view their permitted account details, while an administrator can access administrative APIs.</li>
+        <li><strong>Remember:</strong> Authentication confirms the user's identity; it does not automatically grant access to every API. Authorization handles that separately.</li>
+      </ol>
+    </details>
+  </div>
+</details>
+
 
           <!-- Q17. What is JWT and how does it work with Spring Security? -->
           <details class="question-card" open>

@@ -646,6 +646,7 @@
         }
       }
     </style>
+    <link href="index.css" rel="stylesheet" />
     <link rel="stylesheet" href="practice-layer.css">
     <script src="sidebar.js" defer></script>
   </head>
@@ -680,47 +681,76 @@
               <p>Focused questions and answers for interview revision.</p>
             </div>
           </div>
-          <details class="question-card" id="company-question-1" open>
-            <summary><span class="question-number">1</span><span class="question-title">What are the key features introduced in Java 8?</span><span class="reveal-label">Show answer</span></summary>
-            <div class="answer-content">
-              <p class="interview-answer"><strong>Java 8 introduced lambda expressions, the Stream API, functional interfaces, default and static interface methods, Optional, method references, and the new Date and Time API.</strong> These features made Java code more concise and improved functional-style data processing.</p>
-              <details class="supporting-notes" open>
-                <summary>More detail</summary>
-                <h3 class="answer-label">ANSWER</h3>
-                <h3 class="answer-label">Key features</h3>
-                <ul class="answer-points">
-                  <li><strong>Lambda expressions:</strong> Let us pass behavior as a value and reduce boilerplate code.</li>
-                  <li><strong>Stream API:</strong> Processes collections through operations such as filtering, mapping, and sorting.</li>
-                  <li><strong>Functional interfaces:</strong> Have exactly one abstract method and can be implemented with a lambda.</li>
-                  <li><strong>Default and static interface methods:</strong> Allow interfaces to provide implementations and utility methods.</li>
-                  <li><strong>Optional:</strong> Represents a value that may or may not be present.</li>
-                  <li><strong>Method references:</strong> Provide shorter syntax when an existing method matches the required behavior.</li>
-                  <li><strong>Date and Time API:</strong> Introduced types such as <code>LocalDate</code> and <code>LocalDateTime</code>.</li>
-                </ul>
-                <h3 class="answer-label">EXAMPLE</h3>
-                <p>For example, I can filter customer names that start with A:</p>
-                <pre data-code-label="Java snippet" class="answer-code"><code>List&lt;String&gt; names = List.of("John", "Alex", "Bob");
 
-          names.stream()
-              .filter(name -&gt; name.startsWith("A"))
-              .forEach(System.out::println);</code></pre>
-                <h3 class="answer-label">BANKING EXAMPLE</h3>
-                <p>To find transactions above one lakh, I can use the Stream API:</p>
-                <pre data-code-label="Java snippet" class="answer-code"><code>List&lt;Transaction&gt; highValueTransactions = transactions.stream()
-              .filter(transaction -&gt; transaction.getAmount() &gt; 100000)
-              .toList();</code></pre>
-                <h3 class="answer-label">REMEMBER</h3>
-                <p><strong>Java 8 made Java more functional</strong> through lambdas, functional interfaces, and streams, along with several useful API additions.</p>
-              </details>
-            </div>
-          </details>
+<details class="question-card" id="company-question-1" open>
+  <summary>
+    <span class="question-number">1</span>
+    <span class="question-title">What are the key features introduced in Java 8?</span>
+    <span class="reveal-label"></span>
+  </summary>
+  <div class="answer-content">
+    <p class="interview-answer">
+      <strong>Java 8 introduced lambda expressions, the Stream API, functional interfaces, default and static interface methods, Optional, method references, and the new Date and Time API.</strong>
+      These features made Java code more concise and improved functional-style programming.
+    </p>
+
+    <details class="supporting-notes" open>
+      <summary>-</summary>
+
+      <h3 class="answer-label">ANSWER</h3>
+
+
+<ul class="answer-points">
+  <li>
+    <strong>Lambda expressions:</strong> Let us pass behavior as an argument without creating anonymous classes.
+  </li>
+  <li>
+    <strong>Stream API:</strong> Helps process collections using operations like filter, map, sort, and group.
+  </li>
+  <li>
+    <strong>Functional interfaces:</strong> Have exactly one abstract method and can be implemented using lambda expressions.
+  </li>
+  <li>
+    <strong>Method references:</strong> Provide shorter syntax when an existing method can be used instead of a lambda expression.
+  </li>
+  <li>
+    <strong>Optional:</strong> Represents a value that may or may not be present and helps us handle potentially missing values without directly checking for null.
+  </li>
+  <li>
+    <strong>Default and static methods:</strong> Allow interfaces to provide method implementations. Default methods can be overridden, but static interface methods cannot be overridden.
+  </li>
+  <li>
+    <strong>Date and Time API:</strong> Introduced classes like <code>LocalDate</code>, <code>LocalTime</code>, and <code>LocalDateTime</code> for handling dates and times more effectively.
+  </li>
+</ul>
+
+
+
+<h3 class="answer-label">EXAMPLE</h3>
+<p>For example, I can filter customer names starting with A, ignore null values, and perform a case-insensitive comparison using the Stream API:</p>
+
+<pre data-code-label="Java snippet" class="answer-code"><code class="language-java">List&lt;String&gt; names = Arrays.asList("John", "Alex", null, "alex", "Bob", "Andrew");
+
+<mark>names.stream()
+.filter(Objects::nonNull)
+.filter(name -&gt; name.toLowerCase().startsWith("a"))
+.forEach(System.out::println);</mark>
+
+// Output:
+// Alex
+// alex
+// Andrew</code></pre>
+      </details>
+  </div>
+</details>
+
 
           <details class="question-card" id="company-question-2" open>
-            <summary><span class="question-number">2</span><span class="question-title">Difference between map() and flatMap()</span><span class="reveal-label">Show answer</span></summary>
+            <summary><span class="question-number">2</span><span class="question-title">Difference between map() and flatMap()</span><span class="reveal-label"></span></summary>
             <div class="answer-content">
               <p class="interview-answer"><strong><code>map()</code> transforms each input into one output, while <code>flatMap()</code> transforms each input into a stream and flattens all those streams into one.</strong> I use <code>map()</code> for one-to-one transformations and <code>flatMap()</code> when each item can produce multiple items.</p>
               <details class="supporting-notes" open>
-                <summary>More detail</summary>
+                <summary>-</summary>
                 <h3 class="answer-label">MEANING</h3>
                 <ul class="answer-points">
                   <li><strong>map():</strong> Customer to customer name, or string to its length.</li>
@@ -758,11 +788,12 @@
           </details>
 
           <details class="question-card" id="company-question-3" open>
-            <summary><span class="question-number">3</span><span class="question-title">What are intermediate and terminal operations in Stream API?</span><span class="reveal-label">Show answer</span></summary>
+            <summary><span class="question-number">3</span><span class="question-title">What are intermediate and terminal operations in Stream API?</span><span class="reveal-label"></span></summary>
             <div class="answer-content">
-              <p class="interview-answer"><strong>Intermediate operations are lazy and return another stream; terminal operations trigger execution and produce a result or side effect.</strong> A stream pipeline does not process its elements until a terminal operation is invoked.</p>
+              <p class="interview-answer"><strong>Intermediate operations are lazy and return another stream;
+                 terminal operations trigger execution and produce a result or side effect.</strong> A stream pipeline does not process its elements until a terminal operation is invoked.</p>
               <details class="supporting-notes" open>
-                <summary>More detail</summary>
+                <summary>-</summary>
                 <h3 class="answer-label">ANSWER</h3>
                 <h3 class="answer-label">Two main types of stream operations</h3>
                 <ol class="answer-points">
@@ -799,52 +830,86 @@
             </div>
           </details>
 
-          <details class="question-card" id="company-question-4" open>
-            <summary><span class="question-number">4</span><span class="question-title">Functional Interface vs Marker Interface</span><span class="reveal-label">Show answer</span></summary>
-            <div class="answer-content">
-              <p class="interview-answer"><strong>A functional interface has exactly one abstract method and can be implemented using a lambda; a marker interface has no methods and identifies a capability or property of a class.</strong> For example, <code>Predicate</code> is functional, while <code>Serializable</code> is a marker interface.</p>
-              <details class="supporting-notes" open>
-                <summary>More detail</summary>
-                <h3 class="answer-label">MEANING</h3>
-                <p><strong>Functional</strong> means the interface represents one behavior that can be supplied as an implementation.</p>
-                <p><strong>Marker</strong> means the interface marks or identifies a characteristic without defining methods.</p>
-                <h3 class="answer-label">FUNCTIONAL INTERFACE</h3>
-                <p>It has exactly one abstract method. It may still contain default and static methods.</p>
-                <pre data-code-label="Java snippet" class="answer-code"><code>@FunctionalInterface
-          interface Calculator {
-              int add(int a, int b);
-          }
 
-          Calculator calculator = (a, b) -&gt; a + b;</code></pre>
-                <p>Common examples include <code>Runnable</code>, <code>Callable</code>, <code>Predicate</code>, <code>Function</code>, <code>Consumer</code>, and <code>Supplier</code>.</p>
-                <h3 class="answer-label">BANKING EXAMPLE</h3>
-                <p>I can use a <code>Predicate</code> to define a transaction validation rule:</p>
-                <pre data-code-label="Java snippet" class="answer-code"><code>Predicate&lt;Transaction&gt; validTransaction =
-              transaction -&gt; transaction.getAmount() &gt; 0;</code></pre>
-                <h3 class="answer-label">MARKER INTERFACE</h3>
-                <p>It has no methods and is used to indicate metadata or a capability. Examples include <code>Serializable</code> and <code>Cloneable</code>.</p>
-                <h3 class="answer-label">COMPARISON</h3>
-                <table class="answer-table">
-                  <thead><tr><th>Functional Interface</th><th>Marker Interface</th></tr></thead>
-                  <tbody>
-                    <tr><td>Exactly one abstract method</td><td>No methods</td></tr>
-                    <tr><td>Represents behavior</td><td>Identifies a capability or property</td></tr>
-                    <tr><td>Can be implemented with a lambda</td><td>Cannot be implemented with a lambda</td></tr>
-                    <tr><td><code>Predicate</code>, <code>Runnable</code></td><td><code>Serializable</code>, <code>Cloneable</code></td></tr>
-                  </tbody>
-                </table>
-                <h3 class="answer-label">REMEMBER</h3>
-                <p><strong>Functional = defines one behavior. Marker = marks a capability.</strong></p>
-              </details>
-            </div>
-          </details>
+<details class="question-card" id="company-question-4" open>
+  <summary><span class="question-number">4</span><span class="question-title">Functional Interface vs Marker Interface</span><span class="reveal-label"></span></summary>
+  <div class="answer-content">
+    <p class="interview-answer"><strong>A functional interface has exactly one abstract method and can be implemented using a lambda expression. A marker interface has no methods and identifies a capability or property of a class.</strong> For example, <code>Predicate</code> is functional, while <code>Serializable</code> is a marker interface.</p>
+
+    <details class="supporting-notes" open>
+      <summary>More detail</summary>
+
+      <h3 class="answer-label">FUNCTIONAL INTERFACE</h3>
+      <p>It has exactly one abstract method. It can also contain default and static methods.</p>
+
+      <pre data-code-label="Java snippet" class="answer-code"><code class="language-java">@FunctionalInterface
+interface Calculator {
+    int add(int a, int b);
+}
+
+// Implement using lambda
+<mark>Calculator calculator = (a, b) -&gt; a + b;</mark>
+
+// Invoke the abstract method
+<mark>int result = calculator.add(10, 20);</mark>
+
+// Output: 30</code></pre>
+
+      <p><strong>Common examples:</strong> <code>Runnable</code>, <code>Callable</code>, <code>Predicate</code>, <code>Function</code>, <code>Consumer</code>, and <code>Supplier</code>.</p>
+
+      <h3 class="answer-label">BANKING EXAMPLE – PREDICATE</h3>
+      <p>Use <code>Predicate</code> to validate whether a transaction amount is greater than zero. Invoke it using <code>test()</code>.</p>
+
+      <pre data-code-label="Java snippet" class="answer-code"><code class="language-java">Predicate&lt;Transaction&gt; validTransaction =
+    transaction -&gt; transaction.getAmount() &gt; 0;
+
+// Invoke the functional method
+<mark>boolean isValid = validTransaction.test(transaction);</mark></code></pre>
+
+      <h3 class="answer-label">MARKER INTERFACE</h3>
+      <p>It has no methods and identifies a capability or property of a class. Examples: <code>Serializable</code> and <code>Cloneable</code>.</p>
+
+      <h3 class="answer-label">COMPARISON</h3>
+      <table class="answer-table">
+        <thead>
+          <tr>
+            <th>Functional Interface</th>
+            <th>Marker Interface</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Exactly one abstract method</td>
+            <td>No methods</td>
+          </tr>
+          <tr>
+            <td>Defines a behavior</td>
+            <td>Identifies a capability</td>
+          </tr>
+          <tr>
+            <td>Can be implemented using lambda</td>
+            <td>Cannot be implemented using lambda</td>
+          </tr>
+          <tr>
+            <td><code>Predicate</code>, <code>Runnable</code></td>
+            <td><code>Serializable</code>, <code>Cloneable</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="answer-label">REMEMBER</h3>
+      <p><strong>Functional interface = one abstract method, invoked through its method name. Marker interface = no methods, identifies a capability.</strong></p>
+    </details>
+  </div>
+</details>
+
 
           <details class="question-card" id="company-question-5" open>
-            <summary><span class="question-number">5</span><span class="question-title">Can we overload the main() method? Which one does JVM execute?</span><span class="reveal-label">Show answer</span></summary>
+            <summary><span class="question-number">5</span><span class="question-title">Can we overload the main() method? Which one does JVM execute?</span><span class="reveal-label"></span></summary>
             <div class="answer-content">
               <p class="interview-answer"><strong>Yes, we can overload the <code>main()</code> method, but the traditional JVM launcher starts the application by invoking <code>public static void main(String[] args)</code>.</strong> Other overloaded versions are normal methods and are not selected automatically as the entry point.</p>
               <details class="supporting-notes" open>
-                <summary>More detail</summary>
+                <summary>-</summary>
                 <h3 class="answer-label">ANSWER</h3>
                 <p>For example, a class can have both of these methods:</p>
                 <pre data-code-label="Java snippet" class="answer-code"><code>public static void main(String[] args) {
@@ -867,11 +932,11 @@
             </div>
           </details>
           <details class="question-card" id="company-question-6" open>
-  <summary><span class="question-number">6</span><span class="question-title">Difference between this and super keywords</span><span class="reveal-label">Show answer</span></summary>
+  <summary><span class="question-number">6</span><span class="question-title">Difference between this and super keywords</span><span class="reveal-label"></span></summary>
   <div class="answer-content">
     <p class="interview-answer"><strong>Interview answer:</strong> <strong>this</strong> refers to the current object, while <strong>super</strong> refers to the immediate parent class. I use <strong>this</strong> to access current-class members and <strong>super</strong> to access parent-class members or constructors.</p>
     <details class="supporting-notes" open>
-      <summary>More detail</summary>
+      <summary>-</summary>
       <h3 class="answer-label">MEANING</h3>
       <p><strong>this</strong> → Refers to the current object.</p>
       <p><strong>super</strong> → Refers to the immediate parent-class part of the current object.</p>
@@ -905,63 +970,45 @@
         <mark>super(name);</mark>
     }
 }</code></pre>
-
-      <h3 class="answer-label">BANKING EXAMPLE</h3>
-      <p>Suppose we have this class hierarchy:</p>
-      <div class="answer-hierarchy">
-        <div class="hierarchy-node">Account</div>
-        <div class="hierarchy-connector">↓</div>
-        <div class="hierarchy-node">SavingsAccount</div>
-      </div>
-      <p>Inside <strong>SavingsAccount</strong>:</p>
-      <p><strong>this.balance</strong> → Accesses the balance field in the current object.</p>
-      <p><strong>super.balance</strong> → Accesses the inherited balance field from the parent class, if it is accessible.</p>
-
-      <h3 class="answer-label">REMEMBER</h3>
-      <p><strong>this</strong> → Current object</p>
-      <p><strong>super</strong> → Parent class</p>
     </details>
   </div>
 </details>
 
+
 <details class="question-card" id="company-question-7" open>
-  <summary><span class="question-number">7</span><span class="question-title">How do you create and handle custom exceptions?</span><span class="reveal-label">Show answer</span></summary>
+  <summary><span class="question-number">7</span><span class="question-title">How do you create and handle custom exceptions?</span><span class="reveal-label"></span></summary>
   <div class="answer-content">
-    <p class="interview-answer"><strong>Interview answer:</strong> I create a custom exception by extending <strong>Exception</strong> or <strong>RuntimeException</strong>. I throw it when a business rule fails and handle it at the appropriate application boundary.</p>
+    <p class="interview-answer"><strong>I create custom exceptions by extending <code>Exception</code> or <code>RuntimeException</code>, depending on whether I need a checked or unchecked exception.</strong> I throw them when a business rule fails and handle them centrally using <strong><code>@RestControllerAdvice</code></strong> in Spring Boot.</p>
+
     <details class="supporting-notes" open>
       <summary>More detail</summary>
-      <h3 class="answer-label">MEANING</h3>
-      <p><strong>Custom Exception</strong> → An application-specific exception that represents a business or application error.</p>
 
-      <h3 class="answer-label">BANKING EXAMPLE</h3>
-      <p>If a customer tries to withdraw more money than the available balance, we can throw an <strong>InsufficientBalanceException</strong>.</p>
-
-      <h3 class="answer-label">ANSWER</h3>
-      <p>There are two common types:</p>
+      <h3 class="answer-label">TYPES OF CUSTOM EXCEPTIONS</h3>
       <ul class="answer-points">
-        <li><strong>Checked exception:</strong> Extend <strong>Exception</strong>. The caller must catch it or declare it using <strong>throws</strong>.</li>
-        <li><strong>Unchecked exception:</strong> Extend <strong>RuntimeException</strong>. The compiler does not require explicit handling.</li>
+        <li><strong>Checked:</strong> Extends <code>Exception</code>. The caller must catch it or declare it using <code>throws</code>.</li>
+        <li><strong>Unchecked:</strong> Extends <code>RuntimeException</code>. Explicit handling is not required by the compiler.</li>
       </ul>
 
-      <h3 class="answer-label">EXAMPLE - CREATE</h3>
-      <pre data-code-label="Java snippet" class="answer-code"><code>class InsufficientBalanceException
-        extends RuntimeException {
+      <h3 class="answer-label">BANKING EXAMPLE – CREATE AND THROW</h3>
+      <p>If a customer withdraws more than the available balance, I throw an <code>InsufficientBalanceException</code>.</p>
 
+      <pre data-code-label="Java snippet" class="answer-code"><code class="language-java">class InsufficientBalanceException extends RuntimeException {
     public InsufficientBalanceException(String message) {
         <mark>super(message);</mark>
     }
-}</code></pre>
+}
 
-      <h3 class="answer-label">THROW IT</h3>
-      <pre data-code-label="Java snippet" class="answer-code"><code>if (withdrawalAmount > account.getBalance()) {
+// Check the withdrawal business rule
+if (withdrawalAmount > account.getBalance()) {
     <mark>throw new InsufficientBalanceException(
         "Insufficient account balance"
     );</mark>
 }</code></pre>
 
-      <h3 class="answer-label">HANDLE IT</h3>
-      <p>In a Spring Boot application, a global exception handler can return a consistent error response.</p>
-      <pre data-code-label="Java snippet" class="answer-code"><code>@RestControllerAdvice
+      <h3 class="answer-label">HANDLE IT GLOBALLY</h3>
+      <p>In Spring Boot, I use <code>@RestControllerAdvice</code> with <code>@ExceptionHandler</code> to return a consistent API error response.</p>
+
+      <pre data-code-label="Java snippet" class="answer-code"><code class="language-java">@RestControllerAdvice
 class GlobalExceptionHandler {
 
     @ExceptionHandler(InsufficientBalanceException.class)
@@ -974,20 +1021,27 @@ class GlobalExceptionHandler {
     }
 }</code></pre>
 
-      <h3 class="answer-label">REMEMBER</h3>
-      <p><strong>CREATE → THROW → HANDLE</strong></p>
-      <p>For Spring Boot REST APIs, I commonly use <strong>@RestControllerAdvice</strong> to handle application exceptions centrally.</p>
-      <p># MULTITHREADING &amp; CONCURRENCY</p>
+      <h3 class="answer-label">FLOW</h3>
+      <div class="answer-flow">
+        <ol>
+          <li><strong>Create:</strong> Define the custom exception.</li>
+          <li><strong>Throw:</strong> Throw it when the business rule fails.</li>
+          <li><strong>Handle:</strong> Catch it centrally and return an appropriate HTTP response.</li>
+        </ol>
+      </div>
+
+      <p><strong>Remember:</strong> <code>Exception</code> → checked; <code>RuntimeException</code> → unchecked; <code>@RestControllerAdvice</code> → centralized REST exception handling.</p>
     </details>
   </div>
 </details>
 
+
 <details class="question-card" id="company-question-8" open>
-  <summary><span class="question-number">8</span><span class="question-title">Difference between Runnable and Callable</span><span class="reveal-label">Show answer</span></summary>
+  <summary><span class="question-number">8</span><span class="question-title">Difference between Runnable and Callable</span><span class="reveal-label"></span></summary>
   <div class="answer-content">
     <p class="interview-answer"><strong>Interview answer:</strong> <strong>Runnable</strong> represents a task that does not return a result, whereas <strong>Callable</strong> can return a result and throw a checked exception. With <strong>ExecutorService</strong>, submitting either task gives us a <strong>Future</strong>.</p>
     <details class="supporting-notes" open>
-      <summary>More detail</summary>
+      <summary>-</summary>
       <h3 class="answer-label">MEANING</h3>
       <p><strong>Runnable</strong> → Represents a task that executes without returning a result.</p>
       <p><strong>Callable</strong> → Represents a task that executes and returns a result.</p>
@@ -1083,11 +1137,11 @@ try {
 </details>
 
 <details class="question-card" id="company-question-9" open>
-  <summary><span class="question-number">9</span><span class="question-title">Difference between start() and run()</span><span class="reveal-label">Show answer</span></summary>
+  <summary><span class="question-number">9</span><span class="question-title">Difference between start() and run()</span><span class="reveal-label"></span></summary>
   <div class="answer-content">
     <p class="interview-answer"><strong>Interview answer:</strong> Calling <strong>start()</strong> starts a new thread, which then executes the thread's <strong>run()</strong> method. Calling <strong>run()</strong> directly is just a normal method call on the current thread.</p>
     <details class="supporting-notes" open>
-      <summary>More detail</summary>
+      <summary>-</summary>
       <h3 class="answer-label">MEANING</h3>
       <p><strong>start()</strong> → Starts a new thread of execution. The JVM invokes its run() method on that thread.</p>
       <p><strong>run()</strong> → Contains the task logic. Calling it directly does not start a new thread.</p>
@@ -1125,11 +1179,11 @@ try {
   </div>
 </details>
 <details class="question-card" id="company-question-10" open>
-<summary><span class="question-number">10</span><span class="question-title">Difference between wait() and sleep()</span><span class="reveal-label">Show answer</span></summary>
+<summary><span class="question-number">10</span><span class="question-title">Difference between wait() and sleep()</span><span class="reveal-label"></span></summary>
 <div class="answer-content">
 <p class="interview-answer"><strong>Interview answer:</strong> The main difference is that <strong>wait() releases the object's monitor lock</strong>, whereas <strong>sleep() does not release any monitor locks</strong> held by the thread.</p>
 <details class="supporting-notes" open>
-<summary>More detail</summary>
+<summary>-</summary>
 <h3 class="answer-label">MEANING</h3>
 <p><strong>wait()</strong> → Makes the current thread wait until another thread notifies it.</p>
 <p><strong>sleep()</strong> → Pauses the current thread for a specified amount of time.</p>
@@ -1163,51 +1217,57 @@ try {
 </div>
 </details>
 
+
 <details class="question-card" id="company-question-11" open>
-<summary><span class="question-number">11</span><span class="question-title">What is synchronization in Java?</span><span class="reveal-label">Show answer</span></summary>
-<div class="answer-content">
-<p class="interview-answer"><strong>Interview answer:</strong> Synchronization in Java controls concurrent access to shared mutable data using a <strong>monitor lock</strong>. It ensures that only one thread at a time executes a synchronized section protected by the same lock, and also provides memory visibility guarantees.</p>
-<details class="supporting-notes" open>
-<summary>More detail</summary>
-<h3 class="answer-label">MEANING</h3>
-<p>Synchronization → A mechanism to coordinate multiple threads accessing shared data and prevent race conditions.</p>
+  <summary>
+    <span class="question-number">11</span>
+    <span class="question-title">What is synchronization in Java?</span>
+    <span class="reveal-label"></span>
+  </summary>
+  <div class="answer-content">
+    <p class="interview-answer"><strong>Interview answer:</strong> Synchronization in Java controls concurrent access to shared data using a <strong>monitor lock</strong>. It ensures that only one thread at a time executes the synchronized code protected by the same lock. It also guarantees memory visibility between threads.</p>
 
-<h3 class="answer-label">HOW IT WORKS</h3>
-<ul>
-<li>A thread must acquire the object's monitor lock before entering a synchronized instance method or block.</li>
-<li>Other threads attempting to acquire the same lock must wait.</li>
-<li>When the thread exits the synchronized section, it releases the lock.</li>
-<li>Synchronization also ensures visibility of changes between threads through happens-before guarantees.</li>
-</ul>
+    <details class="supporting-notes" open>
+      <summary>-</summary>
 
-<h3 class="answer-label">EXAMPLE</h3>
-<pre data-code-label="Java snippet" class="answer-code"><code>public synchronized void withdraw(int amount) {
-balance = balance - amount;
+      <h3 class="answer-label">HOW IT WORKS</h3>
+      <ul>
+        <li>A thread must acquire the object's <strong>monitor lock</strong> before entering a synchronized method or block.</li>
+        <li>Other threads trying to acquire the same lock must wait.</li>
+        <li>The lock is released when the thread exits the synchronized section.</li>
+        <li>Changes made by one thread become visible to another thread acquiring the same lock afterward.</li>
+      </ul>
+
+      <h3 class="answer-label">EXAMPLE</h3>
+      <pre data-code-label="Java snippet" class="answer-code"><code>public synchronized void withdraw(int amount) {
+    <mark>balance = balance - amount;</mark>
 }</code></pre>
-<p>Here, the synchronized method acquires the current object's monitor lock before executing the withdrawal operation.</p>
+      <p>Here, the method acquires the current object's lock. Only one thread at a time can execute this method on the same account object.</p>
 
-<h3 class="answer-label">BANKING EXAMPLE</h3>
-<p>Suppose an account has a balance of ₹10,000.</p>
-<p>Thread A → Withdraws ₹8,000.</p>
-<p>Thread B → Withdraws ₹5,000.</p>
-<p>Without synchronization, both threads might read the same initial balance and cause an inconsistent update.</p>
-<p>Synchronization ensures that the withdrawal operations execute one at a time for the same lock.</p>
+      <h3 class="answer-label">BANKING EXAMPLE</h3>
+      <p>Suppose an account has a balance of ₹10,000. Two threads try to withdraw ₹8,000 and ₹5,000 concurrently.</p>
+      <ul>
+        <li>Without synchronization, both threads could read the same initial balance and make conflicting updates.</li>
+        <li>With synchronization, one withdrawal completes before the other acquires the same lock and checks the updated balance.</li>
+      </ul>
 
-<h3 class="answer-label">IMPORTANT</h3>
-<p>Synchronization works only when threads use the same lock. Synchronizing different objects does not protect the same shared data automatically.</p>
+      <h3 class="answer-label">IMPORTANT</h3>
+      <p>Synchronization protects shared data only when all relevant threads use the <strong>same lock</strong>. Synchronizing different objects does not protect the same shared data.</p>
 
-<h3 class="answer-label">REMEMBER</h3>
-<p><strong>Synchronization → Mutual exclusion + Memory visibility → Protect shared mutable data.</strong></p>
+      <h3 class="answer-label">REMEMBER</h3>
+      <p><strong>Synchronization = Mutual exclusion + Memory visibility.</strong></p>
+      <p>It helps prevent race conditions when multiple threads access shared mutable data.</p>
+    </details>
+  </div>
 </details>
-</div>
-</details>
+
 
 <details class="question-card" id="company-question-12" open>
-<summary><span class="question-number">12</span><span class="question-title">Explain Java memory areas: Heap, Stack, Method Area, and Program Counter</span><span class="reveal-label">Show answer</span></summary>
+<summary><span class="question-number">12</span><span class="question-title">Explain Java memory areas: Heap, Stack, Method Area, and Program Counter</span><span class="reveal-label"></span></summary>
 <div class="answer-content">
 <p class="interview-answer"><strong>Interview answer:</strong> The JVM has different runtime memory areas. <strong>Heap</strong> stores objects, <strong>Stack</strong> maintains method execution frames for each thread, <strong>Method Area</strong> stores class-level information, and the <strong>Program Counter</strong> tracks the current instruction for each thread.</p>
 <details class="supporting-notes" open>
-<summary>More detail</summary>
+<summary>-</summary>
 <h3 class="answer-label">JAVA MEMORY AREAS</h3>
 <div class="answer-code">
 <ul>
@@ -1277,84 +1337,74 @@ Account account = <mark>new Account()</mark>;
 </div>
 </details>
 
-<details class="question-card" id="company-question-13" open>
-<summary><span class="question-number">13</span><span class="question-title">What is Garbage Collection? What is the purpose of finalize()?</span><span class="reveal-label">Show answer</span></summary>
-<div class="answer-content">
-<p class="interview-answer"><strong>Interview answer:</strong> Garbage Collection is the JVM's automatic memory management process that reclaims heap memory occupied by objects that are no longer reachable. <strong>finalize()</strong> was intended for cleanup before object reclamation, but it is deprecated and unreliable, so we should use explicit resource management instead.</p>
-<details class="supporting-notes" open>
-<summary>More detail</summary>
-<h3 class="answer-label">MEANING</h3>
-<p><strong>Garbage Collection</strong></p>
-<p>→ An automatic memory management process performed by the JVM.</p>
-<p>→ Identifies objects that are no longer reachable from GC roots.</p>
-<p>→ Reclaims memory occupied by eligible objects.</p>
 
-<h3 class="answer-label">EXAMPLE</h3>
-<pre data-code-label="Java snippet" class="answer-code"><code>Employee employee = new Employee();
+<details class="question-card" id="company-question-13" open>
+  <summary>
+    <span class="question-number">13</span>
+    <span class="question-title">What is Garbage Collection? What is the purpose of finalize()?</span>
+    <span class="reveal-label"></span>
+  </summary>
+  <div class="answer-content">
+    <p class="interview-answer"><strong>Interview answer:</strong> Garbage Collection is the JVM's automatic process of reclaiming heap memory occupied by objects that are no longer reachable. <strong>finalize()</strong> was designed for cleanup before an object is reclaimed, but it is deprecated and unreliable. We should use <strong>try-with-resources</strong> for resource cleanup instead.</p>
+
+    <details class="supporting-notes" open>
+      <summary>-</summary>
+
+      <h3 class="answer-label">HOW GARBAGE COLLECTION WORKS</h3>
+      <ul>
+        <li>The JVM identifies objects that are no longer reachable from <strong>GC roots</strong>.</li>
+        <li>It reclaims the heap memory occupied by those objects.</li>
+        <li>Being eligible for GC does not mean the object is collected immediately. The JVM decides when GC runs.</li>
+      </ul>
+
+      <h3 class="answer-label">EXAMPLE</h3>
+      <pre data-code-label="Java snippet" class="answer-code"><code>Employee employee = new Employee();
 
 <mark>employee = null;</mark></code></pre>
-<p>After assigning null, if there are no other references to the Employee object, it becomes eligible for Garbage Collection.</p>
+      <p>If no other reference points to this object, it becomes eligible for Garbage Collection.</p>
 
-<h3 class="answer-label">IMPORTANT</h3>
-<p>Eligible for Garbage Collection does not mean immediately collected. The JVM decides when to perform Garbage Collection.</p>
+      <h3 class="answer-label">WHAT IS finalize()?</h3>
+      <p><strong>finalize()</strong> is a method from the <strong>Object</strong> class. It was intended to give an object an opportunity to perform cleanup before garbage collection.</p>
+      <ul>
+        <li>It has been deprecated since <strong>Java 9</strong> and deprecated for removal since <strong>Java 18</strong>.</li>
+        <li>The JVM does not guarantee when, or even whether, it will execute.</li>
+        <li>It can cause performance and reliability issues, so we should not depend on it.</li>
+      </ul>
 
-<h3 class="answer-label">WHAT IS finalize()?</h3>
-<p>→ finalize() is a method defined in the Object class.</p>
-<p>→ It was designed to allow an object to perform cleanup before being reclaimed by Garbage Collection.</p>
-<p>→ A class could override this method.</p>
+      <h3 class="answer-label">BANKING EXAMPLE</h3>
+      <p>When a banking application retrieves account details, it opens a database connection. We should close that connection explicitly rather than depending on finalize().</p>
+      <pre data-code-label="Java snippet" class="answer-code"><code>try (Connection connection =
+         dataSource.getConnection()) {
 
-<h3 class="answer-label">EXAMPLE</h3>
-<pre data-code-label="Java snippet" class="answer-code"><code>class Employee {
-@Override
-protected void finalize() throws Throwable {
-System.out.println("Cleanup");
-}
-}</code></pre>
+    <mark>// Perform database operations</mark>
 
-<h3 class="answer-label">IMPORTANT</h3>
-<ul>
-<li>finalize() has been deprecated since <strong>Java 9</strong> and deprecated for removal since Java 18.</li>
-<li>There is no guarantee that finalize() will execute or when it will execute.</li>
-<li>It can introduce performance and reliability problems.</li>
-<li>We should not depend on it for resource cleanup.</li>
-</ul>
+} <span class="code-comment">// Connection is automatically closed.</span></code></pre>
 
-<h3 class="answer-label">ALTERNATIVES</h3>
-<ul>
-<li><strong>try-with-resources</strong></li>
-<li><strong>AutoCloseable</strong></li>
-<li><strong>Explicit close()</strong></li>
-</ul>
+      <h3 class="answer-label">ALTERNATIVES</h3>
+      <ul>
+        <li><strong>try-with-resources</strong> – automatically closes resources.</li>
+        <li><strong>AutoCloseable</strong> – interface implemented by resources that support automatic closing.</li>
+        <li><strong>close()</strong> – explicitly releases resources.</li>
+      </ul>
 
-<h3 class="answer-label">BANKING EXAMPLE</h3>
-<p>Suppose a banking application opens a database connection to retrieve account details.</p>
-<p>We should not depend on finalize() to close the connection. Instead, we use try-with-resources.</p>
+      <h3 class="answer-label">SYSTEM.GC()</h3>
+      <p><strong>System.gc()</strong> only requests garbage collection. It does not guarantee that the JVM will run GC immediately.</p>
 
-<h3 class="answer-label">EXAMPLE</h3>
-<pre data-code-label="Java snippet" class="answer-code"><code>try (Connection connection =
-dataSource.getConnection()) {
-
-// Perform database operations
-
-} <span class="code-comment">// Connection is automatically closed here.</span></code></pre>
-
-<h3 class="answer-label">SYSTEM.GC()</h3>
-<p>System.gc() only requests the JVM to perform Garbage Collection. It does not guarantee that GC will run immediately.</p>
-
-<h3 class="answer-label">REMEMBER</h3>
-<p><strong>Garbage Collection</strong> → Automatic heap memory management.</p>
-<p><strong>finalize()</strong> → Old cleanup mechanism, deprecated and unreliable.</p>
-<p><strong>try-with-resources</strong> → Preferred approach for resource cleanup.</p>
+      <h3 class="answer-label">REMEMBER</h3>
+      <p><strong>Garbage Collection</strong> → Automatic heap memory management.</p>
+      <p><strong>finalize()</strong> → Deprecated and unreliable cleanup mechanism.</p>
+      <p><strong>try-with-resources</strong> → Preferred approach for resource cleanup.</p>
+    </details>
+  </div>
 </details>
-</div>
-</details>
+
 
 <details class="question-card" id="company-question-14" open>
-<summary><span class="question-number">14</span><span class="question-title">Find the minimum-length subarray whose sum equals a given target.</span><span class="reveal-label">Show answer</span></summary>
+<summary><span class="question-number">14</span><span class="question-title">Find the minimum-length subarray whose sum equals a given target.</span><span class="reveal-label"></span></summary>
 <div class="answer-content">
 <p class="interview-answer"><strong>Interview answer:</strong> For an array containing positive numbers, I use the <strong>sliding window technique</strong>. I expand the window by moving the right pointer and shrink it from the left whenever the sum reaches or exceeds the target, updating the minimum length whenever the sum equals the target.</p>
 <details class="supporting-notes" open>
-<summary>More detail</summary>
+<summary>-</summary>
 <h3 class="answer-label">MEANING</h3>
 <p><strong>Subarray</strong> → A continuous portion of an array.</p>
 <p><strong>Sliding Window</strong> → A technique that maintains a moving range using left and right pointers.</p>
@@ -1429,172 +1479,126 @@ int result = minLength == Integer.MAX_VALUE ? 0 : minLength;</code></pre>
 </details>
 
 <details class="question-card" id="company-question-15" open>
-<summary><span class="question-number">15</span><span class="question-title">Write an SQL query to rank employees based on their experience.</span><span class="reveal-label">Show answer</span></summary>
-<div class="answer-content">
-<p class="interview-answer"><strong>Interview answer:</strong> I use the SQL <strong>RANK() window function</strong> with ORDER BY experience DESC to rank employees from the highest experience to the lowest.</p>
-<details class="supporting-notes" open>
-<summary>More detail</summary>
-<h3 class="answer-label">ASSUME TABLE</h3>
-<p><strong>employee</strong></p>
-<p>id, name, experience</p>
+  <summary><span class="question-number">15</span><span class="question-title">Write an SQL query to rank employees based on their experience.</span><span class="reveal-label"></span></summary>
+  <div class="answer-content">
+    <p class="interview-answer"><strong>I use the RANK() window function with ORDER BY experience DESC to rank employees from the most experienced to the least experienced.</strong> Employees with the same experience receive the same rank.</p>
 
-<h3 class="answer-label">SQL QUERY</h3>
-<pre data-code-label="SQL snippet" class="answer-code"><code>SELECT
-id,
-name,
-experience,
-<mark>RANK() OVER (
-ORDER BY experience DESC
-) AS experience_rank</mark>
+    <details class="supporting-notes" open>
+      <summary>More detail</summary>
+
+      <h3 class="answer-label">SQL QUERY</h3>
+      <p>Assume the <code>employee</code> table has <code>id</code>, <code>name</code>, and <code>experience</code> columns.</p>
+
+      <pre data-code-label="SQL snippet" class="answer-code"><code class="language-sql">SELECT
+    id,
+    name,
+    experience,
+    <mark>RANK() OVER (
+        ORDER BY experience DESC
+    ) AS experience_rank</mark>
 FROM employee;</code></pre>
 
-<h3 class="answer-label">EXAMPLE RESULT</h3>
-<table>
-<thead>
-<tr>
-  <th>Name</th>
-  <th>Experience</th>
-  <th>Rank</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>John</td><td>10</td><td>1</td></tr>
-<tr><td>Alex</td><td>8</td><td>2</td></tr>
-<tr><td>Bob</td><td>8</td><td>2</td></tr>
-<tr><td>Sam</td><td>5</td><td>4</td></tr>
-</tbody>
-</table>
+      <h3 class="answer-label">EXAMPLE RESULT</h3>
+      <table class="answer-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Experience</th>
+            <th>Rank</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>John</td><td>10</td><td>1</td></tr>
+          <tr><td>Alex</td><td>8</td><td>2</td></tr>
+          <tr><td>Bob</td><td>8</td><td>2</td></tr>
+          <tr><td>Sam</td><td>5</td><td>4</td></tr>
+        </tbody>
+      </table>
 
-<h3 class="answer-label">EXPLANATION</h3>
-<ul>
-<li><strong>RANK()</strong> assigns the same rank to employees with equal experience.</li>
-<li><strong>OVER()</strong> defines the window over which the ranking is calculated.</li>
-<li><strong>ORDER BY experience DESC</strong> ranks employees from highest to lowest experience.</li>
-</ul>
+      <h3 class="answer-label">HOW IT WORKS</h3>
+      <ul class="answer-points">
+        <li><strong>RANK():</strong> Assigns the same rank to employees with equal experience.</li>
+        <li><strong>OVER():</strong> Defines the window for ranking.</li>
+        <li><strong>ORDER BY experience DESC:</strong> Sorts experience from highest to lowest before ranking.</li>
+      </ul>
 
-<h3 class="answer-label">BANKING EXAMPLE</h3>
-<p>Suppose we want to identify the most experienced developers working on a banking project.</p>
-<p>The employee with the highest experience receives rank 1. Employees with equal experience receive the same rank.</p>
+      <h3 class="answer-label">IMPORTANT INTERVIEW POINT</h3>
+      <p><strong>RANK() does not require GROUP BY.</strong> It is a window function, so it retains individual employee rows while calculating their ranks.</p>
 
-<h3 class="answer-label">IMPORTANT INTERVIEW POINT</h3>
-<p>RANK() does not require GROUP BY. It is a window function, so it calculates rankings while retaining individual employee rows.</p>
-
-<h3 class="answer-label">REMEMBER</h3>
-<p><strong>RANK() → OVER() → ORDER BY experience DESC</strong></p>
+      <p><strong>Remember:</strong> RANK() + OVER() + ORDER BY experience DESC.</p>
+    </details>
+  </div>
 </details>
-</div>
-</details>
+
+
 
 <details class="question-card" id="company-question-16" open>
-<summary><span class="question-number">16</span><span class="question-title">Difference between RANK(), DENSE_RANK(), and ROW_NUMBER()</span><span class="reveal-label">Show answer</span></summary>
-<div class="answer-content">
-<p class="interview-answer"><strong>Interview answer:</strong> ROW_NUMBER() assigns a unique sequential number to every row. RANK() assigns the same rank to tied values but leaves gaps, whereas DENSE_RANK() assigns the same rank without leaving gaps.</p>
-<details class="supporting-notes" open>
-<summary>More detail</summary>
-<h3 class="answer-label">MEANING</h3>
-<p><strong>ROW_NUMBER()</strong> → Assigns a unique sequential number to every row.</p>
-<p><strong>RANK()</strong> → Assigns the same rank to tied values and leaves gaps after ties.</p>
-<p><strong>DENSE_RANK()</strong> → Assigns the same rank to tied values without leaving gaps.</p>
+  <summary><span class="question-number">16</span><span class="question-title">Difference between RANK(), DENSE_RANK(), and ROW_NUMBER()</span><span class="reveal-label"></span></summary>
+  <div class="answer-content">
+    <p class="interview-answer"><strong>ROW_NUMBER() assigns a unique number to every row. RANK() gives the same rank to tied values but skips the next rank, whereas DENSE_RANK() gives the same rank without skipping numbers.</strong></p>
 
-<h3 class="answer-label">EXAMPLE</h3>
-<p>Suppose employee salaries are:</p>
-<p>100, 100, 90, 80</p>
+    <details class="supporting-notes" open>
+      <summary>More detail</summary>
 
-<h3 class="answer-label">ROW_NUMBER()</h3>
-<p>100 → 1</p>
-<p>100 → 2</p>
-<p>90 → 3</p>
-<p>80 → 4</p>
+      <h3 class="answer-label">PRACTICAL EXAMPLE – SECOND-HIGHEST SALARY IN EACH DEPARTMENT</h3>
+      <p>Suppose we have an <code>employee</code> table with <code>name</code>, <code>salary</code>, and <code>department</code>. We need the second-highest <strong>distinct salary</strong> in each department.</p>
 
-<h3 class="answer-label">RANK()</h3>
-<p>100 → 1</p>
-<p>100 → 1</p>
-<p>90 → 3</p>
-<p>80 → 4</p>
+      <pre data-code-label="SQL snippet" class="answer-code"><code class="language-sql">SELECT department, name, salary
+FROM (
+    SELECT
+        department,
+        name,
+        salary,
+        <mark>DENSE_RANK() OVER (
+            PARTITION BY department
+            ORDER BY salary DESC
+        ) AS salary_rank</mark>
+    FROM employee
+) ranked
+<mark>WHERE salary_rank = 2;</mark></code></pre>
 
-<h3 class="answer-label">DENSE_RANK()</h3>
-<p>100 → 1</p>
-<p>100 → 1</p>
-<p>90 → 2</p>
-<p>80 → 3</p>
+      <p><strong>Why DENSE_RANK()?</strong> It assigns the same rank to employees with equal salaries and does not skip the next rank. So rank 2 represents the second-highest distinct salary.</p>
 
-<h3 class="answer-label">SQL EXAMPLE</h3>
-<pre data-code-label="SQL snippet" class="answer-code"><code>SELECT
-name,
-salary,
-<mark>ROW_NUMBER() OVER (ORDER BY salary DESC)</mark> AS row_num,
-<mark>RANK() OVER (ORDER BY salary DESC)</mark> AS salary_rank,
-<mark>DENSE_RANK() OVER (ORDER BY salary DESC)</mark> AS dense_salary_rank
-FROM employee;</code></pre>
+      <h3 class="answer-label">DIFFERENCE WITH THE SAME SALARY DATA</h3>
+      <p>Consider salaries: <strong>100, 100, 90, 80</strong>.</p>
 
-<h3 class="answer-label">BANKING EXAMPLE</h3>
-<p>Suppose employees in a bank have the following salaries:</p>
-<p>Employee A → ₹100,000</p>
-<p>Employee B → ₹100,000</p>
-<p>Employee C → ₹90,000</p>
-<p>Employee D → ₹80,000</p>
+      <table class="answer-table">
+        <thead>
+          <tr>
+            <th>ROW_NUMBER()</th>
+            <th>RANK()</th>
+            <th>DENSE_RANK()</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>2</td><td>1</td><td>1</td></tr>
+          <tr><td>3</td><td>3</td><td>2</td></tr>
+          <tr><td>4</td><td>4</td><td>3</td></tr>
+        </tbody>
+      </table>
 
-<p><strong>ROW_NUMBER()</strong> → 1, 2, 3, 4</p>
-<p><strong>RANK()</strong> → 1, 1, 3, 4</p>
-<p><strong>DENSE_RANK()</strong> → 1, 1, 2, 3</p>
+      <h3 class="answer-label">WHEN TO USE</h3>
+      <ul class="answer-points">
+        <li><strong>ROW_NUMBER():</strong> Assign a unique sequence or select exactly one row per department.</li>
+        <li><strong>RANK():</strong> Rank employees with gaps after tied salaries.</li>
+        <li><strong>DENSE_RANK():</strong> Find the second-highest distinct salary in each department.</li>
+      </ul>
 
-<h3 class="answer-label">COMPARISON</h3>
-<table>
-<thead>
-<tr>
-  <th>ROW_NUMBER()</th>
-  <th>RANK()</th>
-  <th>DENSE_RANK()</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td>Unique number</td>
-  <td>Same rank for ties</td>
-  <td>Same rank for ties</td>
-</tr>
-<tr>
-  <td>No gaps</td>
-  <td>Leaves gaps</td>
-  <td>No gaps</td>
-</tr>
-<tr>
-  <td>1, 2, 3, 4</td>
-  <td>1, 1, 3, 4</td>
-  <td>1, 1, 2, 3</td>
-</tr>
-</tbody>
-</table>
+      <h3 class="answer-label">IMPORTANT INTERVIEW POINT</h3>
+      <p>If the question asks for the second employee by salary, use <code>ROW_NUMBER()</code> with a unique tie-breaker. If it asks for the second-highest distinct salary, use <code>DENSE_RANK()</code>.</p>
 
-<h3 class="answer-label">IMPORTANT INTERVIEW POINT</h3>
-<p>ROW_NUMBER() does not guarantee which tied row gets the first number unless we specify an additional unique column in ORDER BY, such as employee ID.</p>
-
-<h3 class="answer-label">WHEN TO USE</h3>
-<ul>
-<li><strong>ROW_NUMBER():</strong> When every row needs a unique sequence number, such as selecting the latest transaction per account.</li>
-<li><strong>RANK():</strong> When tied employees should share a rank and the next rank should have a gap.</li>
-<li><strong>DENSE_RANK():</strong> When tied employees should share a rank without gaps.</li>
-</ul>
-
-<h3 class="answer-label">REMEMBER</h3>
-<p><strong>ROW_NUMBER</strong> → Unique number.</p>
-<p><strong>RANK</strong> → Same rank + gaps.</p>
-<p><strong>DENSE_RANK</strong> → Same rank + no gaps.</p>
-
-<h3 class="answer-label">BEST MEMORY EXAMPLE</h3>
-<p>Values → 100, 100, 90, 80</p>
-<p>ROW_NUMBER → 1, 2, 3, 4</p>
-<p>RANK → 1, 1, 3, 4</p>
-<p>DENSE_RANK → 1, 1, 2, 3</p>
+      <p><strong>Remember:</strong> ROW_NUMBER → Unique numbers. RANK → Ties with gaps. DENSE_RANK → Ties without gaps.</p>
+    </details>
+  </div>
 </details>
-</div>
-</details>
+
           <details class="question-card" id="company-question-17">
-            <summary><span class="question-number">17</span><span class="question-title">Explain the order of execution of SQL query clauses.</span><span class="reveal-label">Show answer</span></summary>
+            <summary><span class="question-number">17</span><span class="question-title">Explain the order of execution of SQL query clauses.</span><span class="reveal-label"></span></summary>
             <div class="answer-content">
               <p class="interview-answer"><strong>Interview answer:</strong> The logical order is FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, then LIMIT/OFFSET. The optimizer may choose a different physical execution plan.</p>
               <details class="supporting-notes">
-                <summary>More detail</summary>
+                <summary>-</summary>
                 <h3 class="answer-label">MEANING</h3>
                 <p>Order of execution<br>→ The logical sequence in which the database processes<br> the different parts of a SQL query.</p>
                 <h3 class="answer-label">Important</h3>
@@ -1720,11 +1724,11 @@ ORDER BY</code></pre>
           </details>
 
 <details class="question-card" id="company-question-interface-abstract" open>
-  <summary><span class="question-number">18</span><span class="question-title">When should I use an interface, and when should I use an abstract class?</span><span class="reveal-label">Show answer</span></summary>
+  <summary><span class="question-number">18</span><span class="question-title">When should I use an interface, and when should I use an abstract class?</span><span class="reveal-label"></span></summary>
   <div class="answer-content">
     <p class="interview-answer"><strong>I use an interface when I want to define a contract that different classes can implement. I use an abstract class when related classes need to share common state, constructors, and implementation.</strong> The main difference is that a class can implement multiple interfaces but extend only one class.</p>
     <details class="supporting-notes" open>
-      <summary>More detail</summary>
+      <summary>-</summary>
       <h3 class="answer-label">MEANING</h3>
       <p><strong>Interface:</strong> Defines what a class should do, without requiring a shared class implementation.</p>
       <p><strong>Abstract class:</strong> Provides a common base with shared state and behavior, while allowing subclasses to implement specific methods.</p>
@@ -1823,12 +1827,86 @@ class SavingsAccount extends BankAccount {
 </details>
 
 
-          <div class="section-heading" id="coding-sql">
-            <div><span class="section-kicker">Study track</span>
-              <h2>Coding &amp; SQL</h2>
-              <p>Focused questions and answers for interview revision.</p>
-            </div>
-          </div>
+
+
+<details class="question-card" id="jpa-vs-hibernate" open>
+  <summary>
+    <span class="question-number">19</span>
+    <span class="question-title">What is the difference between JPA and Hibernate?</span>
+    <span class="reveal-label"></span>
+  </summary>
+  <div class="answer-content">
+    <p class="interview-answer"><strong>JPA is a specification that defines standard APIs for database operations, whereas Hibernate is an ORM framework that implements those APIs.</strong> In my Spring Boot applications, I commonly use Spring Data JPA with Hibernate as the underlying JPA provider.</p>
+
+    <details class="supporting-notes" open>
+      <summary>More detail</summary>
+
+      <h3 class="answer-label">UNDERSTANDING JPA AND HIBERNATE</h3>
+      <ul class="answer-points">
+        <li><strong>JPA (Java Persistence API):</strong> Defines standard rules, annotations, and interfaces for database operations. Examples: <code>@Entity</code>, <code>@Id</code>, and <code>EntityManager</code>.</li>
+        <li><strong>API (Application Programming Interface):</strong> A set of predefined interfaces and methods that developers use to perform operations.</li>
+        <li><strong>Hibernate:</strong> Implements JPA and performs the actual ORM operations, including generating and executing SQL.</li>
+      </ul>
+
+      <h3 class="answer-label">WHAT IS ENTITYMANAGER?</h3>
+      <p><strong>EntityManager</strong> is a JPA interface used to manage entity objects and perform database operations.</p>
+      <ul class="answer-points">
+        <li><code>persist()</code> – Makes a new entity managed for insertion.</li>
+        <li><code>find()</code> – Retrieves an entity by its primary key.</li>
+        <li><code>merge()</code> – Merges changes from a detached entity.</li>
+        <li><code>remove()</code> – Marks a managed entity for deletion.</li>
+      </ul>
+
+      <h3 class="answer-label">BANKING EXAMPLE – ACCOUNT MANAGEMENT</h3>
+      <p>Suppose I need to create and retrieve a bank account. I use JPA annotations to map the <code>Account</code> entity and <code>EntityManager</code> to perform the operations.</p>
+
+      <pre data-code-label="Java snippet" class="answer-code"><code class="language-java">@Entity
+class Account {
+    @Id
+    private Long id;
+    private double balance;
+}
+
+@Repository
+class AccountRepository {
+
+    @PersistenceContext
+    private EntityManager entityManager;
+
+    public void createAccount(Account account) {
+        <mark>entityManager.persist(account);</mark>
+    }
+
+    public Account getAccount(Long id) {
+        <mark>return entityManager.find(Account.class, id);</mark>
+    }
+}</code></pre>
+
+      <p>Here, <code>EntityManager</code> provides the standard JPA methods. Hibernate implements those methods, generates SQL, and interacts with the database. The insert SQL is generally executed when the persistence context is flushed, often at transaction commit.</p>
+
+      <h3 class="answer-label">INTERNAL FLOW</h3>
+      <div class="answer-flow">
+        <ul>
+          <li><strong>Spring Data JPA</strong> – Provides repository abstraction.</li>
+          <li><strong>JPA / EntityManager</strong> – Defines standard persistence operations.</li>
+          <li><strong>Hibernate</strong> – Implements JPA and handles ORM operations.</li>
+          <li><strong>Database</strong> – MySQL, Oracle, or PostgreSQL.</li>
+        </ul>
+      </div>
+
+      <h3 class="answer-label">FOLLOW-UP QUESTIONS</h3>
+      <ul class="answer-points">
+        <li><strong>Can we use JPA without Hibernate?</strong> Yes. We can use another JPA provider, such as EclipseLink.</li>
+        <li><strong>Can we use Hibernate without JPA?</strong> Yes. Hibernate provides native APIs such as <code>Session</code> and <code>SessionFactory</code>.</li>
+        <li><strong>EntityManager vs Session?</strong> <code>EntityManager</code> is the standard JPA interface; <code>Session</code> is Hibernate's native interface.</li>
+      </ul>
+
+      <p><strong>Remember:</strong> JPA defines the standard, EntityManager provides the operations, and Hibernate implements them.</p>
+    </details>
+  </div>
+</details>
+
+
 
           <footer class="page-footer"><a href="index.html">Java Interview Track</a><span>Company Interview Questions</span></footer>
         </main>
